@@ -71,7 +71,7 @@ text.glbl {
   stroke-linejoin: round;
 }
 
-/* ── Question panel styles (mirroring learn.html) ── */
+/* ── Question panel styles ── */
 .entry-block { border: 0.5px solid #ddd; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; background: #fff; }
 .block-label { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
 .label-def { color: #534AB7; } .label-prop { color: #0F6E56; } .label-proof { color: #854F0B; }
@@ -549,7 +549,7 @@ function buildReadingList(sortedIds) {
       const anchor = document.getElementById('entry-' + this.dataset.nav);
       if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
       else if (conceptIndex[this.dataset.nav])
-        window.location.href = `app.html?c=${encodeURIComponent(this.dataset.nav)}`;
+        window.location.href = `tree.html?c=${encodeURIComponent(this.dataset.nav)}`;
     })
   );
 
