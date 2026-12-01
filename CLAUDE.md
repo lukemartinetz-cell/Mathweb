@@ -24,6 +24,10 @@ node validate.js
 
 There are no tests, no linter, and no build process.
 
+## Planned redesign
+
+`DESIGN.md` describes the planned topic system, linking and deletion rules, and the long-term direction. It is not built yet; this file describes the current state. Follow `DESIGN.md` when implementing those changes.
+
 ## Architecture
 
 ### Data
