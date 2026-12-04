@@ -80,6 +80,8 @@ Everything stays in **one file**, `concepts.json`:
 ### Topics
 
 - A topic stores **only the concepts added to it by hand** (`concepts`).
+- **Only full concepts can be added by hand.** Stubs are never in a topic list; they appear only when a listed concept requires them (section 3).
+- **Topics are display-only.** They choose which concepts are shown together and never influence how a concept is generated or what it says. Topics can be rearranged freely without changing any concept.
 - The list has **no meaningful order** for now. Order only matters later, for lecture scripts.
 
 ---
@@ -150,14 +152,40 @@ node topic.js remove commutative-algebra prime-ideal
 node topic.js list commutative-algebra
 ```
 
+- `add` refuses stubs and IDs that do not exist.
 - `remove` reports when the concept is still shown because another listed concept requires it, and when a concept ends up in no topic at all.
 - `list` shows both the hand-made list and the computed prerequisites, each with the reason it is shown.
 
 ### `generate.js`
 
-- New optional flag `--topic <id>`: adds the new concept to that topic's list. Still manual, since the topic is chosen each time. Without it, the concept goes into no topic and a warning is printed.
+There are two ways to start a generation:
+
+```bash
+node generate.js "normal" --hint "group theory, subgroup invariant under conjugation"
+node generate.js --id quotient-ring
+```
+
+**By name** (with an optional hint):
+
+1. **Look up the name** in the `names` of all existing concepts and stubs. The match must be exact (ignoring capitals), not "the title contains the word" as in the current code, which can match the wrong stub (typing "ring" can hit "quotient ring").
+2. **The AI picks one meaning** and states it in one line, e.g. *"Generating Normal subgroup: a subgroup invariant under conjugation."* It uses the hint if one is given. If the lookup found an existing concept or stub with that meaning, it says so: *"Upgrading existing stub `normal-subgroup`"* or *"`normal-subgroup` already exists as a full concept"*.
+3. **If the name matches several existing concepts or stubs**, all of them are listed with their summaries.
+4. **The owner confirms** (Enter), or gives another `--hint` and the AI tries again. Nothing is generated or saved before this confirmation, because a wrong guess would create a permanent ID.
+5. Only then does the full generation run.
+
+`--yes` skips the confirmation when the owner is sure.
+
+**By ID** (`--id <stub-id>`): upgrades exactly that stub. No lookup, no guessing and no confirmation are needed: the ID is exact, and the stub's `summary` already says what it means. Every link to the stub keeps working because the ID stays the same. `--id` only accepts existing stubs; it refuses IDs that do not exist or are already full concepts.
+
+**The hint** is free text: a field, a description, a textbook, anything that pins down the meaning. It is used once, for this generation only, and is not stored. What is stored is the result: the concept's `summary` records permanently what was generated.
+
+**No fixed field.** The system prompt no longer says "algebra learning app"; it says "mathematics learning app". The context comes from the hint, from the stub's summary when upgrading, and from the concepts the new one links to.
+
+Other changes:
+
+- Optional flag `--topic <id>`: adds the new concept to that topic's list. Still manual, since the topic is chosen each time. Without it, the concept goes into no topic and a warning is printed. The topic does not influence the generated content.
 - Writes `names` and `summary` for every new concept and stub.
-- Links terms as described in section 5.
+- Links terms inside the text as described in section 5.
 
 ### `delete.js`
 
@@ -238,7 +266,6 @@ Order of work after the migration: shared code file with `topicConcepts` → top
 
 ## 8. Open questions
 
-- **Stubs in a hand-made list:** may a stub be added to a topic by hand, or only full concepts? (Stubs already appear automatically when required.)
 - **`--topic` on `generate.js`:** optional with a warning (current plan) or required?
 - **Topic in `tree.html` and `learn-visual.html`:** should these pages also know which topic is selected, or only `graph.html`?
 - **Lecture order:** how to store the order of a lecture script once that is built.
