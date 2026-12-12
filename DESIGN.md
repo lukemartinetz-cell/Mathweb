@@ -215,24 +215,79 @@ Adds checks for:
 
 ## 5. Linking terms when generating
 
-The website only ever uses IDs. Choosing the right ID for a word happens **once, at generation time**, and is stored in the `data-ref` span and in `refs[]`.
+The website only ever uses IDs. Choosing the right ID for a term happens **once, at generation time**, and is stored in the `data-ref` span and in `refs[]`.
 
-For each term in a new text:
+### Which terms become clickable
 
-1. **The AI marks the term and what it means**, e.g. `"field"` → "commutative ring in which every nonzero element is invertible". It knows this from context, because it just wrote the sentence.
-2. **Plain lookup** (no AI) of every concept whose `names` contain the term, ignoring capitals.
-3. **Ranking** of the candidates: first concepts shown in the current topic, then everything else.
-4. **One AI check per generated concept**, covering all its terms at once: for each term it sees the meaning from step 1 and the candidates' one-line summaries, and answers "this one" or "new concept".
+- **The writer decides.** The AI that writes the text marks the terms itself while writing. There is no separate detection step afterwards (today's P2), because the writer knows what it meant and a second AI would have to guess again.
+- **Every occurrence** of a term is clickable, not only the first one.
+- **Proofs included.** Terms in proofs are marked like everywhere else.
+- **Formulas too, including parts of formulas.** In \(R/\mathfrak{m}\) the whole expression or only \(\mathfrak{m}\) can be a link. MathJax can make parts of a formula clickable.
+- **Variables** (\(R\), \(\mathfrak{m}\), \(K\)) are linked as today, to the concept they are an instance of (\(R\) → commutative ring). This may change when lecture scripts can link to the place where a variable is introduced.
+- **Formulas can create new stubs**, exactly like words. (Today a formula can only link to a concept that already exists.)
+
+### How the writer marks terms
+
+Each marker has two parts: **the text the reader sees** and a **key**. Formulas use the same keys.
+
+```
+Every [[normal|normal-subgroup]] subgroup gives a quotient group ...
+... the [[normal|normal-vector]] vector to the surface ...
+\( \lnk{quotient-ring}{R/\mathfrak{m}} \) is a field
+```
+
+At the end of the text, the writer lists the **meaning of each key once**:
+
+```
+normal-subgroup:  subgroup invariant under conjugation by all group elements
+normal-vector:    vector perpendicular to the tangent plane of a surface
+quotient-ring:    the ring R/I of cosets of an ideal I
+```
+
+- Keys are **labels for this one text only**, not final IDs. The writer can choose them freely, also for concepts that do not exist yet.
+- The same word with different meanings gets **different keys**, so "normal" can mean two things in one text.
+- The same key at several places means the same concept, so all those occurrences get the same ID.
+- A key that happens to equal an existing ID is **not trusted blindly**; it is checked through its meaning like any other key.
+
+### How keys are assigned to concepts
+
+For each key:
+
+1. **Plain lookup** (no AI) of every concept whose `names` contain the marked word, ignoring capitals.
+2. **One AI check per generated concept**, covering all its keys at once: for each key it sees the meaning from the list and the candidates' one-line summaries, and answers "this one" or "new concept".
    - If the name lookup found nothing, the check also gets the summaries of similar concepts, to catch the same concept under a different name ("ring map" vs. "ring homomorphism").
-5. **Unclear cases are shown to the owner** before anything is saved.
+3. **Unclear cases are shown to the owner** before anything is saved.
+
+Topics play no part in this: they are display-only (section 2).
 
 Results:
 
 - **Match** → link to the existing ID.
 - **New concept, name already taken** (homonym) → new stub with a qualified ID.
-- **New concept, name free** → new stub with that name and the meaning from step 1 as its summary.
+- **New concept, name free** → new stub with that name and the key's meaning as its summary.
 
 Only the small index (`id`, `names`, `summary`) is needed for this, never the full content of other concepts.
+
+### Checks
+
+- **Forgotten markers:** if a marked term also appears somewhere in the text without a marker, it is reported.
+- **Known weak point:** if the writer uses the same key for two different meanings by mistake, the code cannot notice it on its own. The check against summaries makes it less likely.
+
+### Adjectives
+
+Properties are **separate entries, one per noun**: `commutative-ring` ("a ring is called commutative if ..."), `noetherian-ring`, `unital-ring` ("ring with one"), `prime-ideal`. The same adjective used for different nouns (finitely generated module / ideal / algebra) gets one entry per noun.
+
+In the text, **adjective and noun are marked separately**, so each word opens what it means:
+
+```
+Let R be a [[commutative|commutative-ring]] [[Noetherian|noetherian-ring]] [[ring|ring]] [[with one|unital-ring]].
+```
+
+A property entry requires its noun (`commutative-ring` requires `ring`). There is **no special field** marking a concept as an adjective; see section 9 for why and for ideas for later.
+
+- **Negations** (non-commutative, infinite) link to the positive concept (`commutative-ring`).
+- **A missing noun** ("let R be Noetherian") is fine: the key and its meaning decide whether a Noetherian ring or a Noetherian module is meant.
+- **Relations** like "coprime ideals" or "normal subgroup (in G)" are treated like other properties.
 
 ---
 
@@ -274,3 +329,41 @@ Order of work after the migration: shared code file with `topicConcepts` → top
 - **What counts as a node:** definitions only, or theorems and examples too?
 - **Scale:** one file works for hundreds of concepts. At thousands, split into one file per concept plus a small index (still static).
 - **Review status:** mark concepts as reviewed vs. unreviewed, and give learners a way to report errors.
+
+---
+
+## 9. Ideas for later
+
+Thoughts that were worked through but deliberately **not** adopted yet. Kept so they do not have to be rediscovered.
+
+### Rule for new fields
+
+A field only goes into the data if (1) the code behaves differently because of it, and (2) it can be decided unambiguously. This is why there are no "kinds" (object / property / construction): many concepts fit more than one kind (is a field an object or a property of rings?), and nothing in the system would behave differently because of it. A "this definition needs a proof" marker was also considered and dropped.
+
+### Marking adjectives in the data
+
+Idea: a field `modifies: <noun-id>` marking a concept as an adjective of a noun, so that the noun's page could list its properties and the graph could draw adjectives as small satellites around their noun.
+
+Why it is not adopted: deciding what counts as an adjective is not bulletproof. Definitions are often unique and do not follow a pattern. Problem cases found so far:
+
+- **The defining sentence is a choice.** "A field is a commutative ring in which ..." and "A commutative ring is called a field if ..." are both common, so the sentence form cannot decide.
+- **Adjectives that change the noun.** A skew field is not a field, a partial function is not a function, a presheaf is not a sheaf. These must never be split into adjective + noun.
+- **Compound nouns.** "vector space", "ring homomorphism", "field extension" are single terms, not adjective + noun.
+- A better test was found (used as "P X" **and** every P X is an X), but more cases outside any pattern are expected.
+
+### A tree of adjectives
+
+Adjectives can build on each other: "a *commutative* ring is called *local* if ...". A tree-like structure could capture this: `ring` → `commutative` → `local`. This needs a lot more thinking on its own.
+
+### "Is a" relationships
+
+For now, an adjective is linked to the noun it is defined for: "Noetherian" links to `noetherian-ring` even in "Noetherian integral domain", and only the page of `ring` would list it.
+
+Later, the system could know which concepts also satisfy other definitions: an integral domain is a ring, a ring is an abelian group under addition, and so on. Then properties of rings could be shown for integral domains too, and these relationships would give graphs of their own.
+
+Note: the `required` classification (P3) already distinguishes, in its reasoning, between "X is a Y" (is-a parent) and "Y is an ingredient of X's definition". Storing which of the two applies would be a cheap first step toward this.
+
+### Long property lists
+
+With thousands of concepts, a noun like "ring" may have a hundred properties. Lists and graphs that show them will need grouping or search.
+
