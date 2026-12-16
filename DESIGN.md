@@ -291,18 +291,34 @@ A property entry requires its noun (`commutative-ring` requires `ring`). There i
 
 ---
 
-## 6. Content quality
+## 6. What a concept page contains
 
-Concepts should make ideas **very easy to understand**. Before changing `generate.js`, rewrite 2–3 existing concepts in a new structure and compare them with the current versions. Candidate structure:
+### Two layers
 
-1. **The idea in one sentence**, in plain words.
-2. **The formal definition**, exact. (Later, a lecturer's definition goes here unchanged.)
-3. **The simplest example and a non-example.**
-4. **Why it is defined this way**: what problem it solves.
-5. **Common pitfalls.**
-6. Properties and equivalent forms.
+- **The concept pool is an exact dictionary.** Every entry should be precise, and a reader should be able to understand it or trace it back to another page.
+- **Teaching happens in lecture scripts later.** Motivation, examples, proofs of results and the order of a course come from the lecturer's material, where each step builds on what came before.
 
-Keeping the formal definition as a separate, fixed part prepares for lecture scripts, where it must match the source exactly.
+### Contents of a definition entry
+
+1. **A one-sentence intuition**, in plain words. Informal, makes no formal claim.
+2. **The definition.** One main definition. If the definition contains a claim (e.g. "the nilradical is *the ideal* of nilpotent elements", or that an operation is well-defined), the claim stays and its **proof is shown**.
+3. **Equivalent definitions**, each **with the proof of equivalence**.
+
+Removed compared with today: **motivation** ("why"), **examples** ("cases") and **propositions** ("prop"). They contain claims or hints that cannot be traced back to other pages, they are where most errors can hide, and they cost the most to generate.
+
+**Accepted:** proofs of claims in definitions and of equivalences may use results that have no page of their own. Some steps of these proofs cannot be traced. This is accepted for now.
+
+### Proof length
+
+Proposed (not decided yet): a proof is written out in full if it fits within a maximum length; otherwise a short **proof sketch** (the key idea and the main steps) is shown instead, clearly labelled "Proof sketch", so the reader knows it is not complete. `generate.js` checks the length after generation and flags proofs that are too long.
+
+### Named theorems
+
+- **Only named theorems** (Chinese remainder theorem, Nakayama's lemma, Krull's theorem) can be entries. Unnamed results do not get entries.
+- **Theorems are not generated for now.** When a named theorem is mentioned (e.g. in a proof of equivalence), a **stub** is created for it like for any other term, so the mention is clickable.
+- **No marker field.** A theorem is recognised by its content: its main block is a statement, not a definition. A theorem stub looks like any other stub.
+- **Equivalent versions** of a theorem belong in one entry.
+- When theorems are generated later: `required` = the definitions in the statement only; the proof is clickable but adds nothing to `required`. Theorems only require definitions, and definitions never require theorems, so this cannot create cycles.
 
 ---
 
@@ -313,7 +329,8 @@ Keeping the formal definition as a separate, fixed part prepares for lecture scr
 2. Rewrite every `data-ref` and `refs[]` entry that points to an alias ID so it points to the concept's ID.
 3. Add `names` (title plus word forms) and a one-line `summary` to every concept and stub.
 4. Create the topic `commutative-algebra` containing all current full concepts.
-5. Run `validate.js`; the site must look the same as before with "All concepts" selected.
+5. Page contents (section 6): remove the motivation, example and proposition blocks, and add a one-sentence intuition to each full concept. Links that only appeared in removed blocks disappear, so `refs[]` is recomputed from what remains, and stubs that are no longer linked from anywhere are deleted (the same cleanup rule as `delete.js`). This step changes what the site shows and can be done separately from steps 1–4.
+6. Run `validate.js`; apart from step 5, the site must look the same as before with "All concepts" selected.
 
 Order of work after the migration: shared code file with `topicConcepts` → topic selector in `graph.html` → `topic.js` → `delete.js` step 5 → `validate.js` checks → `generate.js` changes.
 
@@ -326,7 +343,7 @@ Order of work after the migration: shared code file with `topicConcepts` → top
 - **Lecture order:** how to store the order of a lecture script once that is built.
 - **Private access for lecturers:** the repository and site are public, so nothing on them is private. Lecturer-only access would need a host with login (it can stay static).
 - **Copyright of lecture material:** publishing transformed scripts, and feeding them into the public pool, needs the lecturer's permission.
-- **What counts as a node:** definitions only, or theorems and examples too?
+- **What counts as a node:** definitions and named theorems (section 6). Examples and unnamed results are not nodes.
 - **Scale:** one file works for hundreds of concepts. At thousands, split into one file per concept plus a small index (still static).
 - **Review status:** mark concepts as reviewed vs. unreviewed, and give learners a way to report errors.
 
@@ -362,6 +379,10 @@ For now, an adjective is linked to the noun it is defined for: "Noetherian" link
 Later, the system could know which concepts also satisfy other definitions: an integral domain is a ring, a ring is an abelian group under addition, and so on. Then properties of rings could be shown for integral domains too, and these relationships would give graphs of their own.
 
 Note: the `required` classification (P3) already distinguishes, in its reasoning, between "X is a Y" (is-a parent) and "Y is an ingredient of X's definition". Storing which of the two applies would be a cheap first step toward this.
+
+### A "uses" graph of theorems
+
+In lecture scripts, a graph of which theorem uses which in its proof would be interesting. Named theorems in proofs are already marked as links, but count as `enriches` and are not drawn. To show this graph later, the system only needs to remember that a link came from a proof.
 
 ### Long property lists
 
