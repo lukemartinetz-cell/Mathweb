@@ -310,7 +310,9 @@ Removed compared with today: **motivation** ("why"), **examples** ("cases") and 
 
 ### Proof length
 
-Proposed (not decided yet): a proof is written out in full if it fits within a maximum length; otherwise a short **proof sketch** (the key idea and the main steps) is shown instead, clearly labelled "Proof sketch", so the reader knows it is not complete. `generate.js` checks the length after generation and flags proofs that are too long.
+A proof is written out **in full if it fits within about 250 words**. If it does not, a short **proof sketch** (the key idea and the main steps) is shown instead, clearly labelled "Proof sketch", so the reader knows it is not complete.
+
+The AI follows length instructions only roughly, so `generate.js` counts the words afterwards and flags full proofs that came out too long. The 250-word limit is a starting point, to be adjusted once real output can be compared.
 
 ### Named theorems
 
