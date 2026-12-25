@@ -123,26 +123,18 @@
         "homomorphism of rings"
       ],
       "summary": "A map between rings preserving addition, multiplication and 1.",
-      "inline": "A ring homomorphism is a map between <span class=\"t\" data-ref=\"ring\">rings</span> that preserves addition, multiplication, and the multiplicative identity. It is the structure-preserving notion of morphism in the <span class=\"t\" data-ref=\"category-of-commutative-rings\">category of (commutative) rings</span>.",
+      "inline": "A ring homomorphism is a map between <span class=\"t\" data-ref=\"ring\">rings</span> that preserves addition, multiplication and \\(1\\).",
       "refs": [
-        {
-          "id": "commutative-ring",
-          "type": "required"
-        },
         {
           "id": "ring",
           "type": "required"
         },
         {
-          "id": "category-of-commutative-rings",
-          "type": "enriches"
-        },
-        {
-          "id": "abelian-group",
-          "type": "enriches"
-        },
-        {
           "id": "subring",
+          "type": "enriches"
+        },
+        {
+          "id": "direct-product",
           "type": "enriches"
         }
       ],
@@ -151,25 +143,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A ring homomorphism is a map between rings that is compatible with all the arithmetic, so computing before or after applying it gives the same result."
+            "body": "A ring homomorphism is a map between <span class=\"t\" data-ref=\"ring\">rings</span> that is compatible with all the arithmetic, so computing before or after applying it gives the same result."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) and \\(S\\) be <span class=\"t\" data-ref=\"commutative-ring\">commutative rings</span> with identity. A <em>ring homomorphism</em> \\(\\varphi: R \\to S\\) is a function satisfying<br>(i) \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b)\\) for all \\(a, b \\in R\\),<br>(ii) \\(\\varphi(ab) = \\varphi(a)\\varphi(b)\\) for all \\(a, b \\in R\\),<br>(iii) \\(\\varphi(1_R) = 1_S\\)."
+            "body": "Let \\(\\lnk{ring}{R}\\) and \\(\\lnk{ring}{S}\\) be <span class=\"t\" data-ref=\"ring\">rings</span>. A <em>ring homomorphism</em> is a map \\(\\varphi \\colon R \\to S\\) such that for all \\(a, b \\in R\\):<br>(i) \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b)\\);<br>(ii) \\(\\varphi(ab) = \\varphi(a)\\varphi(b)\\);<br>(iii) \\(\\varphi(1) = 1\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "A function \\(\\varphi: R \\to S\\) is a ring homomorphism if and only if it is a homomorphism of additive <span class=\"t\" data-ref=\"abelian-group\">abelian groups</span> that is also multiplicative and sends \\(1_R\\) to \\(1_S\\).",
-              "A function \\(\\varphi: R \\to S\\) is a ring homomorphism if and only if its graph \\(\\{(r, \\varphi(r)) : r \\in R\\} \\subseteq R \\times S\\) is a <span class=\"t\" data-ref=\"subring\">subring</span> of the product ring projecting isomorphically onto \\(R\\)."
-            ]
+              "A map \\(\\varphi \\colon R \\to S\\) is a ring homomorphism if and only if its graph \\(\\{ (a, \\varphi(a)) : a \\in R \\}\\) is a <span class=\"t\" data-ref=\"subring\">subring</span> of the <span class=\"t\" data-ref=\"direct-product\">direct product</span> \\(\\lnk{direct-product}{R \\times S}\\)."
+            ],
+            "proof": "The graph \\(\\Gamma\\) contains \\((1, \\varphi(1))\\), which is the identity \\((1, 1)\\) of \\(R \\times S\\) exactly when \\(\\varphi(1) = 1\\). It is closed under addition exactly when \\((a + b, \\varphi(a) + \\varphi(b)) \\in \\Gamma\\), i.e. \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b)\\), and under multiplication exactly when \\(\\varphi(ab) = \\varphi(a)\\varphi(b)\\). If \\(\\varphi\\) is additive, then \\(\\varphi(-a) = -\\varphi(a)\\), so \\(\\Gamma\\) is also closed under negation; conversely closure under addition already gives (i). Hence \\(\\Gamma\\) is a <span class=\"t\" data-ref=\"subring\">subring</span> if and only if (i)–(iii) hold."
           }
         ],
         "related": []
       },
-      "generated": "2026-05-31"
+      "generated": "2026-12-25"
     },
     {
       "id": "quotient-ring",
@@ -193,10 +185,11 @@
       "title": "Maximal Ideal",
       "names": [
         "maximal ideal",
-        "maximal ideals"
+        "maximal ideals",
+        "maximal"
       ],
       "summary": "A proper ideal of a commutative ring not contained in any larger proper ideal.",
-      "inline": "A maximal <span class=\"t\" data-ref=\"ideal\">ideal</span> of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) is a <span class=\"t\" data-ref=\"ideal\">proper ideal</span> that is not strictly contained in any other <span class=\"t\" data-ref=\"ideal\">proper ideal</span>. Equivalently, \\(\\mathfrak{m}\\) is maximal precisely when the <span class=\"t\" data-ref=\"quotient-ring\">quotient</span> \\(R/\\mathfrak{m}\\) is a <span class=\"t\" data-ref=\"field\">field</span>.",
+      "inline": "A maximal ideal of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> is a proper <span class=\"t\" data-ref=\"ideal\">ideal</span> that is not contained in any larger proper <span class=\"t\" data-ref=\"ideal\">ideal</span>.",
       "refs": [
         {
           "id": "commutative-ring",
@@ -213,18 +206,6 @@
         {
           "id": "field",
           "type": "enriches"
-        },
-        {
-          "id": "zero-ideal",
-          "type": "enriches"
-        },
-        {
-          "id": "zero-ring",
-          "type": "enriches"
-        },
-        {
-          "id": "unit",
-          "type": "enriches"
         }
       ],
       "page": {
@@ -232,37 +213,37 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A maximal ideal is an ideal that is as large as possible without being the whole ring."
+            "body": "A maximal ideal is an <span class=\"t\" data-ref=\"ideal\">ideal</span> that is as large as possible without being the whole ring."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{m} \\subsetneq R\\) is called <em>maximal</em> if it is a <span class=\"t\" data-ref=\"ideal\">proper ideal</span> and there is no <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{a}\\) with \\(\\mathfrak{m} \\subsetneq \\mathfrak{a} \\subsetneq R\\); that is, whenever \\(\\mathfrak{a}\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span> with \\(\\mathfrak{m} \\subseteq \\mathfrak{a} \\subseteq R\\), one has \\(\\mathfrak{a} = \\mathfrak{m}\\) or \\(\\mathfrak{a} = R\\)."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\lnk{ideal}{\\mathfrak{m}}\\) of \\(R\\) is called <em>maximal</em> if \\(\\mathfrak{m} \\neq R\\) and there is no <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{a}\\) with \\(\\mathfrak{m} \\subsetneq \\mathfrak{a} \\subsetneq R\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "The <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> <span class=\"t\" data-ref=\"quotient-ring\">\\(R/\\mathfrak{m}\\)</span> is a <span class=\"t\" data-ref=\"field\">field</span> .",
-              "\\(\\mathfrak{m}\\) is a <span class=\"t\" data-ref=\"ideal\">proper ideal</span> and for every \\(x \\in R \\setminus \\mathfrak{m}\\) there exists \\(y \\in R\\) with \\(1 - xy \\in \\mathfrak{m}\\).",
-              "\\(\\mathfrak{m}\\) is a maximal element, with respect to inclusion, of the set of proper <span class=\"t\" data-ref=\"ideal\">ideals</span> of \\(R\\)."
+              "\\(\\mathfrak{m}\\) is maximal if and only if the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(\\lnk{quotient-ring}{R/\\mathfrak{m}}\\) is a <span class=\"t\" data-ref=\"field\">field</span>.",
+              "\\(\\mathfrak{m}\\) is maximal if and only if \\(\\mathfrak{m} \\neq R\\) and for every \\(x \\in R \\setminus \\mathfrak{m}\\) there is \\(r \\in R\\) with \\(1 - rx \\in \\mathfrak{m}\\)."
             ],
-            "proof": "We prove that \\(\\mathfrak{m}\\) is maximal if and only if \\(R/\\mathfrak{m}\\) is a <span class=\"t\" data-ref=\"field\">field</span>, and along the way the third characterization is merely a restatement of the definition. There is an inclusion-preserving bijection between <span class=\"t\" data-ref=\"ideal\">ideals</span> of \\(R\\) containing \\(\\mathfrak{m}\\) and <span class=\"t\" data-ref=\"ideal\">ideals</span> of \\(R/\\mathfrak{m}\\), given by \\(\\mathfrak{a} \\mapsto \\mathfrak{a}/\\mathfrak{m}\\), the correspondence theorem for the canonical projection \\(\\pi: R \\to R/\\mathfrak{m}\\). Under this bijection \\(\\mathfrak{m}\\) corresponds to the <span class=\"t\" data-ref=\"zero-ideal\">zero ideal</span> and \\(R\\) corresponds to \\(R/\\mathfrak{m}\\) itself. Thus \\(\\mathfrak{m}\\) is maximal, meaning there is no <span class=\"t\" data-ref=\"ideal\">ideal</span> strictly between \\(\\mathfrak{m}\\) and \\(R\\), if and only if \\(R/\\mathfrak{m}\\) has no <span class=\"t\" data-ref=\"ideal\">ideal</span> strictly between \\((0)\\) and the whole ring, i.e. \\(R/\\mathfrak{m}\\) has exactly the two <span class=\"t\" data-ref=\"ideal\">ideals</span> \\((0)\\) and \\(R/\\mathfrak{m}\\), and is not the <span class=\"t\" data-ref=\"zero-ring\">zero ring</span>. A nonzero <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> has only these two <span class=\"t\" data-ref=\"ideal\">ideals</span> precisely when it is a <span class=\"t\" data-ref=\"field\">field</span>: if it is a <span class=\"t\" data-ref=\"field\">field</span>, every nonzero element is a <span class=\"t\" data-ref=\"unit\">unit</span> and any nonzero <span class=\"t\" data-ref=\"ideal\">ideal</span> contains a <span class=\"t\" data-ref=\"unit\">unit</span>, hence equals the ring; conversely, if the only <span class=\"t\" data-ref=\"ideal\">ideals</span> are \\((0)\\) and the whole ring, then for any nonzero \\(a\\) the principal <span class=\"t\" data-ref=\"ideal\">ideal</span> \\((a)\\) is nonzero, hence equals the ring, so \\(1 \\in (a)\\) and \\(a\\) is a <span class=\"t\" data-ref=\"unit\">unit</span>. This proves the equivalence with the first characterization. For the second characterization, \\(x \\in R \\setminus \\mathfrak{m}\\) means the class \\(\\bar{x}\\) is nonzero in \\(R/\\mathfrak{m}\\); the existence of \\(y\\) with \\(1 - xy \\in \\mathfrak{m}\\) means \\(\\bar{x}\\bar{y} = \\bar{1}\\), i.e. \\(\\bar{x}\\) is a <span class=\"t\" data-ref=\"unit\">unit</span>. Requiring this for all such \\(x\\) is exactly the statement that every nonzero element of \\(R/\\mathfrak{m}\\) is invertible, which again says \\(R/\\mathfrak{m}\\) is a <span class=\"t\" data-ref=\"field\">field</span>."
+            "proof": "Suppose \\(\\mathfrak{m}\\) is maximal and \\(x \\notin \\mathfrak{m}\\). The set \\(\\mathfrak{m} + Rx = \\{ m + rx : m \\in \\mathfrak{m},\\ r \\in R \\}\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span> strictly containing \\(\\mathfrak{m}\\), so it equals \\(R\\); writing \\(1 = m + rx\\) gives \\(1 - rx \\in \\mathfrak{m}\\). If the second condition holds, then \\(R/\\mathfrak{m}\\) has \\(1 \\neq 0\\) because \\(\\mathfrak{m} \\neq R\\), and every nonzero class \\(x + \\mathfrak{m}\\) has the inverse \\(r + \\mathfrak{m}\\), so \\(R/\\mathfrak{m}\\) is a <span class=\"t\" data-ref=\"field\">field</span>. Finally, let \\(R/\\mathfrak{m}\\) be a <span class=\"t\" data-ref=\"field\">field</span>; then \\(\\mathfrak{m} \\neq R\\) since \\(1 \\neq 0\\) in a <span class=\"t\" data-ref=\"field\">field</span>. If \\(\\mathfrak{a}\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span> with \\(\\mathfrak{m} \\subsetneq \\mathfrak{a}\\), pick \\(x \\in \\mathfrak{a} \\setminus \\mathfrak{m}\\) and \\(r\\) with \\((r + \\mathfrak{m})(x + \\mathfrak{m}) = 1 + \\mathfrak{m}\\). Then \\(1 - rx \\in \\mathfrak{m} \\subseteq \\mathfrak{a}\\) and \\(rx \\in \\mathfrak{a}\\), so \\(1 \\in \\mathfrak{a}\\) and \\(\\mathfrak{a} = R\\). Hence \\(\\mathfrak{m}\\) is maximal."
           }
         ],
         "related": []
       },
-      "generated": "2026-07-03"
+      "generated": "2026-12-25"
     },
     {
       "id": "prime-ideal",
       "title": "Prime Ideal",
       "names": [
         "prime ideal",
-        "prime ideals"
+        "prime ideals",
+        "prime"
       ],
       "summary": "A proper ideal p of a commutative ring such that ab in p implies a in p or b in p.",
-      "inline": "A prime <span class=\"t\" data-ref=\"ideal\">ideal</span> of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) is a proper <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{p}\\subsetneq R\\) such that whenever \\(ab\\in\\mathfrak{p}\\), either \\(a\\in\\mathfrak{p}\\) or \\(b\\in\\mathfrak{p}\\). Equivalently, the <span class=\"t\" data-ref=\"quotient-ring\">quotient</span> \\(R/\\mathfrak{p}\\) is an <span class=\"t\" data-ref=\"integral-domain\">integral domain</span>.",
+      "inline": "A prime ideal of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> is a proper <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{p}\\) such that \\(ab \\in \\mathfrak{p}\\) implies \\(a \\in \\mathfrak{p}\\) or \\(b \\in \\mathfrak{p}\\).",
       "refs": [
         {
           "id": "commutative-ring",
@@ -281,19 +262,7 @@
           "type": "enriches"
         },
         {
-          "id": "maximal-ideal",
-          "type": "enriches"
-        },
-        {
           "id": "multiplicatively-closed-subset",
-          "type": "enriches"
-        },
-        {
-          "id": "localization-of-rings",
-          "type": "enriches"
-        },
-        {
-          "id": "local-ring",
           "type": "enriches"
         }
       ],
@@ -302,27 +271,26 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A prime ideal behaves like the multiples of a prime number: if a product is in it, one of the factors already is."
+            "body": "A prime ideal behaves like the multiples of a prime number: if a product lies in it, one of the factors already does."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{p}\\subseteq R\\) is called a <em>prime <span class=\"t\" data-ref=\"ideal\">ideal</span></em> if \\(\\mathfrak{p}\\neq R\\) and for all \\(a,b\\in R\\),<br>\\[ ab\\in\\mathfrak{p}\\;\\Longrightarrow\\;a\\in\\mathfrak{p}\\;\\text{or}\\;b\\in\\mathfrak{p}. \\]"
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\lnk{ideal}{\\mathfrak{p}}\\) of \\(R\\) is called <em>prime</em> if \\(\\mathfrak{p} \\neq R\\) and for all \\(a, b \\in R\\), \\(ab \\in \\mathfrak{p}\\) implies \\(a \\in \\mathfrak{p}\\) or \\(b \\in \\mathfrak{p}\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "The <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(R/\\mathfrak{p}\\) is an <span class=\"t\" data-ref=\"integral-domain\">integral domain</span>.",
-              "The set \\(S=R\\setminus\\mathfrak{p}\\) is a <span class=\"t\" data-ref=\"multiplicatively-closed-subset\">multiplicatively closed subset</span> of \\(R\\) containing \\(1\\) and not containing \\(0\\).",
-              "Whenever \\(\\mathfrak{a},\\mathfrak{b}\\subseteq R\\) are <span class=\"t\" data-ref=\"ideal\">ideals</span> with \\(\\mathfrak{a}\\mathfrak{b}\\subseteq\\mathfrak{p}\\), one has \\(\\mathfrak{a}\\subseteq\\mathfrak{p}\\) or \\(\\mathfrak{b}\\subseteq\\mathfrak{p}\\).",
-              "The <span class=\"t\" data-ref=\"localization-of-rings\">localisation</span> <span class=\"t\" data-ref=\"localization-of-rings\">\\(R_{\\mathfrak{p}}\\)</span> at \\(\\mathfrak{p}\\) is a <span class=\"t\" data-ref=\"local-ring\">local ring</span> with <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> \\(\\mathfrak{p}R_{\\mathfrak{p}}\\)."
+              "\\(\\mathfrak{p}\\) is prime if and only if the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(\\lnk{quotient-ring}{R/\\mathfrak{p}}\\) is an <span class=\"t\" data-ref=\"integral-domain\">integral domain</span>.",
+              "\\(\\mathfrak{p}\\) is prime if and only if its complement \\(R \\setminus \\mathfrak{p}\\) is a <span class=\"t\" data-ref=\"multiplicatively-closed-subset\">multiplicatively closed subset</span> of \\(R\\)."
             ],
-            "proof": "Write \\(\\mathfrak{p}\\) for the given <span class=\"t\" data-ref=\"ideal\">ideal</span> and let the four conditions be labelled (1)–(4) in the order stated; we show each is equivalent to the definition.<br><br>For (1), suppose \\(\\mathfrak{p}\\) is prime. Then \\(\\mathfrak{p}\\neq R\\) implies \\(R/\\mathfrak{p}\\) is nonzero. Given \\(\\bar a\\bar b=0\\) in \\(R/\\mathfrak{p}\\), we have \\(ab\\in\\mathfrak{p}\\), hence \\(a\\in\\mathfrak{p}\\) or \\(b\\in\\mathfrak{p}\\), giving \\(\\bar a=0\\) or \\(\\bar b=0\\). Conversely, if \\(R/\\mathfrak{p}\\) is a domain it is nonzero so \\(\\mathfrak{p}\\neq R\\), and \\(ab\\in\\mathfrak{p}\\) forces \\(\\bar a\\bar b=0\\), hence \\(a\\) or \\(b\\) lies in \\(\\mathfrak{p}\\).<br><br>For (2), if \\(\\mathfrak{p}\\) is prime then \\(1\\notin\\mathfrak{p}\\) so \\(1\\in S\\); if \\(s,t\\in S\\) but \\(st\\in\\mathfrak{p}\\), primality forces \\(s\\) or \\(t\\) in \\(\\mathfrak{p}\\), contradiction. Conversely, if \\(S=R\\setminus\\mathfrak{p}\\) is multiplicatively closed and contains \\(1\\), then \\(1\\notin\\mathfrak{p}\\) so \\(\\mathfrak{p}\\neq R\\); and if \\(a,b\\notin\\mathfrak{p}\\) then \\(ab\\in S\\), so \\(ab\\notin\\mathfrak{p}\\), establishing the contrapositive of the prime condition.<br><br>For (3), assume \\(\\mathfrak{p}\\) prime and \\(\\mathfrak{a}\\mathfrak{b}\\subseteq\\mathfrak{p}\\); if \\(\\mathfrak{a}\\not\\subseteq\\mathfrak{p}\\), pick \\(a\\in\\mathfrak{a}\\setminus\\mathfrak{p}\\). For every \\(b\\in\\mathfrak{b}\\), \\(ab\\in\\mathfrak{p}\\), so \\(b\\in\\mathfrak{p}\\); thus \\(\\mathfrak{b}\\subseteq\\mathfrak{p}\\). Conversely, given the <span class=\"t\" data-ref=\"ideal\">ideal</span>-theoretic condition, take principal <span class=\"t\" data-ref=\"ideal\">ideals</span> \\(\\mathfrak{a}=(a)\\) and \\(\\mathfrak{b}=(b)\\): if \\(ab\\in\\mathfrak{p}\\) then \\((a)(b)\\subseteq\\mathfrak{p}\\), so \\((a)\\subseteq\\mathfrak{p}\\) or \\((b)\\subseteq\\mathfrak{p}\\), giving the element-wise condition; \\(\\mathfrak{p}\\neq R\\) follows by taking \\(\\mathfrak{a}=\\mathfrak{b}=R\\) and noting \\(R\\cdot R=R\\not\\subseteq\\mathfrak{p}\\).<br><br>For (4), if \\(\\mathfrak{p}\\) is prime, then \\(S=R\\setminus\\mathfrak{p}\\) is multiplicatively closed by (2), and \\(R_{\\mathfrak{p}}=S^{-1}R\\) is well-defined and nonzero (since \\(0\\notin S\\) means \\(1/1\\neq 0\\)). Its <span class=\"t\" data-ref=\"ideal\">ideals</span> correspond bijectively to <span class=\"t\" data-ref=\"ideal\">ideals</span> of \\(R\\) disjoint from \\(S\\), i.e. contained in \\(\\mathfrak{p}\\); the maximum such is \\(\\mathfrak{p}\\) itself, so \\(\\mathfrak{p}R_{\\mathfrak{p}}\\) is the unique <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span>. Conversely, if \\(R_{\\mathfrak{p}}\\) is local with <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> \\(\\mathfrak{p}R_{\\mathfrak{p}}\\), then \\(R_{\\mathfrak{p}}\\) is nonzero so \\(\\mathfrak{p}\\neq R\\); and if \\(ab\\in\\mathfrak{p}\\) but \\(a,b\\notin\\mathfrak{p}\\), then \\(a/1\\) and \\(b/1\\) are units in \\(R_{\\mathfrak{p}}\\) yet their product lies in \\(\\mathfrak{p}R_{\\mathfrak{p}}\\), contradicting that the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> contains no units."
+            "proof": "In \\(R/\\mathfrak{p}\\), the class \\(a + \\mathfrak{p}\\) is zero exactly when \\(a \\in \\mathfrak{p}\\), and \\((a + \\mathfrak{p})(b + \\mathfrak{p}) = ab + \\mathfrak{p}\\). So \\(1 \\neq 0\\) in \\(R/\\mathfrak{p}\\) means \\(\\mathfrak{p} \\neq R\\), and \\(R/\\mathfrak{p}\\) has no nonzero elements with product zero exactly when \\(ab \\in \\mathfrak{p}\\) forces \\(a \\in \\mathfrak{p}\\) or \\(b \\in \\mathfrak{p}\\). This is the first characterization. For the second, \\(1 \\in R \\setminus \\mathfrak{p}\\) means \\(\\mathfrak{p} \\neq R\\), and \\(R \\setminus \\mathfrak{p}\\) is closed under multiplication exactly when \\(a, b \\notin \\mathfrak{p}\\) implies \\(ab \\notin \\mathfrak{p}\\), which is the contrapositive of the prime condition."
           }
         ],
         "related": []
-      }
+      },
+      "generated": "2026-12-25"
     },
     {
       "id": "unit",
@@ -331,17 +299,18 @@
         "unit",
         "units",
         "invertible element",
-        "invertible elements"
+        "invertible elements",
+        "invertible"
       ],
       "summary": "An element of a commutative ring that has a multiplicative inverse.",
-      "inline": "A <em>unit</em> in a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> <span class=\"t\" data-ref=\"commutative-ring\">\\(R\\)</span> is an element possessing a multiplicative inverse. The units of \\(R\\) form an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\(R^\\times\\) under multiplication.",
+      "inline": "A unit of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> is an element that has a multiplicative inverse.",
       "refs": [
         {
           "id": "commutative-ring",
           "type": "required"
         },
         {
-          "id": "abelian-group",
+          "id": "principal-ideal",
           "type": "enriches"
         },
         {
@@ -349,19 +318,11 @@
           "type": "enriches"
         },
         {
-          "id": "image-of-ring-homomorphism",
+          "id": "ideal",
           "type": "enriches"
         },
         {
-          "id": "principal-ideal",
-          "type": "enriches"
-        },
-        {
-          "id": "prime-ideal",
-          "type": "enriches"
-        },
-        {
-          "id": "quotient-ring",
+          "id": "krulls-theorem",
           "type": "enriches"
         }
       ],
@@ -375,23 +336,21 @@
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> with multiplicative identity \\(1\\). An element \\(u \\in R\\) is called a <em>unit</em> if there exists \\(v \\in R\\) such that \\(uv = 1\\). The set of all units of \\(R\\) is denoted \\(R^\\times\\) (or \\(R^*\\) or \\(U(R)\\))."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An element \\(u \\in R\\) is called a <em>unit</em> if there is \\(v \\in R\\) with \\(uv = 1\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "The <span class=\"t\" data-ref=\"principal-ideal\">principal ideal</span> generated by \\(u\\) is the whole ring: \\((u) = R\\).",
-              "The element \\(u\\) is not contained in any <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> of \\(R\\).",
-              "The element \\(u\\) is not contained in any <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> of \\(R\\), provided \\(R\\) is nonzero.",
-              "The <span class=\"t\" data-ref=\"image-of-ring-homomorphism\">image</span> of \\(u\\) in every <span class=\"t\" data-ref=\"quotient-ring\">quotient</span> <span class=\"t\" data-ref=\"quotient-ring\">\\(R/\\mathfrak{m}\\)</span> by a <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> <span class=\"t\" data-ref=\"maximal-ideal\">\\(\\mathfrak{m}\\)</span> is nonzero."
+              "\\(u\\) is a unit if and only if the <span class=\"t\" data-ref=\"principal-ideal\">principal ideal</span> \\(\\lnk{principal-ideal}{(u)} = \\{ ru : r \\in R \\}\\) equals \\(R\\).",
+              "\\(u\\) is a unit if and only if \\(u\\) lies in no <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> of \\(R\\)."
             ],
-            "proof": "Suppose \\(u\\) is a unit with inverse \\(v\\). Then \\(1 = uv \\in (u)\\), so \\((u) = R\\). Conversely, if \\((u) = R\\), then \\(1 \\in (u)\\), meaning \\(1 = uv\\) for some \\(v \\in R\\), so \\(u\\) is a unit.<br><br>Now assume \\(u\\) is a unit. If \\(\\mathfrak{m}\\) is any maximal (or more generally proper) ideal containing \\(u\\), then \\(1 = uv \\in \\mathfrak{m}\\), contradicting properness. Thus \\(u\\) lies in no <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span>. Conversely, if \\(u\\) is not a unit, then \\((u) \\subsetneq R\\) is a proper ideal, hence is contained in some <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> by Zorn's lemma, so \\(u\\) belongs to some <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span>. This proves the equivalence with the second characterization. The third is similar, noting that every <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> is prime, and in a nonzero ring proper ideals are contained in maximal (hence prime) ideals.<br><br>Finally, \\(u\\) lies outside every <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> \\(\\mathfrak{m}\\) if and only if its <span class=\"t\" data-ref=\"image-of-ring-homomorphism\">image</span> in \\(R/\\mathfrak{m}\\) is nonzero for every \\(\\mathfrak{m}\\), proving the last equivalence."
+            "proof": "If \\(uv = 1\\), then \\(r = (rv)u \\in (u)\\) for every \\(r\\), so \\((u) = R\\); conversely \\(1 \\in (u)\\) gives \\(v\\) with \\(vu = 1\\). If \\(u\\) is a unit, every <span class=\"t\" data-ref=\"ideal\">ideal</span> containing \\(u\\) contains \\(1\\) and is all of \\(R\\), so no <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> contains \\(u\\). If \\(u\\) is not a unit, \\((u)\\) is a proper <span class=\"t\" data-ref=\"ideal\">ideal</span>, so by <span class=\"t\" data-ref=\"krulls-theorem\">Krull's theorem</span> it lies in a <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span>, which then contains \\(u\\)."
           }
         ],
         "related": []
       },
-      "generated": "2026-05-31"
+      "generated": "2026-12-25"
     },
     {
       "id": "principal-ideal",
@@ -437,26 +396,34 @@
         "ring of fractions"
       ],
       "summary": "The ring of fractions r/s of a commutative ring R with denominators s from a multiplicatively closed subset S.",
-      "inline": "Given a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> <span class=\"t\" data-ref=\"commutative-ring\">\\(R\\)</span> and a multiplicatively closed subset \\(S \\subseteq R\\), the localization \\(S^{-1}R\\) is a new ring in which every element of \\(S\\) becomes a <span class=\"t\" data-ref=\"unit\">unit</span>. It is constructed as a ring of formal fractions \\(r/s\\) with \\(r \\in R\\) and \\(s \\in S\\), generalizing the passage from \\(\\mathbb{Z}\\) to \\(\\mathbb{Q}\\).",
+      "inline": "The localization \\(S^{-1}R\\) of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) at a <span class=\"t\" data-ref=\"multiplicatively-closed-subset\">multiplicatively closed subset</span> \\(S\\) is the ring of fractions \\(r/s\\) with \\(r \\in R\\) and \\(s \\in S\\).",
       "refs": [
         {
           "id": "commutative-ring",
           "type": "required"
         },
         {
-          "id": "unit",
+          "id": "multiplicatively-closed-subset",
           "type": "required"
         },
         {
+          "id": "cartesian-product",
+          "type": "enriches"
+        },
+        {
+          "id": "equivalence-relation",
+          "type": "enriches"
+        },
+        {
           "id": "ring-homomorphism",
-          "type": "required"
+          "type": "enriches"
         },
         {
           "id": "universal-property",
           "type": "enriches"
         },
         {
-          "id": "ideal",
+          "id": "unit",
           "type": "enriches"
         }
       ],
@@ -465,26 +432,28 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "Localization adds fractions to a ring, making the chosen denominators invertible, the way the rational numbers are built from the integers."
+            "body": "Localization adds fractions to a ring so that the chosen denominators become invertible, the way the rational numbers are built from the integers."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and let \\(S \\subseteq R\\) be a <em>multiplicatively closed subset</em>, meaning that \\(1 \\in S\\) and \\(s, t \\in S\\) implies \\(st \\in S\\). Define a relation \\(\\sim\\) on \\(R \\times S\\) by<br>\\[(r, s) \\sim (r', s') \\iff \\exists\\, u \\in S \\text{ such that } u(s'r - sr') = 0.\\]<br>This is an equivalence relation; denote the class of \\((r, s)\\) by \\(r/s\\), and let \\(S^{-1}R\\) be the set of equivalence classes. Addition and multiplication are defined by<br>\\[\\frac{r}{s} + \\frac{r'}{s'} := \\frac{s'r + sr'}{ss'}, \\qquad \\frac{r}{s} \\cdot \\frac{r'}{s'} := \\frac{rr'}{ss'},\\]<br>with zero \\(0/1\\) and <span class=\"t\" data-ref=\"unit\">unit</span> \\(1/1\\). These operations are well defined and turn \\(S^{-1}R\\) into a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>, the <em>localization</em> of \\(R\\) at \\(S\\). The canonical map \\(\\iota \\colon R \\to S^{-1}R\\), \\(r \\mapsto r/1\\), is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> sending every \\(s \\in S\\) to a <span class=\"t\" data-ref=\"unit\">unit</span>.",
-            "proof": "We verify that \\(\\sim\\) is an equivalence relation. Reflexivity and symmetry are immediate from the definition. For transitivity, suppose \\((r,s) \\sim (r',s')\\) and \\((r',s') \\sim (r'',s'')\\), so there exist \\(u, v \\in S\\) with \\(u(s'r - sr') = 0\\) and \\(v(s''r' - s'r'') = 0\\). Multiplying the first equation by \\(vs''\\) and the second by \\(us\\) and adding,<br>\\[uvs'(s''r - sr'') = uvs''(s'r - sr') + uvs(s''r' - s'r'') = 0.\\]<br>Since \\(uvs' \\in S\\), this shows \\((r,s) \\sim (r'',s'')\\).<br><br>Next, we check that addition and multiplication are well defined. Suppose \\(r/s = r_1/s_1\\), witnessed by \\(u(s_1 r - s r_1) = 0\\) for some \\(u \\in S\\). For multiplication by \\(r'/s'\\), we compute<br>\\[u(s_1 s' \\cdot rr' - s s' \\cdot r_1 r') = u r' s'(s_1 r - s r_1) = 0,\\]<br>so \\(rr'/ss' = r_1 r'/s_1 s'\\). For addition,<br>\\[u\\big(s_1 s'(s'r + sr') - ss'(s' r_1 + s_1 r')\\big) \\\\ = u s'^2 (s_1 r - s r_1) = 0,\\]<br>so \\((s'r + sr')/(ss') = (s' r_1 + s_1 r')/(s_1 s')\\). A symmetric argument handles the second coordinate. The ring axioms are then routinely inherited from \\(R\\): commutativity, associativity, and distributivity are straightforward, with \\(0/1\\) acting as the additive identity and \\(1/1\\) as the multiplicative identity.<br><br>Finally, \\(\\iota(r) = r/1\\) preserves sums and products by definition, and for \\(s \\in S\\) we have \\((s/1)(1/s) = s/s = 1/1\\), so \\(\\iota(s)\\) is a <span class=\"t\" data-ref=\"unit\">unit</span> in \\(S^{-1}R\\)."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and \\(\\lnk{multiplicatively-closed-subset}{S} \\subseteq R\\) a <span class=\"t\" data-ref=\"multiplicatively-closed-subset\">multiplicatively closed subset</span>. On \\(\\lnk{cartesian-product}{R \\times S}\\) define the <span class=\"t\" data-ref=\"equivalence-relation\">equivalence relation</span> \\[(r, s) \\sim (r', s') \\iff t(rs' - r's) = 0 \\text{ for some } t \\in S,\\] and write \\(r/s\\) for the class of \\((r, s)\\). The <em>localization</em> \\(S^{-1}R\\) is the set of these classes with \\[\\frac{r}{s} + \\frac{r'}{s'} = \\frac{rs' + r's}{ss'}, \\qquad \\frac{r}{s} \\cdot \\frac{r'}{s'} = \\frac{rr'}{ss'}.\\] It is a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> with zero \\(0/1\\) and identity \\(1/1\\), and \\(\\iota \\colon R \\to S^{-1}R\\), \\(r \\mapsto r/1\\), is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>.",
+            "proof": "Reflexivity and symmetry of \\(\\sim\\) are clear. For transitivity, if \\(t(rs' - r's) = 0\\) and \\(t'(r's'' - r''s') = 0\\), multiply the first by \\(t's''\\), the second by \\(ts\\), and add: \\(tt's'(rs'' - r''s) = 0\\) with \\(tt's' \\in S\\). The operations are well defined: replacing \\((r, s)\\) by an equivalent \\((r_1, s_1)\\) with \\(t(rs_1 - r_1s) = 0\\) changes the numerators and denominators of sum and product by expressions killed by \\(t\\), so the results are equivalent. The ring axioms then follow from those of \\(R\\) by computing with representatives, and \\(\\iota\\) preserves sums, products and \\(1\\) by the formulas above.",
+            "proof_sketch": true
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "<span class=\"t\" data-ref=\"universal-property\">Universal property</span>: the pair \\((S^{-1}R, \\iota)\\) is initial among <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphisms</span> \\(\\varphi \\colon R \\to T\\) such that \\(\\varphi(s)\\) is a <span class=\"t\" data-ref=\"unit\">unit</span> in \\(T\\) for every \\(s \\in S\\); that is, every such \\(\\varphi\\) factors uniquely as \\(\\varphi = \\tilde{\\varphi} \\circ \\iota\\) for a unique <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\tilde{\\varphi} \\colon S^{-1}R \\to T\\).",
-              "Presentation by generators and relations: \\(S^{-1}R\\) is isomorphic to \\(R[x_s : s \\in S]/I\\), where \\(I\\) is the <span class=\"t\" data-ref=\"ideal\">ideal</span> generated by all \\(s x_s - 1\\) for \\(s \\in S\\), with \\(\\iota\\) the composition \\(R \\hookrightarrow R[x_s : s \\in S] \\twoheadrightarrow R[x_s]/I\\)."
+              "\\(S^{-1}R\\) together with \\(\\iota\\) is characterized by a <span class=\"t\" data-ref=\"universal-property\">universal property</span>: \\(\\iota(s)\\) is a <span class=\"t\" data-ref=\"unit\">unit</span> for every \\(s \\in S\\), and for every <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(f \\colon R \\to B\\) into a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(B\\) such that \\(f(s)\\) is a <span class=\"t\" data-ref=\"unit\">unit</span> for all \\(s \\in S\\), there is exactly one <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(g \\colon S^{-1}R \\to B\\) with \\(g \\circ \\iota = f\\)."
             ],
-            "proof": "We prove that the explicit construction satisfies the <span class=\"t\" data-ref=\"universal-property\">universal property</span>. Suppose \\(\\varphi \\colon R \\to T\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> with \\(\\varphi(s) \\in T^\\times\\) for every \\(s \\in S\\). Define \\(\\tilde{\\varphi} \\colon S^{-1}R \\to T\\) by \\(\\tilde{\\varphi}(r/s) := \\varphi(r)\\varphi(s)^{-1}\\). If \\(r/s = r'/s'\\), there exists \\(u \\in S\\) with \\(u(s'r - sr') = 0\\); applying \\(\\varphi\\) gives \\(\\varphi(u)(\\varphi(s')\\varphi(r) - \\varphi(s)\\varphi(r')) = 0\\), and since \\(\\varphi(u)\\) is a <span class=\"t\" data-ref=\"unit\">unit</span> we deduce \\(\\varphi(r)\\varphi(s)^{-1} = \\varphi(r')\\varphi(s')^{-1}\\). Hence \\(\\tilde{\\varphi}\\) is well defined. A direct calculation confirms it is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>, and clearly \\(\\tilde{\\varphi} \\circ \\iota = \\varphi\\). Uniqueness follows because any <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\psi \\colon S^{-1}R \\to T\\) extending \\(\\varphi\\) must satisfy \\(\\psi(1/s) = \\psi(s/1)^{-1} = \\varphi(s)^{-1}\\), forcing \\(\\psi(r/s) = \\varphi(r)\\varphi(s)^{-1}\\).<br><br>For the presentation, let \\(A := R[x_s : s \\in S]/I\\) with \\(I = (sx_s - 1 : s \\in S)\\), and let \\(\\pi \\colon R \\to A\\) be the natural map. In \\(A\\), each image \\(\\bar{s} = \\pi(s)\\) is a <span class=\"t\" data-ref=\"unit\">unit</span> with inverse \\(\\bar{x}_s\\). By the <span class=\"t\" data-ref=\"universal-property\">universal property</span> just established, there is a unique homomorphism \\(\\Phi \\colon S^{-1}R \\to A\\) with \\(\\Phi(r/1) = \\pi(r)\\) and necessarily \\(\\Phi(1/s) = \\bar{x}_s\\). Conversely, define \\(\\Psi \\colon R[x_s : s \\in S] \\to S^{-1}R\\) by sending \\(r \\mapsto r/1\\) and \\(x_s \\mapsto 1/s\\); then \\(\\Psi(sx_s - 1) = 0\\), so \\(\\Psi\\) factors through \\(A\\), giving \\(\\bar{\\Psi} \\colon A \\to S^{-1}R\\). The compositions \\(\\Phi \\circ \\bar{\\Psi}\\) and \\(\\bar{\\Psi} \\circ \\Phi\\) fix the generators on each side, hence are the identity, establishing the isomorphism."
+            "proof": "Each \\(\\iota(s) = s/1\\) has the inverse \\(1/s\\). Given \\(f\\), any \\(g\\) with \\(g \\circ \\iota = f\\) must satisfy \\(g(r/s) = g(r/1)g(1/s) = f(r)f(s)^{-1}\\), which proves uniqueness. Defining \\(g\\) by this formula is well defined: if \\(t(rs' - r's) = 0\\), applying \\(f\\) and cancelling the <span class=\"t\" data-ref=\"unit\">unit</span> \\(f(t)\\) gives \\(f(r)f(s') = f(r')f(s)\\). Checking that \\(g\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> is a direct computation. Any other ring with this property is therefore isomorphic to \\(S^{-1}R\\) by a unique isomorphism compatible with the maps from \\(R\\).",
+            "proof_sketch": true
           }
         ],
         "related": []
-      }
+      },
+      "generated": "2026-12-25"
     },
     {
       "id": "universal-property",
@@ -503,23 +472,6 @@
       }
     },
     {
-      "id": "field-of-fractions",
-      "title": "Field of fractions",
-      "names": [
-        "field of fractions",
-        "fraction field",
-        "quotient field"
-      ],
-      "summary": "The smallest field containing an integral domain, built from fractions r/s with s nonzero.",
-      "stub": true,
-      "inline": "The field of fractions of an integral domain \\(R\\) is the smallest field containing \\(R\\), formed as equivalence classes of fractions \\(r/s\\) with \\(s \\neq 0\\).",
-      "refs": [],
-      "page": {
-        "blocks": [],
-        "related": []
-      }
-    },
-    {
       "id": "integral-domain",
       "title": "Integral Domain",
       "names": [
@@ -529,7 +481,7 @@
         "domains"
       ],
       "summary": "A nonzero commutative ring in which the product of two nonzero elements is nonzero.",
-      "inline": "An integral domain is a nonzero <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> in which the product of any two nonzero elements is nonzero. Equivalently, it is a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> with no nontrivial <span class=\"t\" data-ref=\"zero-divisor\">zero divisors</span>, allowing cancellation \\(ab = ac \\Rightarrow b = c\\) whenever \\(a \\neq 0\\).",
+      "inline": "An integral domain is a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> with \\(1 \\neq 0\\) in which a product of nonzero elements is never zero.",
       "refs": [
         {
           "id": "commutative-ring",
@@ -540,23 +492,11 @@
           "type": "enriches"
         },
         {
-          "id": "field",
-          "type": "enriches"
-        },
-        {
-          "id": "subring",
-          "type": "enriches"
-        },
-        {
           "id": "zero-ideal",
           "type": "enriches"
         },
         {
           "id": "prime-ideal",
-          "type": "enriches"
-        },
-        {
-          "id": "field-of-fractions",
           "type": "enriches"
         }
       ],
@@ -570,54 +510,22 @@
           {
             "type": "def",
             "label": "Definition",
-            "body": "An <em>integral domain</em> is a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> <span class=\"t\" data-ref=\"commutative-ring\">\\(R\\)</span> such that<br>(i) \\(R \\neq 0\\), i.e. \\(1 \\neq 0\\) in \\(R\\);<br>(ii) for all \\(a, b \\in R\\), if \\(ab = 0\\) then \\(a = 0\\) or \\(b = 0\\)."
+            "body": "A <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(\\lnk{commutative-ring}{R}\\) is called an <em>integral domain</em> if \\(1 \\neq 0\\) in \\(R\\) and for all \\(a, b \\in R\\), \\(ab = 0\\) implies \\(a = 0\\) or \\(b = 0\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "\\(R\\) is a nonzero <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> in which the <span class=\"t\" data-ref=\"zero-ideal\">zero ideal</span> \\((0)\\) is a <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span>.",
-              "\\(R\\) is a nonzero <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> satisfying the cancellation law: for all \\(a, b, c \\in R\\) with \\(a \\neq 0\\), \\(ab = ac\\) implies \\(b = c\\).",
-              "\\(R\\) is a nonzero <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> that embeds as a <span class=\"t\" data-ref=\"subring\">subring</span> of a <span class=\"t\" data-ref=\"field\">field</span> (namely its <span class=\"t\" data-ref=\"field-of-fractions\">field of fractions</span>)."
+              "\\(R\\) is an integral domain if and only if \\(1 \\neq 0\\) and \\(R\\) has no <span class=\"t\" data-ref=\"zero-divisor\">zero divisors</span>.",
+              "\\(R\\) is an integral domain if and only if \\(1 \\neq 0\\) and cancellation holds: \\(ab = ac\\) with \\(a \\neq 0\\) implies \\(b = c\\).",
+              "\\(R\\) is an integral domain if and only if the <span class=\"t\" data-ref=\"zero-ideal\">zero ideal</span> \\(\\lnk{zero-ideal}{\\{0\\}}\\) is a <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> of \\(R\\)."
             ],
-            "proof": "Let \\(R\\) be a nonzero <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. The condition that \\((0)\\) is prime states precisely that \\(ab \\in (0)\\) implies \\(a \\in (0)\\) or \\(b \\in (0)\\), which is condition (ii) of the definition. Hence the first characterization is a direct restatement.<br><br>For the cancellation law, suppose \\(R\\) is an integral domain and \\(ab = ac\\) with \\(a \\neq 0\\). Then \\(a(b-c) = 0\\), so by the defining property \\(b - c = 0\\), i.e. \\(b = c\\). Conversely, if cancellation holds and \\(ab = 0\\) with \\(a \\neq 0\\), then \\(ab = a \\cdot 0\\) gives \\(b = 0\\).<br><br>For the embedding into a <span class=\"t\" data-ref=\"field\">field</span>, if \\(R\\) is an integral domain then the set \\(S = R \\setminus \\{0\\}\\) is multiplicatively closed (it contains \\(1\\) and is closed under products by the domain property), so the localization \\(S^{-1}R\\) is defined. Every nonzero element \\(a/s\\) has inverse \\(s/a\\), so \\(S^{-1}R\\) is a <span class=\"t\" data-ref=\"field\">field</span>, and the canonical map \\(R \\to S^{-1}R\\), \\(r \\mapsto r/1\\), is injective precisely because \\(r/1 = 0\\) forces \\(rt = 0\\) for some \\(t \\in S\\), hence \\(r = 0\\). Conversely, any <span class=\"t\" data-ref=\"subring\">subring</span> of a <span class=\"t\" data-ref=\"field\">field</span> is itself a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> in which \\(ab = 0\\) forces \\(a = 0\\) or \\(b = 0\\), since fields have no <span class=\"t\" data-ref=\"zero-divisor\">zero divisors</span>, and a <span class=\"t\" data-ref=\"subring\">subring</span> of a <span class=\"t\" data-ref=\"field\">field</span> is nonzero provided it contains \\(1 \\neq 0\\)."
+            "proof": "A <span class=\"t\" data-ref=\"zero-divisor\">zero divisor</span> is a nonzero \\(a\\) with \\(ab = 0\\) for some nonzero \\(b\\); the absence of such elements is literally the condition in the definition. For cancellation: if \\(R\\) is an integral domain and \\(ab = ac\\) with \\(a \\neq 0\\), then \\(a(b - c) = 0\\), so \\(b - c = 0\\). Conversely, if cancellation holds and \\(ab = 0\\) with \\(a \\neq 0\\), then \\(ab = a \\cdot 0\\) gives \\(b = 0\\). Finally, \\(\\{0\\}\\) is a <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> exactly when \\(\\{0\\} \\neq R\\), that is \\(1 \\neq 0\\), and \\(ab \\in \\{0\\}\\) implies \\(a \\in \\{0\\}\\) or \\(b \\in \\{0\\}\\), which is the definition."
           }
         ],
         "related": []
       },
-      "generated": "2026-06-01"
-    },
-    {
-      "id": "local-ring",
-      "title": "Local ring",
-      "names": [
-        "local ring",
-        "local rings"
-      ],
-      "summary": "A commutative ring with exactly one maximal ideal.",
-      "stub": true,
-      "inline": "A local ring is a commutative ring with a unique maximal ideal.",
-      "refs": [],
-      "page": {
-        "blocks": [],
-        "related": []
-      }
-    },
-    {
-      "id": "zero-ring",
-      "title": "Zero ring",
-      "names": [
-        "zero ring",
-        "trivial ring"
-      ],
-      "summary": "The ring with a single element, in which 0 = 1.",
-      "stub": true,
-      "inline": "The zero ring is the ring with a single element in which \\(0 = 1\\).",
-      "refs": [],
-      "page": {
-        "blocks": [],
-        "related": []
-      }
+      "generated": "2026-12-25"
     },
     {
       "id": "nilradical",
@@ -627,7 +535,7 @@
         "nilradicals"
       ],
       "summary": "The ideal of all nilpotent elements of a commutative ring.",
-      "inline": "The nilradical \\(\\mathfrak{N}(R)\\) of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) is the set of all <span class=\"t\" data-ref=\"nilpotent-element\">nilpotent elements</span> of \\(R\\). It is an <span class=\"t\" data-ref=\"ideal\">ideal</span>, and equals the intersection of all <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> of \\(R\\).",
+      "inline": "The nilradical of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> is the <span class=\"t\" data-ref=\"ideal\">ideal</span> of all its <span class=\"t\" data-ref=\"nilpotent-element\">nilpotent elements</span>.",
       "refs": [
         {
           "id": "commutative-ring",
@@ -642,15 +550,11 @@
           "type": "enriches"
         },
         {
+          "id": "binomial-theorem",
+          "type": "enriches"
+        },
+        {
           "id": "prime-ideal",
-          "type": "enriches"
-        },
-        {
-          "id": "quotient-ring",
-          "type": "enriches"
-        },
-        {
-          "id": "reduced-ring",
           "type": "enriches"
         }
       ],
@@ -659,26 +563,26 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "The nilradical collects all elements that become zero when raised to a high enough power."
+            "body": "The nilradical collects all elements that vanish when raised to a high enough power."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. The <em>nilradical</em> of \\(R\\) is<br>\\[<br>\\mathfrak{N}(R) \\;=\\; \\{\\, x \\in R : x^n = 0 \\text{ for some integer } n \\geq 1 \\,\\}.<br>\\]",
-            "proof": "We verify that \\(\\mathfrak{N}(R)\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span> of \\(R\\). Clearly \\(0 \\in \\mathfrak{N}(R)\\). Suppose \\(x, y \\in \\mathfrak{N}(R)\\) with \\(x^m = 0\\) and \\(y^n = 0\\). By the binomial theorem,<br>\\[<br>(x+y)^{m+n-1} \\;=\\; \\sum_{k=0}^{m+n-1} \\binom{m+n-1}{k} x^k y^{m+n-1-k}.<br>\\]<br>In each term either \\(k \\geq m\\), so \\(x^k = 0\\), or \\(m+n-1-k \\geq n\\), so \\(y^{m+n-1-k} = 0\\). Hence \\((x+y)^{m+n-1} = 0\\) and \\(x+y \\in \\mathfrak{N}(R)\\). For \\(r \\in R\\) and \\(x \\in \\mathfrak{N}(R)\\) with \\(x^m = 0\\), commutativity gives \\((rx)^m = r^m x^m = 0\\), so \\(rx \\in \\mathfrak{N}(R)\\). Thus \\(\\mathfrak{N}(R)\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span>."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. The <em>nilradical</em> of \\(R\\) is the set \\[\\mathfrak{N}(R) = \\{ x \\in R : x^n = 0 \\text{ for some } n \\geq 1 \\}\\] of all <span class=\"t\" data-ref=\"nilpotent-element\">nilpotent elements</span> of \\(R\\). It is an <span class=\"t\" data-ref=\"ideal\">ideal</span> of \\(R\\).",
+            "proof": "Clearly \\(0 \\in \\mathfrak{N}(R)\\). If \\(x^n = 0\\) and \\(r \\in R\\), then \\((rx)^n = r^n x^n = 0\\). If \\(x^n = 0\\) and \\(y^m = 0\\), then by the <span class=\"t\" data-ref=\"binomial-theorem\">binomial theorem</span> \\((x + y)^{n+m-1}\\) is a sum of multiples of \\(x^k y^{n+m-1-k}\\), and in each term either \\(k \\geq n\\) or \\(n + m - 1 - k \\geq m\\), so every term is \\(0\\). Hence \\(\\mathfrak{N}(R)\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span>."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "\\(\\mathfrak{N}(R) = \\bigcap_{\\mathfrak{p} \\in \\mathrm{Spec}(R)} \\mathfrak{p}\\), the intersection of all <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> of \\(R\\).",
-              "\\(\\mathfrak{N}(R)\\) is the smallest <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(I \\subseteq R\\) such that the <span class=\"t\" data-ref=\"quotient-ring\">quotient</span> \\(R/I\\) is <span class=\"t\" data-ref=\"reduced-ring\">reduced</span> (i.e.\\ has no nonzero <span class=\"t\" data-ref=\"nilpotent-element\">nilpotent elements</span>)."
+              "\\(\\mathfrak{N}(R)\\) is the intersection of all <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> of \\(R\\)."
             ],
-            "proof": "We prove \\(\\mathfrak{N}(R) = \\bigcap_{\\mathfrak{p}} \\mathfrak{p}\\), where the intersection ranges over all <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> of \\(R\\). For the inclusion \\(\\subseteq\\), let \\(x \\in \\mathfrak{N}(R)\\), so \\(x^n = 0\\) for some \\(n \\geq 1\\). For any prime \\(\\mathfrak{p}\\), \\(x^n = 0 \\in \\mathfrak{p}\\), and primality forces \\(x \\in \\mathfrak{p}\\). Hence \\(x\\) lies in every prime <span class=\"t\" data-ref=\"ideal\">ideal</span>.<br><br>For the reverse inclusion, suppose \\(x \\in R\\) is not nilpotent; we construct a prime <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{p}\\) avoiding \\(x\\). Consider the set<br>\\[<br>\\Sigma \\;=\\; \\{\\, I \\trianglelefteq R : x^n \\notin I \\text{ for all } n \\geq 1 \\,\\}.<br>\\]<br>The zero <span class=\"t\" data-ref=\"ideal\">ideal</span> lies in \\(\\Sigma\\) since \\(x\\) is not nilpotent, so \\(\\Sigma\\) is nonempty. It is partially ordered by inclusion, and any chain \\(\\{I_\\alpha\\}\\) in \\(\\Sigma\\) has upper bound \\(\\bigcup_\\alpha I_\\alpha\\), which still avoids every power of \\(x\\). By Zorn's lemma, \\(\\Sigma\\) contains a maximal element \\(\\mathfrak{p}\\). We claim \\(\\mathfrak{p}\\) is prime. Suppose \\(a, b \\notin \\mathfrak{p}\\); then by maximality of \\(\\mathfrak{p}\\) in \\(\\Sigma\\), both \\(\\mathfrak{p} + (a)\\) and \\(\\mathfrak{p} + (b)\\) fail to lie in \\(\\Sigma\\), so there exist \\(m, n \\geq 1\\) with<br>\\[<br>x^m \\in \\mathfrak{p} + (a), \\qquad x^n \\in \\mathfrak{p} + (b).<br>\\]<br>Multiplying, \\(x^{m+n} \\in \\mathfrak{p} + (ab)\\). If \\(ab \\in \\mathfrak{p}\\) then \\(x^{m+n} \\in \\mathfrak{p}\\), contradicting \\(\\mathfrak{p} \\in \\Sigma\\). Hence \\(ab \\notin \\mathfrak{p}\\), proving primality. Since \\(x \\notin \\mathfrak{p}\\), \\(x\\) does not lie in the intersection of all primes.<br><br>For the second equivalence, the <span class=\"t\" data-ref=\"quotient-ring\">quotient</span> \\(R/\\mathfrak{N}(R)\\) is <span class=\"t\" data-ref=\"reduced-ring\">reduced</span>: if \\(\\bar{x}^n = 0\\) in \\(R/\\mathfrak{N}(R)\\), then \\(x^n \\in \\mathfrak{N}(R)\\), so \\((x^n)^m = 0\\) for some \\(m\\), giving \\(x \\in \\mathfrak{N}(R)\\) and \\(\\bar{x} = 0\\). Conversely, if \\(I \\subseteq R\\) is any <span class=\"t\" data-ref=\"ideal\">ideal</span> with \\(R/I\\) <span class=\"t\" data-ref=\"reduced-ring\">reduced</span>, then for \\(x \\in \\mathfrak{N}(R)\\) with \\(x^n = 0\\), the image \\(\\bar{x} \\in R/I\\) satisfies \\(\\bar{x}^n = 0\\), hence \\(\\bar{x} = 0\\), i.e.\\ \\(x \\in I\\). Thus \\(\\mathfrak{N}(R) \\subseteq I\\), making \\(\\mathfrak{N}(R)\\) the smallest such <span class=\"t\" data-ref=\"ideal\">ideal</span>."
+            "proof": "An element of \\(R\\) is <span class=\"t\" data-ref=\"nilpotent-element\">nilpotent</span> if and only if it lies in every <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> of \\(R\\) (this is an equivalent definition of <span class=\"t\" data-ref=\"nilpotent-element\">nilpotent elements</span>). So the two sets have the same elements."
           }
         ],
         "related": []
-      }
+      },
+      "generated": "2026-12-25"
     },
     {
       "id": "nilpotent-element",
@@ -689,22 +593,18 @@
         "nilpotent"
       ],
       "summary": "An element x of a commutative ring with x^n = 0 for some positive integer n.",
-      "inline": "A nilpotent element of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> <span class=\"t\" data-ref=\"commutative-ring\">\\(R\\)</span> is an element \\(x \\in R\\) such that \\(x^n = 0\\) for some positive integer \\(n\\). The set of all such elements forms the <span class=\"t\" data-ref=\"nilradical\">nilradical</span> of \\(R\\).",
+      "inline": "An element \\(x\\) of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> is nilpotent if \\(x^n = 0\\) for some positive integer \\(n\\).",
       "refs": [
         {
           "id": "commutative-ring",
           "type": "required"
         },
         {
-          "id": "nilradical",
-          "type": "enriches"
-        },
-        {
           "id": "prime-ideal",
           "type": "enriches"
         },
         {
-          "id": "localization-of-rings",
+          "id": "multiplicatively-closed-subset",
           "type": "enriches"
         },
         {
@@ -712,11 +612,7 @@
           "type": "enriches"
         },
         {
-          "id": "integral-domain",
-          "type": "enriches"
-        },
-        {
-          "id": "zero-ring",
+          "id": "zorns-lemma",
           "type": "enriches"
         }
       ],
@@ -725,27 +621,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A nilpotent element is a nonzero-looking element that turns into zero after multiplying it with itself often enough."
+            "body": "A nilpotent element is an element that becomes zero after multiplying it with itself often enough."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An element \\(x \\in R\\) is called <em>nilpotent</em> if there exists a positive integer \\(n \\geq 1\\) such that \\(x^n = 0\\) in \\(R\\). The smallest such \\(n\\) is called the <em>nilpotency index</em> of \\(x\\)."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An element \\(x \\in R\\) is called <em>nilpotent</em> if \\(x^n = 0\\) for some integer \\(n \\geq 1\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "The element \\(x\\) lies in the <span class=\"t\" data-ref=\"nilradical\">nilradical</span> \\(\\mathfrak{N}(R) = \\bigcap_{\\mathfrak{p} \\in \\mathrm{Spec}(R)} \\mathfrak{p}\\), i.e.\\ \\(x\\) belongs to every <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> of \\(R\\).",
-              "The image of \\(x\\) in every <span class=\"t\" data-ref=\"integral-domain\">integral domain quotient</span> \\(R/\\mathfrak{p}\\) is zero, for every <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> \\(\\mathfrak{p}\\).",
-              "The <span class=\"t\" data-ref=\"localization-of-rings\">localization</span> \\(R[x^{-1}] = R_x\\) is the <span class=\"t\" data-ref=\"zero-ring\">zero ring</span>."
+              "An element \\(x \\in R\\) is nilpotent if and only if it lies in every <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> of \\(R\\)."
             ],
-            "proof": "Suppose \\(x^n = 0\\) for some \\(n \\geq 1\\). For any <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> \\(\\mathfrak{p}\\), we have \\(x^n = 0 \\in \\mathfrak{p}\\), and primality forces \\(x \\in \\mathfrak{p}\\). Thus \\(x\\) lies in the intersection of all primes, which by definition is the <span class=\"t\" data-ref=\"nilradical\">nilradical</span>. Conversely, suppose \\(x \\in \\mathfrak{N}(R)\\); we show \\(x\\) is nilpotent. If \\(x\\) were not nilpotent, then the multiplicatively closed set \\(S = \\{1, x, x^2, \\ldots\\}\\) would not contain \\(0\\), so the <span class=\"t\" data-ref=\"localization-of-rings\">localization</span> \\(R_x = S^{-1}R\\) would be non-zero. By a standard application of Zorn's lemma, \\(R_x\\) contains a maximal <span class=\"t\" data-ref=\"ideal\">ideal</span>, and its contraction along the <span class=\"t\" data-ref=\"localization-of-rings\">localization</span> map \\(R \\to R_x\\) would be a <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> of \\(R\\) disjoint from \\(S\\), hence not containing \\(x\\), contradicting \\(x \\in \\mathfrak{N}(R)\\).<br><br>The equivalence with the second condition is immediate: \\(x \\in \\mathfrak{p}\\) if and only if the image of \\(x\\) in \\(R/\\mathfrak{p}\\) is zero. For the third, observe that \\(R_x = 0\\) if and only if \\(1 = 0\\) in \\(R_x\\), which holds if and only if \\(x^n \\cdot 1 = x^n \\cdot 0 = 0\\) in \\(R\\) for some \\(n \\geq 0\\), i.e.\\ \\(x^n = 0\\)."
+            "proof": "If \\(x^n = 0\\) and \\(\\mathfrak{p}\\) is a <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span>, then \\(x^n = 0 \\in \\mathfrak{p}\\), and applying the prime property \\(n - 1\\) times gives \\(x \\in \\mathfrak{p}\\). Conversely, suppose \\(x\\) is not nilpotent. Then \\(S = \\{1, x, x^2, \\dots\\}\\) is a <span class=\"t\" data-ref=\"multiplicatively-closed-subset\">multiplicatively closed subset</span> not containing \\(0\\). Let \\(\\Sigma\\) be the set of <span class=\"t\" data-ref=\"ideal\">ideals</span> of \\(R\\) disjoint from \\(S\\), ordered by inclusion; it contains \\(\\{0\\}\\), and the union of a chain in \\(\\Sigma\\) is again in \\(\\Sigma\\). By <span class=\"t\" data-ref=\"zorns-lemma\">Zorn's lemma</span>, \\(\\Sigma\\) has a maximal element \\(\\mathfrak{p}\\). It is proper since \\(1 \\in S\\). If \\(a, b \\notin \\mathfrak{p}\\), the <span class=\"t\" data-ref=\"ideal\">ideals</span> \\(\\mathfrak{p} + Ra\\) and \\(\\mathfrak{p} + Rb\\) are strictly larger, so they meet \\(S\\): \\(x^i = p + ra\\) and \\(x^j = q + sb\\) with \\(p, q \\in \\mathfrak{p}\\). Multiplying, \\(x^{i+j} \\in \\mathfrak{p} + Rab\\), so \\(ab \\notin \\mathfrak{p}\\), as otherwise \\(x^{i+j} \\in \\mathfrak{p}\\). Thus \\(\\mathfrak{p}\\) is a <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> not containing \\(x\\)."
           }
         ],
         "related": []
       },
-      "generated": "2026-05-31"
+      "generated": "2026-12-25"
     },
     {
       "id": "reduced-ring",
@@ -827,7 +721,7 @@
         "R-modules"
       ],
       "summary": "An abelian group with a scalar multiplication by a ring R satisfying the module axioms, with 1m = m (left module).",
-      "inline": "A module over a <span class=\"t\" data-ref=\"ring\">ring</span> \\(R\\) is an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> equipped with an action of \\(R\\) by scalar multiplication, satisfying distributivity and associativity axioms that generalize how a <span class=\"t\" data-ref=\"field\">field</span> acts on a <span class=\"t\" data-ref=\"vector-space\">vector space</span>.",
+      "inline": "A module over a <span class=\"t\" data-ref=\"ring\">ring</span> \\(R\\) is an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> with a multiplication by elements of \\(R\\) that satisfies the distributive, associative and unit laws.",
       "refs": [
         {
           "id": "ring",
@@ -838,11 +732,7 @@
           "type": "required"
         },
         {
-          "id": "field",
-          "type": "enriches"
-        },
-        {
-          "id": "vector-space",
+          "id": "cartesian-product",
           "type": "enriches"
         },
         {
@@ -850,15 +740,11 @@
           "type": "enriches"
         },
         {
-          "id": "endomorphism",
-          "type": "enriches"
-        },
-        {
           "id": "endomorphism-ring",
           "type": "enriches"
         },
         {
-          "id": "group-homomorphism",
+          "id": "endomorphism",
           "type": "enriches"
         }
       ],
@@ -867,26 +753,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A module is a vector space in which the scalars come from a ring instead of a field."
+            "body": "A module is a vector space in which the scalars come from a <span class=\"t\" data-ref=\"ring\">ring</span> instead of a field."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"ring\">ring with identity</span> \\(1\\). A <em>left module</em> over \\(R\\) (an \\(R\\)-module) is an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\((M,+)\\) together with a map \\(R \\times M \\to M\\), written \\((r,m) \\mapsto rm\\), such that for all \\(r,s \\in R\\) and all \\(m,n \\in M\\):<br>(i) \\(r(m+n) = rm + rn\\)<br>(ii) \\((r+s)m = rm + sm\\)<br>(iii) \\((rs)m = r(sm)\\)<br>(iv) \\(1\\,m = m\\)."
+            "body": "Let \\(\\lnk{ring}{R}\\) be a <span class=\"t\" data-ref=\"ring\">ring</span>. A <em>(left) \\(R\\)-module</em> is an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\(\\lnk{abelian-group}{(M, +)}\\) together with a map \\(\\lnk{cartesian-product}{R \\times M} \\to M\\), \\((r, m) \\mapsto rm\\), such that for all \\(r, s \\in R\\) and \\(m, n \\in M\\):<br>(i) \\(r(m + n) = rm + rn\\);<br>(ii) \\((r + s)m = rm + sm\\);<br>(iii) \\((rs)m = r(sm)\\);<br>(iv) \\(1m = m\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "An \\(R\\)-module structure on an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\(M\\) is the same data as a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\rho : R \\to \\operatorname{End}(M)\\) into the <span class=\"t\" data-ref=\"endomorphism-ring\">endomorphism ring</span> of \\(M\\), where \\(\\operatorname{End}(M)\\) consists of the <span class=\"t\" data-ref=\"group-homomorphism\">group homomorphisms</span> \\(M \\to M\\) under pointwise addition and composition.",
-              "A left \\(R\\)-module is precisely an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\(M\\) on which \\(R\\) acts so that each fixed \\(r \\in R\\) acts as a <span class=\"t\" data-ref=\"endomorphism\">group endomorphism</span> of \\(M\\), the assignment \\(r \\mapsto (m \\mapsto rm)\\) respects addition and multiplication of scalars, and \\(1\\) acts as the identity."
+              "An \\(R\\)-module structure on an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\(M\\) is the same as a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\lambda \\colon R \\to \\lnk{endomorphism-ring}{\\operatorname{End}(M)}\\) into the <span class=\"t\" data-ref=\"endomorphism-ring\">endomorphism ring</span> of \\(M\\), related by \\(\\lambda(r)(m) = rm\\)."
             ],
-            "proof": "Suppose \\(M\\) is a left \\(R\\)-module in the sense of the definition. For each \\(r \\in R\\) define \\(\\rho(r) : M \\to M\\) by \\(\\rho(r)(m) = rm\\). Axiom (i) says \\(\\rho(r)(m+n) = \\rho(r)(m) + \\rho(r)(n)\\), so each \\(\\rho(r)\\) is an endomorphism of the <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\(M\\); thus \\(\\rho(r) \\in \\operatorname{End}(M)\\). Axiom (ii) states \\(\\rho(r+s)(m) = rm + sm = \\rho(r)(m) + \\rho(s)(m)\\) for all \\(m\\), hence \\(\\rho(r+s) = \\rho(r) + \\rho(s)\\), so \\(\\rho\\) is additive. Axiom (iii) states \\(\\rho(rs)(m) = (rs)m = r(sm) = \\rho(r)\\big(\\rho(s)(m)\\big)\\), hence \\(\\rho(rs) = \\rho(r) \\circ \\rho(s)\\), which is multiplication in \\(\\operatorname{End}(M)\\). Finally axiom (iv) gives \\(\\rho(1) = \\mathrm{id}_M\\), the multiplicative identity of \\(\\operatorname{End}(M)\\). Therefore \\(\\rho : R \\to \\operatorname{End}(M)\\) is a homomorphism of rings.<br><br>Conversely, given a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\rho : R \\to \\operatorname{End}(M)\\), define a scalar action by \\(rm := \\rho(r)(m)\\). Because \\(\\rho(r)\\) is a <span class=\"t\" data-ref=\"endomorphism\">group endomorphism</span>, (i) holds; because \\(\\rho\\) is additive, \\((r+s)m = \\rho(r+s)(m) = \\big(\\rho(r)+\\rho(s)\\big)(m) = rm + sm\\), giving (ii); because \\(\\rho\\) is multiplicative, \\((rs)m = \\rho(rs)(m) = \\big(\\rho(r)\\circ\\rho(s)\\big)(m) = r(sm)\\), giving (iii); and \\(\\rho(1) = \\mathrm{id}_M\\) yields \\(1m = m\\), giving (iv). These two constructions are mutually inverse, since each recovers the map \\((r,m)\\mapsto rm\\) it started from. Hence module structures and <span class=\"t\" data-ref=\"ring\">ring</span> homomorphisms \\(R \\to \\operatorname{End}(M)\\) are the same data."
+            "proof": "Given a module structure, (i) says that each \\(\\lambda(r) \\colon m \\mapsto rm\\) is a <span class=\"t\" data-ref=\"endomorphism\">group endomorphism</span> of \\(M\\). Conditions (ii), (iii) and (iv) say \\(\\lambda(r + s) = \\lambda(r) + \\lambda(s)\\), \\(\\lambda(rs) = \\lambda(r) \\circ \\lambda(s)\\) and \\(\\lambda(1) = \\mathrm{id}_M\\), that is, \\(\\lambda\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>. Conversely, a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\lambda\\) defines \\(rm = \\lambda(r)(m)\\), and the same equations give (i)–(iv)."
           }
         ],
         "related": []
       },
-      "generated": "2026-07-16"
+      "generated": "2026-12-25"
     },
     {
       "id": "multiplicatively-closed-subset",
@@ -932,7 +817,7 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "An abelian group is a group in which combining two elements gives the same result in either order, like adding integers."
+            "body": "An abelian group is a <span class=\"t\" data-ref=\"group\">group</span> in which combining two elements gives the same result in either order, like adding integers."
           },
           {
             "type": "def",
@@ -952,21 +837,6 @@
         "related": []
       },
       "generated": "2026-12-25"
-    },
-    {
-      "id": "category-of-commutative-rings",
-      "title": "Category of commutative rings",
-      "names": [
-        "category of commutative rings"
-      ],
-      "summary": "The category whose objects are commutative rings and whose morphisms are ring homomorphisms.",
-      "stub": true,
-      "inline": "The category of commutative rings has commutative rings as objects and ring homomorphisms as morphisms.",
-      "refs": [],
-      "page": {
-        "blocks": [],
-        "related": []
-      }
     },
     {
       "id": "group",
@@ -1102,23 +972,6 @@
       }
     },
     {
-      "id": "image-of-ring-homomorphism",
-      "title": "Image of a ring homomorphism",
-      "names": [
-        "image",
-        "images",
-        "image of a ring homomorphism"
-      ],
-      "summary": "The set of values phi(R) of a ring homomorphism phi: R -> S, a subring of S.",
-      "stub": true,
-      "inline": "The image of a ring homomorphism \\(\\varphi: R \\to S\\) is the subring \\(\\varphi(R) \\subseteq S\\).",
-      "refs": [],
-      "page": {
-        "blocks": [],
-        "related": []
-      }
-    },
-    {
       "id": "zero-divisor",
       "title": "Zero divisor",
       "names": [
@@ -1161,7 +1014,7 @@
         "comaximal"
       ],
       "summary": "Two ideals a, b of a commutative ring R with a + b = R.",
-      "inline": "Two <span class=\"t\" data-ref=\"ideal\">ideals</span> \\(\\mathfrak{a},\\mathfrak{b}\\) of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) are coprime (or comaximal) when \\(\\mathfrak{a}+\\mathfrak{b}=R\\). This generalizes the notion of two integers having no common prime factor and underlies the <span class=\"t\" data-ref=\"chinese-remainder-theorem\">Chinese Remainder Theorem</span>.",
+      "inline": "Two <span class=\"t\" data-ref=\"ideal\">ideals</span> \\(\\mathfrak{a}, \\mathfrak{b}\\) of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) are coprime if \\(\\mathfrak{a} + \\mathfrak{b} = R\\).",
       "refs": [
         {
           "id": "ideal",
@@ -1172,11 +1025,11 @@
           "type": "required"
         },
         {
-          "id": "chinese-remainder-theorem",
+          "id": "maximal-ideal",
           "type": "enriches"
         },
         {
-          "id": "maximal-ideal",
+          "id": "krulls-theorem",
           "type": "enriches"
         }
       ],
@@ -1185,26 +1038,26 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "Two ideals are coprime when, like two integers without a common prime factor, together they generate everything."
+            "body": "Two <span class=\"t\" data-ref=\"ideal\">ideals</span> are coprime when, like two integers without a common prime factor, together they produce \\(1\\)."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and let \\(\\mathfrak{a},\\mathfrak{b}\\subseteq R\\) be <span class=\"t\" data-ref=\"ideal\">ideals</span>. We say \\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\) are <em>coprime</em> (equivalently <em>comaximal</em>) if their sum is the whole ring, that is \\[ \\mathfrak{a}+\\mathfrak{b}=R. \\]"
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and \\(\\lnk{ideal}{\\mathfrak{a}}, \\lnk{ideal}{\\mathfrak{b}}\\) <span class=\"t\" data-ref=\"ideal\">ideals</span> of \\(R\\). Then \\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\) are called <em>coprime</em> (or <em>comaximal</em>) if \\[\\mathfrak{a} + \\mathfrak{b} = R, \\quad \\text{where } \\mathfrak{a} + \\mathfrak{b} = \\{ x + y : x \\in \\mathfrak{a},\\ y \\in \\mathfrak{b} \\}.\\]"
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "There exist elements \\(a\\in\\mathfrak{a}\\) and \\(b\\in\\mathfrak{b}\\) with \\(a+b=1\\).",
-              "No <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> \\(\\mathfrak{m}\\) of \\(R\\) contains both \\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\)."
+              "\\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\) are coprime if and only if there are \\(x \\in \\mathfrak{a}\\) and \\(y \\in \\mathfrak{b}\\) with \\(x + y = 1\\).",
+              "\\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\) are coprime if and only if no <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> of \\(R\\) contains both \\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\)."
             ],
-            "proof": "Since \\(\\mathfrak{a}+\\mathfrak{b}\\) is an ideal of \\(R\\), it equals \\(R\\) if and only if it contains the unit \\(1\\), because an ideal containing a unit is all of \\(R\\). But \\(1\\in\\mathfrak{a}+\\mathfrak{b}\\) means precisely that \\(1=a+b\\) for some \\(a\\in\\mathfrak{a}\\) and \\(b\\in\\mathfrak{b}\\); this gives the equivalence with the first characterization. For the second, suppose \\(\\mathfrak{a}+\\mathfrak{b}=R\\) and that some <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> \\(\\mathfrak{m}\\) contained both \\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\). Then \\(\\mathfrak{m}\\supseteq\\mathfrak{a}+\\mathfrak{b}=R\\), contradicting that \\(\\mathfrak{m}\\) is proper. Conversely, suppose \\(\\mathfrak{a}+\\mathfrak{b}\\neq R\\). Then \\(\\mathfrak{a}+\\mathfrak{b}\\) is a proper ideal, and every proper ideal is contained in some <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> \\(\\mathfrak{m}\\) by an application of Zorn's lemma. This \\(\\mathfrak{m}\\) contains \\(\\mathfrak{a}+\\mathfrak{b}\\) and hence both \\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\), so the second condition fails. Thus the negations correspond, proving the equivalence."
+            "proof": "If \\(\\mathfrak{a} + \\mathfrak{b} = R\\), then \\(1 \\in \\mathfrak{a} + \\mathfrak{b}\\), which gives \\(x\\) and \\(y\\). Conversely, if \\(x + y = 1\\), then every \\(r \\in R\\) equals \\(rx + ry\\) with \\(rx \\in \\mathfrak{a}\\) and \\(ry \\in \\mathfrak{b}\\), so \\(\\mathfrak{a} + \\mathfrak{b} = R\\).<br><br>For the second characterization, note that \\(\\mathfrak{a} + \\mathfrak{b}\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span> containing \\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\), and every <span class=\"t\" data-ref=\"ideal\">ideal</span> containing both contains \\(\\mathfrak{a} + \\mathfrak{b}\\). If \\(\\mathfrak{a} + \\mathfrak{b} = R\\), a <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> containing both would contain \\(R\\), which is impossible. If \\(\\mathfrak{a} + \\mathfrak{b} \\neq R\\), it is a proper <span class=\"t\" data-ref=\"ideal\">ideal</span>, so by <span class=\"t\" data-ref=\"krulls-theorem\">Krull's theorem</span> it lies in a <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span>, which then contains \\(\\mathfrak{a}\\) and \\(\\mathfrak{b}\\)."
           }
         ],
         "related": []
       },
-      "generated": "2026-06-30"
+      "generated": "2026-12-25"
     },
     {
       "id": "chinese-remainder-theorem",
@@ -1250,7 +1103,7 @@
         "semi-local"
       ],
       "summary": "A commutative ring with only finitely many maximal ideals.",
-      "inline": "A <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> is semi-local if it has only finitely many <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>. This generalizes the notion of a <span class=\"t\" data-ref=\"local-ring\">local ring</span>, which has exactly one.",
+      "inline": "A semi-local ring is a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> with only finitely many <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>.",
       "refs": [
         {
           "id": "commutative-ring",
@@ -1261,11 +1114,7 @@
           "type": "required"
         },
         {
-          "id": "local-ring",
-          "type": "enriches"
-        },
-        {
-          "id": "zero-ring",
+          "id": "quotient-ring",
           "type": "enriches"
         },
         {
@@ -1273,15 +1122,7 @@
           "type": "enriches"
         },
         {
-          "id": "coprime-ideals",
-          "type": "enriches"
-        },
-        {
-          "id": "chinese-remainder-theorem",
-          "type": "enriches"
-        },
-        {
-          "id": "field",
+          "id": "ring-isomorphism",
           "type": "enriches"
         },
         {
@@ -1289,11 +1130,15 @@
           "type": "enriches"
         },
         {
-          "id": "quotient-ring",
+          "id": "field",
           "type": "enriches"
         },
         {
-          "id": "ring-isomorphism",
+          "id": "chinese-remainder-theorem",
+          "type": "enriches"
+        },
+        {
+          "id": "ideal",
           "type": "enriches"
         }
       ],
@@ -1302,26 +1147,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A semi-local ring is a ring with only a few maximal ideals, generalizing a local ring, which has exactly one."
+            "body": "A semi-local ring is a ring with only a few <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "A <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) is called <em>semi-local</em> if the set of its <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> is finite; that is, there exist finitely many <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> <span class=\"t\" data-ref=\"maximal-ideal\">\\(\\mathfrak{m}_1, \\dots, \\mathfrak{m}_n\\)</span> (possibly \\(n = 0\\) only for the <span class=\"t\" data-ref=\"zero-ring\">zero ring</span>, or \\(n = 1\\) in the local case) such that every <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> of \\(R\\) equals some \\(\\mathfrak{m}_i\\)."
+            "body": "A <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(\\lnk{commutative-ring}{R}\\) is called <em>semi-local</em> if it has only finitely many <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "\\(R\\) has finitely many <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> \\(\\mathfrak{m}_1, \\dots, \\mathfrak{m}_n\\), and the <span class=\"t\" data-ref=\"quotient-ring\">quotient</span> \\(R/\\mathrm{Jac}(R)\\) by the <span class=\"t\" data-ref=\"jacobson-radical\">Jacobson radical</span> is <span class=\"t\" data-ref=\"ring-isomorphism\">isomorphic</span> to the <span class=\"t\" data-ref=\"direct-product\">finite product of fields</span> \\(\\prod_{i=1}^n R/\\mathfrak{m}_i\\).",
-              "There is a finite set of <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> whose intersection equals the <span class=\"t\" data-ref=\"jacobson-radical\">Jacobson radical</span> \\(\\mathrm{Jac}(R) = \\bigcap_{i=1}^n \\mathfrak{m}_i\\) and which contains every <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span>."
+              "\\(R\\) is semi-local if and only if the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(R/\\lnk{jacobson-radical}{J(R)}\\) by its <span class=\"t\" data-ref=\"jacobson-radical\">Jacobson radical</span> is <span class=\"t\" data-ref=\"ring-isomorphism\">isomorphic</span> to a <span class=\"t\" data-ref=\"direct-product\">direct product</span> of finitely many <span class=\"t\" data-ref=\"field\">fields</span>."
             ],
-            "proof": "Suppose \\(R\\) is semi-local with <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> \\(\\mathfrak{m}_1, \\dots, \\mathfrak{m}_n\\). By definition the <span class=\"t\" data-ref=\"jacobson-radical\">Jacobson radical</span>, the intersection of all <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>, is \\(\\mathrm{Jac}(R) = \\bigcap_{i=1}^n \\mathfrak{m}_i\\). Distinct <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> are pairwise <span class=\"t\" data-ref=\"coprime-ideals\">coprime</span>: if \\(\\mathfrak{m}_i \\ne \\mathfrak{m}_j\\) then \\(\\mathfrak{m}_i + \\mathfrak{m}_j\\) is an ideal strictly larger than the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> \\(\\mathfrak{m}_i\\), hence equals \\(R\\). The <span class=\"t\" data-ref=\"chinese-remainder-theorem\">Chinese Remainder Theorem</span> therefore applies to the finite family \\(\\mathfrak{m}_1, \\dots, \\mathfrak{m}_n\\), yielding a ring isomorphism<br>\\[<br>R/\\textstyle\\bigcap_{i=1}^n \\mathfrak{m}_i \\;\\xrightarrow{\\;\\sim\\;}\\; \\prod_{i=1}^n R/\\mathfrak{m}_i.<br>\\]<br>Since each \\(R/\\mathfrak{m}_i\\) is a <span class=\"t\" data-ref=\"field\">field</span> and the intersection is \\(\\mathrm{Jac}(R)\\), we obtain \\(R/\\mathrm{Jac}(R) \\cong \\prod_{i=1}^n R/\\mathfrak{m}_i\\), a <span class=\"t\" data-ref=\"direct-product\">finite product of fields</span>. This establishes the first characterization, and the second is merely a restatement of the two facts used: finiteness of the collection of <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> together with the identification of their intersection as \\(\\mathrm{Jac}(R)\\). Conversely, if \\(\\mathrm{Jac}(R)\\) is the intersection of finitely many <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> \\(\\mathfrak{m}_1, \\dots, \\mathfrak{m}_n\\) and these exhaust all <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>, then by definition \\(R\\) has finitely many <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> and is semi-local."
+            "proof": "Let \\(\\mathfrak{m}_1, \\dots, \\mathfrak{m}_n\\) be the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R\\), so \\(J(R) = \\mathfrak{m}_1 \\cap \\dots \\cap \\mathfrak{m}_n\\). Distinct <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> satisfy \\(\\mathfrak{m}_i + \\mathfrak{m}_j = R\\), so by the <span class=\"t\" data-ref=\"chinese-remainder-theorem\">Chinese remainder theorem</span> \\(R/J(R)\\) is <span class=\"t\" data-ref=\"ring-isomorphism\">isomorphic</span> to \\(R/\\mathfrak{m}_1 \\times \\dots \\times R/\\mathfrak{m}_n\\), a product of <span class=\"t\" data-ref=\"field\">fields</span>. Conversely, suppose \\(R/J(R) \\cong K_1 \\times \\dots \\times K_n\\) with <span class=\"t\" data-ref=\"field\">fields</span> \\(K_i\\). Every <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> of \\(R\\) contains \\(J(R)\\), and the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R\\) containing \\(J(R)\\) correspond to the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R/J(R)\\). In \\(K_1 \\times \\dots \\times K_n\\), an <span class=\"t\" data-ref=\"ideal\">ideal</span> is a product \\(\\mathfrak{a}_1 \\times \\dots \\times \\mathfrak{a}_n\\) with each \\(\\mathfrak{a}_i\\) equal to \\(0\\) or \\(K_i\\), so the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> are the \\(n\\) ideals with exactly one factor \\(0\\). Hence \\(R\\) has exactly \\(n\\) <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>."
           }
         ],
         "related": []
       },
-      "generated": "2026-07-03"
+      "generated": "2026-12-25"
     },
     {
       "id": "jacobson-radical",
@@ -1348,7 +1192,7 @@
         "radical"
       ],
       "summary": "An ideal of a commutative ring equal to its radical, the set of elements some power of which lies in the ideal.",
-      "inline": "The radical of an <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{a}\\) in a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) is the set \\(\\sqrt{\\mathfrak{a}}\\) of elements some power of which lies in \\(\\mathfrak{a}\\); an <span class=\"t\" data-ref=\"ideal\">ideal</span> equal to its own radical is called a radical <span class=\"t\" data-ref=\"ideal\">ideal</span>.",
+      "inline": "An <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{a}\\) of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> is radical if it contains every element some power of which lies in \\(\\mathfrak{a}\\).",
       "refs": [
         {
           "id": "ideal",
@@ -1359,7 +1203,11 @@
           "type": "required"
         },
         {
-          "id": "nilradical",
+          "id": "binomial-theorem",
+          "type": "enriches"
+        },
+        {
+          "id": "quotient-ring",
           "type": "enriches"
         },
         {
@@ -1371,11 +1219,11 @@
           "type": "enriches"
         },
         {
-          "id": "quotient-ring",
+          "id": "nilpotent-element",
           "type": "enriches"
         },
         {
-          "id": "nilpotent-element",
+          "id": "nilradical",
           "type": "enriches"
         }
       ],
@@ -1384,44 +1232,27 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A radical ideal is an ideal that already contains every element some power of which lies in it."
+            "body": "A radical ideal already contains every element that it would contain after raising to some power."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and \\(\\mathfrak{a}\\) an <span class=\"t\" data-ref=\"ideal\">ideal</span> of \\(R\\). The <em>radical</em> of \\(\\mathfrak{a}\\) is<br>\\[\\sqrt{\\mathfrak{a}} = \\{\\, x \\in R : x^n \\in \\mathfrak{a} \\text{ for some integer } n \\geq 1 \\,\\}.\\]<br>The <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{a}\\) is called a <em>radical <span class=\"t\" data-ref=\"ideal\">ideal</span></em> if \\(\\sqrt{\\mathfrak{a}} = \\mathfrak{a}\\).",
-            "proof": "We verify that \\(\\sqrt{\\mathfrak{a}}\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span> of \\(R\\). Since \\(0 = 0^1 \\in \\mathfrak{a}\\), we have \\(0 \\in \\sqrt{\\mathfrak{a}}\\). Suppose \\(x, y \\in \\sqrt{\\mathfrak{a}}\\), say \\(x^m \\in \\mathfrak{a}\\) and \\(y^n \\in \\mathfrak{a}\\). Expanding by the binomial theorem,<br>\\[(x+y)^{m+n-1} = \\sum_{k=0}^{m+n-1} \\binom{m+n-1}{k} x^k y^{m+n-1-k}.\\]<br>In each term either \\(k \\geq m\\) or \\(m+n-1-k \\geq n\\), for otherwise \\(k \\leq m-1\\) and \\(m+n-1-k \\leq n-1\\) would give \\(m+n-1 = k + (m+n-1-k) \\leq (m-1)+(n-1) = m+n-2\\), a contradiction. Hence every term contains either a factor \\(x^m\\) or a factor \\(y^n\\), so each term lies in \\(\\mathfrak{a}\\), whence \\((x+y)^{m+n-1} \\in \\mathfrak{a}\\) and \\(x+y \\in \\sqrt{\\mathfrak{a}}\\). Finally, if \\(x \\in \\sqrt{\\mathfrak{a}}\\) with \\(x^m \\in \\mathfrak{a}\\) and \\(r \\in R\\), then \\((rx)^m = r^m x^m \\in \\mathfrak{a}\\) since \\(\\mathfrak{a}\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span>, so \\(rx \\in \\sqrt{\\mathfrak{a}}\\). Thus \\(\\sqrt{\\mathfrak{a}}\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span>, and it contains \\(\\mathfrak{a}\\) because \\(x \\in \\mathfrak{a}\\) gives \\(x^1 \\in \\mathfrak{a}\\)."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and \\(\\lnk{ideal}{\\mathfrak{a}}\\) an <span class=\"t\" data-ref=\"ideal\">ideal</span> of \\(R\\). The <em>radical</em> of \\(\\mathfrak{a}\\) is the <span class=\"t\" data-ref=\"ideal\">ideal</span> \\[\\sqrt{\\mathfrak{a}} = \\{ x \\in R : x^n \\in \\mathfrak{a} \\text{ for some integer } n \\geq 1 \\}.\\] The <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{a}\\) is called a <em>radical ideal</em> if \\(\\sqrt{\\mathfrak{a}} = \\mathfrak{a}\\).",
+            "proof": "We show \\(\\sqrt{\\mathfrak{a}}\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span>. It contains \\(0\\). If \\(x^n \\in \\mathfrak{a}\\) and \\(r \\in R\\), then \\((rx)^n = r^n x^n \\in \\mathfrak{a}\\). If \\(x^n, y^m \\in \\mathfrak{a}\\), then by the <span class=\"t\" data-ref=\"binomial-theorem\">binomial theorem</span> every term of \\((x + y)^{n+m-1}\\) is a multiple of \\(x^k y^{n+m-1-k}\\) with \\(k \\geq n\\) or \\(n + m - 1 - k \\geq m\\), hence lies in \\(\\mathfrak{a}\\); so \\(x + y \\in \\sqrt{\\mathfrak{a}}\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "The radical \\(\\sqrt{\\mathfrak{a}}\\) is the intersection of all <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> of \\(R\\) containing \\(\\mathfrak{a}\\).",
-              "An <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{a}\\) is radical if and only if the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(R/\\mathfrak{a}\\) is <span class=\"t\" data-ref=\"reduced-ring\">reduced</span>, that is, has no nonzero <span class=\"t\" data-ref=\"nilpotent-element\">nilpotent elements</span>.",
-              "Under the correspondence between <span class=\"t\" data-ref=\"ideal\">ideals</span> of \\(R/\\mathfrak{a}\\) and <span class=\"t\" data-ref=\"ideal\">ideals</span> of \\(R\\) containing \\(\\mathfrak{a}\\), the radical \\(\\sqrt{\\mathfrak{a}}\\) is the preimage of the <span class=\"t\" data-ref=\"nilradical\">nilradical</span> of \\(R/\\mathfrak{a}\\)."
+              "\\(\\mathfrak{a}\\) is radical if and only if the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(\\lnk{quotient-ring}{R/\\mathfrak{a}}\\) is <span class=\"t\" data-ref=\"reduced-ring\">reduced</span>.",
+              "\\(\\mathfrak{a}\\) is radical if and only if \\(\\mathfrak{a}\\) is an intersection of <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> of \\(R\\) (with the empty intersection equal to \\(R\\))."
             ],
-            "proof": "Write \\(\\pi\\colon R \\to R/\\mathfrak{a}\\) for the quotient map. An element \\(x \\in R\\) satisfies \\(x^n \\in \\mathfrak{a}\\) for some \\(n\\) if and only if \\(\\pi(x)^n = 0\\) in \\(R/\\mathfrak{a}\\), i.e. \\(\\pi(x)\\) is nilpotent. Hence \\(\\sqrt{\\mathfrak{a}} = \\pi^{-1}(\\mathfrak{N})\\) where \\(\\mathfrak{N}\\) is the <span class=\"t\" data-ref=\"nilradical\">nilradical</span> of \\(R/\\mathfrak{a}\\); this establishes the third characterization. Consequently \\(\\sqrt{\\mathfrak{a}} = \\mathfrak{a}\\) holds exactly when \\(\\pi^{-1}(\\mathfrak{N}) = \\mathfrak{a} = \\pi^{-1}(0)\\), i.e. when \\(\\mathfrak{N} = 0\\), which means \\(R/\\mathfrak{a}\\) is <span class=\"t\" data-ref=\"reduced-ring\">reduced</span>; this gives the second characterization.<br><br>For the first, recall that the <span class=\"t\" data-ref=\"nilradical\">nilradical</span> of any <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> equals the intersection of all its <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span>. Applying this to \\(R/\\mathfrak{a}\\) and pulling back along \\(\\pi\\), and using that the primes of \\(R/\\mathfrak{a}\\) correspond bijectively to the primes of \\(R\\) containing \\(\\mathfrak{a}\\), we obtain<br>\\[\\sqrt{\\mathfrak{a}} = \\pi^{-1}(\\mathfrak{N}) = \\pi^{-1}\\Big(\\bigcap_{\\bar{\\mathfrak{p}}} \\bar{\\mathfrak{p}}\\Big) = \\bigcap_{\\mathfrak{p} \\supseteq \\mathfrak{a}} \\mathfrak{p},\\]<br>the intersection ranging over <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> \\(\\mathfrak{p}\\) of \\(R\\) containing \\(\\mathfrak{a}\\). To prove the underlying fact that the <span class=\"t\" data-ref=\"nilradical\">nilradical</span> is the intersection of all primes: if \\(x\\) is nilpotent then \\(x^n = 0\\) lies in every prime \\(\\mathfrak{p}\\), and primeness forces \\(x \\in \\mathfrak{p}\\); conversely if \\(x\\) is not nilpotent, consider the multiplicatively closed set \\(S = \\{1, x, x^2, \\dots\\}\\), which does not contain \\(0\\). By Zorn's lemma choose an <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{p}\\) maximal among those disjoint from \\(S\\); such \\(\\mathfrak{p}\\) is prime, for if \\(a,b \\notin \\mathfrak{p}\\) then \\(\\mathfrak{p}+(a)\\) and \\(\\mathfrak{p}+(b)\\) both meet \\(S\\), giving powers \\(x^i, x^j \\in \\mathfrak{p}+(a), \\mathfrak{p}+(b)\\), and multiplying shows \\(\\mathfrak{p}+(ab)\\) meets \\(S\\), so \\(ab \\notin \\mathfrak{p}\\). This prime avoids \\(x\\), so \\(x\\) lies outside the intersection of all primes."
+            "proof": "In \\(R/\\mathfrak{a}\\), \\((x + \\mathfrak{a})^n = 0\\) means \\(x^n \\in \\mathfrak{a}\\). So \\(R/\\mathfrak{a}\\) has no nonzero <span class=\"t\" data-ref=\"nilpotent-element\">nilpotent elements</span> exactly when \\(x^n \\in \\mathfrak{a}\\) implies \\(x \\in \\mathfrak{a}\\), that is, \\(\\sqrt{\\mathfrak{a}} \\subseteq \\mathfrak{a}\\); the inclusion \\(\\mathfrak{a} \\subseteq \\sqrt{\\mathfrak{a}}\\) always holds.<br><br>For the second characterization: if \\(x^n \\in \\mathfrak{p}\\) for a <span class=\"t\" data-ref=\"prime-ideal\">prime ideal</span> \\(\\mathfrak{p}\\), then \\(x \\in \\mathfrak{p}\\), so an intersection of <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> is radical. Conversely, let \\(\\mathfrak{a}\\) be radical. The <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> of \\(R/\\mathfrak{a}\\) are the sets \\(\\mathfrak{p}/\\mathfrak{a}\\) for <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> \\(\\mathfrak{p} \\supseteq \\mathfrak{a}\\), and the intersection of all <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> of \\(R/\\mathfrak{a}\\) is its <span class=\"t\" data-ref=\"nilradical\">nilradical</span>, which is zero by the first characterization. Hence the intersection of all <span class=\"t\" data-ref=\"prime-ideal\">prime ideals</span> containing \\(\\mathfrak{a}\\) is \\(\\mathfrak{a}\\)."
           }
         ],
         "related": []
       },
-      "generated": "2026-07-07"
-    },
-    {
-      "id": "vector-space",
-      "title": "Vector space",
-      "names": [
-        "vector space",
-        "vector spaces"
-      ],
-      "summary": "An abelian group with a scalar multiplication by a field satisfying the vector space axioms.",
-      "stub": true,
-      "inline": "A vector space over a field \\(F\\) is an abelian group equipped with a scalar multiplication by elements of \\(F\\) satisfying distributivity and associativity axioms.",
-      "refs": [],
-      "page": {
-        "blocks": [],
-        "related": []
-      }
+      "generated": "2026-12-25"
     },
     {
       "id": "endomorphism",
@@ -1467,14 +1298,10 @@
         "faithful"
       ],
       "summary": "A module over a commutative ring whose annihilator is the zero ideal.",
-      "inline": "An \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span> \\(M\\) is faithful if no nonzero <span class=\"t\" data-ref=\"ring\">ring</span> element acts as zero on all of \\(M\\); equivalently, its <span class=\"t\" data-ref=\"annihilator\">annihilator</span> \\(\\mathrm{Ann}_R(M)\\) is the <span class=\"t\" data-ref=\"zero-ideal\">zero ideal</span>.",
+      "inline": "A <span class=\"t\" data-ref=\"module\">module</span> over a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> is faithful if its <span class=\"t\" data-ref=\"annihilator\">annihilator</span> is the <span class=\"t\" data-ref=\"zero-ideal\">zero ideal</span>.",
       "refs": [
         {
           "id": "module",
-          "type": "required"
-        },
-        {
-          "id": "annihilator",
           "type": "required"
         },
         {
@@ -1482,11 +1309,7 @@
           "type": "required"
         },
         {
-          "id": "ring",
-          "type": "required"
-        },
-        {
-          "id": "ideal",
+          "id": "annihilator",
           "type": "required"
         },
         {
@@ -1494,7 +1317,7 @@
           "type": "enriches"
         },
         {
-          "id": "abelian-group",
+          "id": "ring-homomorphism",
           "type": "enriches"
         },
         {
@@ -1502,7 +1325,7 @@
           "type": "enriches"
         },
         {
-          "id": "endomorphism",
+          "id": "kernel-of-ring-homomorphism",
           "type": "enriches"
         }
       ],
@@ -1511,26 +1334,26 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A module is faithful when every nonzero ring element visibly acts on it, so no information about the ring is lost."
+            "body": "A <span class=\"t\" data-ref=\"module\">module</span> is faithful when every nonzero ring element acts visibly on it, so no information about the ring is lost."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and \\(M\\) an \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span>. The <em><span class=\"t\" data-ref=\"annihilator\">annihilator</span></em> of \\(M\\) is<br>\\[\n\\mathrm{Ann}_R(M) = \\{\\, r \\in R : rm = 0 \\text{ for all } m \\in M \\,\\},\n\\]<br>which is an <span class=\"t\" data-ref=\"ideal\">ideal</span> of \\(R\\). The <span class=\"t\" data-ref=\"module\">module</span> \\(M\\) is called <em>faithful</em> if <span class=\"t\" data-ref=\"zero-ideal\">\\(\\mathrm{Ann}_R(M) = 0\\)</span>, that is, if the only \\(r \\in R\\) with \\(rM = 0\\) is \\(r = 0\\)."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span> \\(\\lnk{module}{M}\\) is called <em>faithful</em> if its <span class=\"t\" data-ref=\"annihilator\">annihilator</span> is the <span class=\"t\" data-ref=\"zero-ideal\">zero ideal</span>: \\(\\lnk{annihilator}{\\operatorname{Ann}_R(M)} = \\{0\\}\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "The structure map <span class=\"t\" data-ref=\"endomorphism-ring\">\\(\\lambda \\colon R \\to \\mathrm{End}_{\\mathbb{Z}}(M)\\)</span> sending \\(r\\) to the <span class=\"t\" data-ref=\"endomorphism\">additive endomorphism</span> \\(m \\mapsto rm\\) is injective.",
-              "For every nonzero \\(r \\in R\\) there exists some \\(m \\in M\\) with \\(rm \\neq 0\\)."
+              "\\(M\\) is faithful if and only if the <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\lambda \\colon R \\to \\lnk{endomorphism-ring}{\\operatorname{End}(M)}\\), \\(\\lambda(r)(m) = rm\\), is injective.",
+              "\\(M\\) is faithful if and only if for every nonzero \\(r \\in R\\) there is \\(m \\in M\\) with \\(rm \\neq 0\\)."
             ],
-            "proof": "The scalar multiplication of \\(M\\) determines a <span class=\"t\" data-ref=\"ring\">ring</span> homomorphism \\(\\lambda \\colon R \\to \\mathrm{End}_{\\mathbb{Z}}(M)\\) into the endomorphism <span class=\"t\" data-ref=\"ring\">ring</span> of the underlying <span class=\"t\" data-ref=\"abelian-group\">abelian group</span>, given by \\(\\lambda(r)(m) = rm\\); the <span class=\"t\" data-ref=\"module\">module</span> axioms are precisely the statement that \\(\\lambda\\) respects addition and multiplication and sends \\(1\\) to the identity. Now \\(r \\in \\ker(\\lambda)\\) means \\(\\lambda(r) = 0\\), i.e. \\(rm = 0\\) for all \\(m \\in M\\), which is exactly the condition \\(r \\in \\mathrm{Ann}_R(M)\\). Hence \\(\\ker(\\lambda) = \\mathrm{Ann}_R(M)\\), and \\(\\lambda\\) is injective if and only if \\(\\mathrm{Ann}_R(M) = 0\\), which is the definition of faithfulness. The second characterization is merely the contrapositive of membership in the <span class=\"t\" data-ref=\"annihilator\">annihilator</span>: \\(\\mathrm{Ann}_R(M) = 0\\) says that no nonzero \\(r\\) kills all of \\(M\\), equivalently every nonzero \\(r\\) fails to annihilate some \\(m\\)."
+            "proof": "The <span class=\"t\" data-ref=\"kernel-of-ring-homomorphism\">kernel</span> of \\(\\lambda\\) is \\(\\operatorname{Ann}_R(M)\\), and a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> is injective exactly when its <span class=\"t\" data-ref=\"kernel-of-ring-homomorphism\">kernel</span> is \\(\\{0\\}\\). The second condition says that no nonzero \\(r\\) lies in \\(\\operatorname{Ann}_R(M)\\)."
           }
         ],
         "related": []
       },
-      "generated": "2026-07-16"
+      "generated": "2026-12-25"
     },
     {
       "id": "annihilator",
@@ -1540,14 +1363,14 @@
         "annihilators"
       ],
       "summary": "The ideal Ann(M) of ring elements r with rm = 0 for all m in a module M.",
-      "inline": "The annihilator of an \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span> \\(M\\) is the set of <span class=\"t\" data-ref=\"ring\">ring</span> elements \\(r\\) with \\(rM = 0\\); it is a <span class=\"t\" data-ref=\"ideal\">two-sided ideal</span> of \\(R\\) measuring how far the <span class=\"t\" data-ref=\"module\">module</span> is from being <span class=\"t\" data-ref=\"faithful-module\">faithful</span>.",
+      "inline": "The annihilator of a <span class=\"t\" data-ref=\"module\">module</span> \\(M\\) over a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) is the <span class=\"t\" data-ref=\"ideal\">ideal</span> of all \\(r \\in R\\) with \\(rm = 0\\) for every \\(m \\in M\\).",
       "refs": [
         {
           "id": "module",
           "type": "required"
         },
         {
-          "id": "ring",
+          "id": "commutative-ring",
           "type": "required"
         },
         {
@@ -1555,7 +1378,7 @@
           "type": "required"
         },
         {
-          "id": "faithful-module",
+          "id": "kernel-of-ring-homomorphism",
           "type": "enriches"
         },
         {
@@ -1563,11 +1386,7 @@
           "type": "enriches"
         },
         {
-          "id": "kernel-of-ring-homomorphism",
-          "type": "enriches"
-        },
-        {
-          "id": "quotient-ring",
+          "id": "endomorphism-ring",
           "type": "enriches"
         }
       ],
@@ -1576,28 +1395,26 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "The annihilator of a module is the set of ring elements that kill every element of the module."
+            "body": "The annihilator of a <span class=\"t\" data-ref=\"module\">module</span> is the set of ring elements that kill every element of the <span class=\"t\" data-ref=\"module\">module</span>."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"ring\">ring</span> and \\(M\\) a left \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span>. The <em>annihilator</em> of \\(M\\) is<br>\\[\\operatorname{Ann}_R(M) = \\{\\, r \\in R : rm = 0 \\text{ for all } m \\in M \\,\\}.\\]<br>More generally, for a subset \\(S \\subseteq M\\) one writes \\(\\operatorname{Ann}_R(S) = \\{\\, r \\in R : rs = 0 \\text{ for all } s \\in S \\,\\}\\), and for a single element \\(m\\) one writes \\(\\operatorname{Ann}_R(m) = \\{\\, r \\in R : rm = 0 \\,\\}\\).",
-            "proof": "We verify that \\(\\operatorname{Ann}_R(M)\\) is a <span class=\"t\" data-ref=\"ideal\">two-sided ideal</span> of \\(R\\). It is nonempty since \\(0 \\cdot m = 0\\) for all \\(m\\), so \\(0 \\in \\operatorname{Ann}_R(M)\\). If \\(r, s \\in \\operatorname{Ann}_R(M)\\), then for every \\(m \\in M\\) we have \\((r-s)m = rm - sm = 0 - 0 = 0\\), hence \\(r - s \\in \\operatorname{Ann}_R(M)\\), so it is an additive subgroup. For left absorption, let \\(a \\in R\\) and \\(r \\in \\operatorname{Ann}_R(M)\\); then \\((ar)m = a(rm) = a \\cdot 0 = 0\\) for all \\(m\\), so \\(ar \\in \\operatorname{Ann}_R(M)\\). For right absorption, \\((ra)m = r(am) = 0\\) because \\(am \\in M\\) and \\(r\\) kills every element of \\(M\\); thus \\(ra \\in \\operatorname{Ann}_R(M)\\). Therefore \\(\\operatorname{Ann}_R(M)\\) is a <span class=\"t\" data-ref=\"ideal\">two-sided ideal</span>."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and \\(\\lnk{module}{M}\\) an \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span>. The <em>annihilator</em> of \\(M\\) is the <span class=\"t\" data-ref=\"ideal\">ideal</span> \\[\\operatorname{Ann}_R(M) = \\{ r \\in R : rm = 0 \\text{ for all } m \\in M \\}.\\]",
+            "proof": "We check that \\(\\operatorname{Ann}_R(M)\\) is an <span class=\"t\" data-ref=\"ideal\">ideal</span>. It contains \\(0\\) because \\(0m = 0\\). If \\(rm = 0\\) and \\(sm = 0\\) for all \\(m\\), then \\((r + s)m = rm + sm = 0\\). If \\(rm = 0\\) for all \\(m\\) and \\(t \\in R\\), then \\((tr)m = t(rm) = t0 = 0\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "\\(\\operatorname{Ann}_R(M)\\) is the <span class=\"t\" data-ref=\"kernel-of-ring-homomorphism\">kernel</span> of the <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(R \\to \\operatorname{End}_{\\mathbb{Z}}(M)\\) sending each \\(r\\) to the multiplication map \\(m \\mapsto rm\\).",
-              "\\(\\operatorname{Ann}_R(M) = \\bigcap_{m \\in M} \\operatorname{Ann}_R(m)\\), the intersection of the annihilators of all elements of \\(M\\).",
-              "\\(\\operatorname{Ann}_R(M)\\) is the largest <span class=\"t\" data-ref=\"ideal\">ideal</span> \\(\\mathfrak{a}\\) of \\(R\\) such that \\(M\\) is a <span class=\"t\" data-ref=\"module\">module</span> over the <span class=\"t\" data-ref=\"quotient-ring\">quotient</span> \\(R/\\mathfrak{a}\\) via the induced action."
+              "\\(\\operatorname{Ann}_R(M)\\) is the <span class=\"t\" data-ref=\"kernel-of-ring-homomorphism\">kernel</span> of the <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\lambda \\colon R \\to \\lnk{endomorphism-ring}{\\operatorname{End}(M)}\\), \\(\\lambda(r)(m) = rm\\)."
             ],
-            "proof": "For the first characterization, the <span class=\"t\" data-ref=\"module\">module</span> structure of \\(M\\) is precisely a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\varphi : R \\to \\operatorname{End}_{\\mathbb{Z}}(M)\\), \\(\\varphi(r)(m) = rm\\). Now \\(r \\in \\ker(\\varphi)\\) if and only if \\(\\varphi(r)\\) is the zero endomorphism, i.e. \\(rm = 0\\) for all \\(m \\in M\\), which is exactly the condition \\(r \\in \\operatorname{Ann}_R(M)\\). For the second characterization, \\(r\\) kills every \\(m \\in M\\) if and only if \\(r \\in \\operatorname{Ann}_R(m)\\) for each individual \\(m\\), which is the definition of membership in \\(\\bigcap_{m \\in M} \\operatorname{Ann}_R(m)\\). For the third characterization, first note that if \\(\\mathfrak{a} \\subseteq \\operatorname{Ann}_R(M)\\) then the action \\((r + \\mathfrak{a}) \\cdot m := rm\\) is well defined, since \\(r + \\mathfrak{a} = r' + \\mathfrak{a}\\) gives \\(r - r' \\in \\mathfrak{a} \\subseteq \\operatorname{Ann}_R(M)\\), whence \\((r - r')m = 0\\) and \\(rm = r'm\\); this makes \\(M\\) an \\(R/\\mathfrak{a}\\)-<span class=\"t\" data-ref=\"module\">module</span>. Conversely, if the action of \\(R\\) factors through \\(R/\\mathfrak{a}\\), then every element of \\(\\mathfrak{a}\\) acts as zero on \\(M\\), forcing \\(\\mathfrak{a} \\subseteq \\operatorname{Ann}_R(M)\\). Hence \\(\\operatorname{Ann}_R(M)\\) is the largest such <span class=\"t\" data-ref=\"ideal\">ideal</span>, and \\(M\\) is naturally a <span class=\"t\" data-ref=\"faithful-module\">faithful</span> \\(R/\\operatorname{Ann}_R(M)\\)-<span class=\"t\" data-ref=\"module\">module</span>."
+            "proof": "\\(\\lambda(r) = 0\\) means \\(rm = 0\\) for all \\(m \\in M\\), which is the condition \\(r \\in \\operatorname{Ann}_R(M)\\)."
           }
         ],
         "related": []
       },
-      "generated": "2026-07-16"
+      "generated": "2026-12-25"
     },
     {
       "id": "algebra-over-a-ring",
@@ -1609,7 +1426,7 @@
         "R-algebras"
       ],
       "summary": "A ring A with a ring homomorphism from a commutative ring R into the center of A.",
-      "inline": "An algebra over a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) is a <span class=\"t\" data-ref=\"ring\">ring</span> \\(A\\) equipped with a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(R \\to A\\) landing in the center of \\(A\\), so that \\(A\\) is simultaneously a <span class=\"t\" data-ref=\"ring\">ring</span> and an \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span> whose two multiplications are compatible.",
+      "inline": "An algebra over a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(R\\) is a <span class=\"t\" data-ref=\"ring\">ring</span> \\(A\\) with a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(R \\to A\\) whose image lies in the <span class=\"t\" data-ref=\"center-of-a-ring\">center</span> of \\(A\\).",
       "refs": [
         {
           "id": "commutative-ring",
@@ -1624,6 +1441,10 @@
           "type": "required"
         },
         {
+          "id": "center-of-a-ring",
+          "type": "required"
+        },
+        {
           "id": "module",
           "type": "enriches"
         }
@@ -1633,26 +1454,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "An algebra over R is a ring in which the elements of R can be used as scalars, like polynomials with coefficients in R."
+            "body": "An algebra over \\(R\\) is a <span class=\"t\" data-ref=\"ring\">ring</span> in which elements of \\(R\\) can be used as scalars, like polynomials with coefficients in \\(R\\)."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An \\(R\\)-algebra is a <span class=\"t\" data-ref=\"ring\">ring</span> <span class=\"t\" data-ref=\"ring\">\\(A\\)</span> together with a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> <span class=\"t\" data-ref=\"ring-homomorphism\">\\(\\varphi\\colon R \\to A\\)</span>, called the structure map, whose image lies in the center of \\(A\\), that is \\(\\varphi(r)a = a\\varphi(r)\\) for all \\(r \\in R\\) and \\(a \\in A\\). A homomorphism of \\(R\\)-algebras \\(f\\colon A \\to B\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> satisfying \\(f \\circ \\varphi_A = \\varphi_B\\)."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An <em>\\(R\\)-algebra</em> is a <span class=\"t\" data-ref=\"ring\">ring</span> \\(\\lnk{ring}{A}\\) together with a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\varphi \\colon R \\to A\\), the <em>structure map</em>, whose image lies in the <span class=\"t\" data-ref=\"center-of-a-ring\">center</span> \\(\\lnk{center-of-a-ring}{Z(A)}\\), that is, \\(\\varphi(r)a = a\\varphi(r)\\) for all \\(r \\in R\\) and \\(a \\in A\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "An \\(R\\)-algebra is an \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span> <span class=\"t\" data-ref=\"module\">\\(A\\)</span> equipped with an \\(R\\)-bilinear multiplication \\(A \\times A \\to A\\) that is associative and has a multiplicative identity, so that the <span class=\"t\" data-ref=\"ring\">ring</span> multiplication and the scalar multiplication are linked by \\(r(ab) = (ra)b = a(rb)\\) for all \\(r \\in R\\) and \\(a,b \\in A\\).",
-              "When \\(A\\) is commutative, an \\(R\\)-algebra structure on \\(A\\) is exactly the same data as a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> <span class=\"t\" data-ref=\"ring-homomorphism\">\\(R \\to A\\)</span>, since the centrality condition is automatic."
+              "An \\(R\\)-algebra is the same as a <span class=\"t\" data-ref=\"ring\">ring</span> \\(A\\) that is also an \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span> with the same addition, such that \\(r(ab) = (ra)b = a(rb)\\) for all \\(r \\in R\\) and \\(a, b \\in A\\)."
             ],
-            "proof": "Suppose first that \\(A\\) is an \\(R\\)-algebra in the sense of the primary definition, with structure map \\(\\varphi\\colon R \\to A\\) whose image is central. Define a scalar multiplication by \\(r \\cdot a := \\varphi(r)a\\). Since \\(\\varphi\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> and \\(A\\) is an abelian group under addition, this makes \\(A\\) an \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span>: \\((r+s)\\cdot a = \\varphi(r+s)a = (\\varphi(r)+\\varphi(s))a = r\\cdot a + s\\cdot a\\), \\(r\\cdot(a+b) = \\varphi(r)(a+b) = r\\cdot a + r\\cdot b\\), \\((rs)\\cdot a = \\varphi(rs)a = \\varphi(r)\\varphi(s)a = r\\cdot(s\\cdot a)\\), and \\(1_R \\cdot a = \\varphi(1_R)a = 1_A a = a\\). The <span class=\"t\" data-ref=\"ring\">ring</span> multiplication of \\(A\\) is by definition associative with unit, and it is \\(R\\)-bilinear: using centrality, \\[ r\\cdot(ab) = \\varphi(r)(ab) = (\\varphi(r)a)b = (r\\cdot a)b, \\] and also \\(r\\cdot(ab) = \\varphi(r)(ab) = a(\\varphi(r)b) = a(r\\cdot b)\\), where the middle step uses \\(\\varphi(r)(ab) = (a\\varphi(r))b = a(\\varphi(r)b)\\) by centrality of \\(\\varphi(r)\\). This yields precisely the second description.<br><br>Conversely, suppose \\(A\\) is an \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span> with an associative, unital, \\(R\\)-bilinear multiplication. Define \\(\\varphi\\colon R \\to A\\) by \\(\\varphi(r) = r\\cdot 1_A\\). Then \\(\\varphi(r+s) = (r+s)\\cdot 1_A = r\\cdot 1_A + s\\cdot 1_A = \\varphi(r)+\\varphi(s)\\), and \\(\\varphi(1_R) = 1_R \\cdot 1_A = 1_A\\). Multiplicativity follows from bilinearity: \\[ \\varphi(rs) = (rs)\\cdot 1_A = r\\cdot(s\\cdot 1_A) = r\\cdot(1_A (s\\cdot 1_A)) = (r\\cdot 1_A)(s\\cdot 1_A) = \\varphi(r)\\varphi(s), \\] using \\(r\\cdot(xy) = (r\\cdot x)y\\) with \\(x = 1_A\\), \\(y = s\\cdot 1_A\\). Finally \\(\\varphi(r)\\) is central because for any \\(a \\in A\\), \\[ \\varphi(r)a = (r\\cdot 1_A)a = r\\cdot(1_A a) = r\\cdot a = r\\cdot(a 1_A) = a(r\\cdot 1_A) = a\\varphi(r), \\] again by bilinearity. Thus the two definitions carry exactly the same information. The commutative case is immediate: if \\(A\\) is commutative, centrality of \\(\\varphi(R)\\) holds trivially, so an \\(R\\)-algebra structure is nothing more than a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(R \\to A\\)."
+            "proof": "Given \\(\\varphi\\), define \\(ra = \\varphi(r)a\\). The <span class=\"t\" data-ref=\"module\">module</span> axioms follow from distributivity and associativity in \\(A\\) and from \\(\\varphi\\) being a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>; \\(r(ab) = (ra)b\\) is associativity, and \\(a(rb) = a\\varphi(r)b = \\varphi(r)ab\\) because \\(\\varphi(r)\\) is central. Conversely, given such a <span class=\"t\" data-ref=\"module\">module</span> structure, set \\(\\varphi(r) = r1\\). Then \\(\\varphi(r + s) = \\varphi(r) + \\varphi(s)\\), \\(\\varphi(1) = 1\\), and \\(\\varphi(r)\\varphi(s) = (r1)(s1) = r(1(s1)) = r(s1) = (rs)1 = \\varphi(rs)\\), so \\(\\varphi\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>. Moreover \\(\\varphi(r)a = (r1)a = r(1a) = ra\\) and \\(a\\varphi(r) = a(r1) = r(a1) = ra\\), so \\(\\varphi(r)\\) is central and the two constructions are inverse to each other."
           }
         ],
         "related": []
       },
-      "generated": "2026-11-22"
+      "generated": "2026-12-25"
     },
     {
       "id": "algebra-homomorphism",
@@ -1664,7 +1484,7 @@
         "homomorphism of algebras"
       ],
       "summary": "A ring homomorphism between two R-algebras that is compatible with their structure maps from R.",
-      "inline": "An algebra homomorphism between two \\(R\\)-algebras is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> that respects the underlying \\(R\\)-module structure, i.e. that commutes with the two <span class=\"t\" data-ref=\"algebra-over-a-ring\">structure maps</span> from \\(R\\).",
+      "inline": "An algebra homomorphism is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> between two \\(R\\)-<span class=\"t\" data-ref=\"algebra-over-a-ring\">algebras</span> that is compatible with their structure maps from \\(R\\).",
       "refs": [
         {
           "id": "ring-homomorphism",
@@ -1676,7 +1496,11 @@
         },
         {
           "id": "commutative-ring",
-          "type": "required"
+          "type": "enriches"
+        },
+        {
+          "id": "module-homomorphism",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -1684,26 +1508,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "An algebra homomorphism is a ring homomorphism that also respects the scalars."
+            "body": "An algebra homomorphism is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> that also respects the scalars."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and let \\(A, B\\) be \\(R\\)-algebras with <span class=\"t\" data-ref=\"algebra-over-a-ring\">structure homomorphisms</span> \\(\\alpha \\colon R \\to A\\) and \\(\\beta \\colon R \\to B\\). An <em>\\(R\\)-algebra homomorphism</em> is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\varphi \\colon A \\to B\\) such that \\(\\varphi \\circ \\alpha = \\beta\\); that is, the diagram of <span class=\"t\" data-ref=\"algebra-over-a-ring\">structure maps</span> commutes:<br>(i) \\(\\varphi(xy) = \\varphi(x)\\varphi(y)\\) for all \\(x,y \\in A\\),<br>(ii) \\(\\varphi(x+y) = \\varphi(x) + \\varphi(y)\\) for all \\(x,y \\in A\\),<br>(iii) \\(\\varphi(1_A) = 1_B\\),<br>(iv) \\(\\varphi(\\alpha(r)) = \\beta(r)\\) for all \\(r \\in R\\)."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and let \\(\\lnk{algebra-over-a-ring}{A}\\) and \\(\\lnk{algebra-over-a-ring}{B}\\) be \\(R\\)-<span class=\"t\" data-ref=\"algebra-over-a-ring\">algebras</span> with structure maps \\(\\varphi_A \\colon R \\to A\\) and \\(\\varphi_B \\colon R \\to B\\). An <em>\\(R\\)-algebra homomorphism</em> is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(f \\colon A \\to B\\) with \\(f \\circ \\varphi_A = \\varphi_B\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "A map \\(\\varphi \\colon A \\to B\\) is an \\(R\\)-algebra homomorphism if and only if it is simultaneously a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> and a homomorphism of \\(R\\)-modules, where \\(A\\) and \\(B\\) carry the module structures induced by their <span class=\"t\" data-ref=\"algebra-over-a-ring\">structure maps</span>.",
-              "A <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\varphi \\colon A \\to B\\) is an \\(R\\)-algebra homomorphism if and only if it is \\(R\\)-linear, meaning \\(\\varphi(r \\cdot x) = r \\cdot \\varphi(x)\\) for all \\(r \\in R\\) and \\(x \\in A\\)."
+              "A <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(f \\colon A \\to B\\) is an \\(R\\)-algebra homomorphism if and only if it is \\(R\\)-linear, that is, a <span class=\"t\" data-ref=\"module-homomorphism\">module homomorphism</span>: \\(f(ra) = rf(a)\\) for all \\(r \\in R\\) and \\(a \\in A\\), where \\(ra = \\varphi_A(r)a\\) and \\(rb = \\varphi_B(r)b\\)."
             ],
-            "proof": "Write \\(r \\cdot x := \\alpha(r)x\\) for the \\(R\\)-module structure on \\(A\\) and \\(r \\cdot y := \\beta(r)y\\) for that on \\(B\\). Suppose first that \\(\\varphi\\) is an \\(R\\)-algebra homomorphism, so it is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> with \\(\\varphi \\circ \\alpha = \\beta\\). Then for all \\(r \\in R\\) and \\(x \\in A\\),<br>\\[\n\\varphi(r \\cdot x) = \\varphi(\\alpha(r)x) = \\varphi(\\alpha(r))\\varphi(x) = \\beta(r)\\varphi(x) = r \\cdot \\varphi(x),\n\\]<br>using multiplicativity of \\(\\varphi\\) and the identity \\(\\varphi(\\alpha(r)) = \\beta(r)\\). Since \\(\\varphi\\) is additive it is therefore \\(R\\)-linear, and being also a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> it is a morphism of \\(R\\)-modules and of rings. This establishes both equivalent characterizations from the definition. Conversely, suppose \\(\\varphi\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> that is \\(R\\)-linear. Applying \\(R\\)-linearity to \\(x = 1_A\\) and using \\(\\varphi(1_A) = 1_B\\) gives<br>\\[\n\\varphi(\\alpha(r)) = \\varphi(r \\cdot 1_A) = r \\cdot \\varphi(1_A) = r \\cdot 1_B = \\beta(r)1_B = \\beta(r),\n\\]<br>so \\(\\varphi \\circ \\alpha = \\beta\\) and \\(\\varphi\\) satisfies the defining compatibility. Hence the three formulations coincide."
+            "proof": "If \\(f \\circ \\varphi_A = \\varphi_B\\), then \\(f(ra) = f(\\varphi_A(r)a) = f(\\varphi_A(r))f(a) = \\varphi_B(r)f(a) = rf(a)\\). Conversely, if \\(f\\) is \\(R\\)-linear, then \\(f(\\varphi_A(r)) = f(r1) = rf(1) = r1 = \\varphi_B(r)\\)."
           }
         ],
         "related": []
       },
-      "generated": "2026-11-22"
+      "generated": "2026-12-25"
     },
     {
       "id": "binary-operation",
@@ -1750,6 +1573,87 @@
       "summary": "The subring Z(R) of elements of a ring R that commute with every element of R.",
       "stub": true,
       "inline": "The center of a ring \\(R\\) is \\(Z(R) = \\{ z \\in R : za = az \\text{ for all } a \\in R \\}\\).",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
+    },
+    {
+      "id": "krulls-theorem",
+      "title": "Krull's theorem",
+      "names": [
+        "Krull's theorem"
+      ],
+      "summary": "Theorem: every proper ideal of a commutative ring is contained in a maximal ideal.",
+      "stub": true,
+      "inline": "Every proper ideal of a commutative ring is contained in a maximal ideal (proved with Zorn's lemma).",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
+    },
+    {
+      "id": "zorns-lemma",
+      "title": "Zorn's lemma",
+      "names": [
+        "Zorn's lemma"
+      ],
+      "summary": "Theorem: a nonempty partially ordered set in which every chain has an upper bound has a maximal element.",
+      "stub": true,
+      "inline": "If every chain in a nonempty partially ordered set has an upper bound, the set has a maximal element.",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
+    },
+    {
+      "id": "binomial-theorem",
+      "title": "Binomial theorem",
+      "names": [
+        "binomial theorem",
+        "binomial formula"
+      ],
+      "summary": "Theorem: in a commutative ring, (x + y)^n is the sum of binomial(n, k) x^k y^(n-k) for k = 0, ..., n.",
+      "stub": true,
+      "inline": "In a commutative ring, \\((x+y)^n = \\sum_{k=0}^{n} \\binom{n}{k} x^k y^{n-k}\\).",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
+    },
+    {
+      "id": "module-homomorphism",
+      "title": "Module homomorphism",
+      "names": [
+        "module homomorphism",
+        "module homomorphisms",
+        "R-linear map",
+        "R-linear",
+        "linear map"
+      ],
+      "summary": "A map f between R-modules with f(m + n) = f(m) + f(n) and f(rm) = r f(m).",
+      "stub": true,
+      "inline": "A map \\(f \\colon M \\to N\\) of \\(R\\)-modules with \\(f(m+n) = f(m) + f(n)\\) and \\(f(rm) = r f(m)\\).",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
+    },
+    {
+      "id": "equivalence-relation",
+      "title": "Equivalence relation",
+      "names": [
+        "equivalence relation",
+        "equivalence relations"
+      ],
+      "summary": "A binary relation that is reflexive, symmetric and transitive.",
+      "stub": true,
+      "inline": "A relation \\(\\sim\\) on a set that is reflexive, symmetric and transitive.",
       "refs": [],
       "page": {
         "blocks": [],
