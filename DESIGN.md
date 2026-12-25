@@ -312,6 +312,18 @@ Removed compared with today: **motivation** ("why"), **examples** ("cases") and 
 
 **Definitions are chosen automatically.** The generation picks the main definition; the owner does not fix definitions one by one. The owner only sees and can correct new stubs and their `summary` before saving (see "Conventions and the main definition").
 
+### Basic concepts and the bottom of the graph
+
+**Decided** (the simplest option, as a fixed rule in the generation prompt):
+
+- Take the definition that is **usual in lectures**.
+- If a concept can be defined **by its properties** (axiomatically) or **by a construction**, the main definition is the one by properties; the construction is shown below it as an equivalent definition. Example: the real numbers are a complete ordered field; the construction from Cauchy sequences is listed underneath. This keeps prerequisite chains short and the structure uniform.
+- **"Set", "element" and "map"** are the bottom of the graph: explained in words only, with no prerequisites (naive set theory, no axioms).
+
+If the output does not fit, the rule is changed, not individual pages.
+
+**Planned step:** before generating larger amounts, a **trial run with about five concepts** (including "real numbers" and "dimension of a vector space") checks that the rules work.
+
 **Accepted:** proofs of claims in definitions and of equivalences may use results that have no page of their own. Some steps of these proofs cannot be traced. This is accepted for now.
 
 ### Several definitions of one term
