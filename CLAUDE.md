@@ -28,8 +28,8 @@ node topic.js list [commutative-algebra]
 # Remove a concept from the whole system
 node delete.js [--dry-run] concept-id
 
-# Check the whole file
-node validate.js
+# Check the whole file (--links: also list words that could be missing links)
+node validate.js [--links]
 ```
 
 There are no tests, no linter, and no build process.
@@ -59,7 +59,7 @@ Topics: `{ id, title, concepts: [ids] }` — only the hand-picked full concepts.
 The two systems are separate; the scripts scan both.
 
 ### Shared code
-`shared.js` is a plain script (no import/export) used by the pages (`<script src="shared.js">` → `window.Mathweb`) and the scripts (`import './shared.js'` → `globalThis.Mathweb`): `isFullConcept`, `topicConcepts`, `sortByPrerequisites`, `extractLinkIds`, `outgoingIds`, `findRequiredCycles`, `lookupName`. Put logic the site and scripts must agree on here.
+`shared.js` is a plain script (no import/export) used by the pages (`<script src="shared.js">` → `window.Mathweb`) and the scripts (`import './shared.js'` → `globalThis.Mathweb`): `isFullConcept`, `topicConcepts`, `sortByPrerequisites`, `extractLinkIds`, `outgoingIds`, `findRequiredCycles`, `lookupName`, `unlinkedNames`. Put logic the site and scripts must agree on here.
 
 ### Views
 All views are self-contained HTML files; only `shared.js` is shared (so far loaded by `graph.html`):
@@ -75,7 +75,7 @@ All views support dark mode: `.dm` on `<html>`, toggled by `toggleTheme()`, pers
 ### generate.js pipeline
 1. **P0** (by name only) — exact `names` lookup (case-insensitive), then the AI picks one meaning and states it ("Generating Normal subgroup: …", upgrading stub / already full / new ID). The owner confirms with Enter or types a new hint. `--id` skips this; it only accepts existing stubs.
 2. **P1** (`claude-opus-4-8`, adaptive thinking) — the writer produces names, inline, intuition, def (+proof), equiv (+proof), and marks links itself: `[[shown text|key]]` in prose, `\lnk{key}{…}` in formulas, every occurrence, proofs included. It lists each key's meaning once. Keys are labels for this text only.
-3. **P2** — one check for all keys: each key gets candidates from the name lookup (or similar concepts if none) and is matched to an existing ID or becomes a new stub (homonyms get a qualified ID; the code guarantees uniqueness). Convention-only differences count as a match and are shown. The same call checks the definition against the `summary`.
+3. **P2** — one check for all keys: each key gets candidates from the name lookup (or similar concepts if none) and is matched to an existing ID or becomes a new stub (homonyms get a qualified ID; the code guarantees uniqueness). Convention-only differences count as a match and are shown. The same call confirms unmarked words that are names of existing concepts (found by `unlinkedNames` in `shared.js`; homonyms stay unlinked), names missing terms (they become stubs) and checks the definition against the `summary`; the code then marks every confirmed occurrence.
 4. **P3** — classifies each linked ID as `required`/`enriches`; the code enforces no cycles and at most 10 required.
 5. **P4** — deterministic: `plainToHtml` (`\emph`, `\textbf`, newlines outside math), `resolveMarkers` (markers → spans / `\lnk{id}`; self-links dropped).
 6. **Checks and review** — forgotten markers, unused/unknown keys, proof length (~250 words unless marked as sketch), missing links, cycles. New stubs with their summaries, unclear keys and convention notes are shown; the owner confirms before saving. `--topic` adds the concept to a topic; without it a warning is printed.
@@ -84,7 +84,7 @@ All views support dark mode: `.dm` on `<html>`, toggled by `toggleTheme()`, pers
 Collect outgoing IDs → if X is linked from elsewhere, demote to stub (keeps `id`, `title`, `names`, `summary`; links stripped from `inline`), else delete → cascade-delete stubs X linked to that are now unlinked (depth 1; full concepts never cascade) → remove X (and deleted stubs) from every topic list. Topic membership never counts as a link.
 
 ### validate.js
-Errors: missing link targets (all HTML incl. proofs and `\lnk`), unknown `refs[]`/`related[]` IDs, missing `title`/`names`/`summary`/`inline`, old alias entries, duplicate IDs, cycles in `required`, topic lists with missing IDs or stubs. Warnings: names shared by several concepts, stubs with links, proofs over ~250 words not marked as sketch. Info: full concepts in no topic.
+Errors: missing link targets (all HTML incl. proofs and `\lnk`), unknown `refs[]`/`related[]` IDs, missing `title`/`names`/`summary`/`inline`, old alias entries, duplicate IDs, cycles in `required`, topic lists with missing IDs or stubs. Warnings: names shared by several concepts, stubs with links, proofs over ~250 words not marked as sketch. Info: full concepts in no topic; with `--links` also words that are names of other concepts but not links.
 
 ### Invariant
 The file should always be in a state that `generate.js` could have produced. Stubs always have a real `inline` and `summary` — the placeholder `"(Not yet defined.)"` must never appear.

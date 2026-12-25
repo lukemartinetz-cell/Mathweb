@@ -10,7 +10,9 @@
 //         [[shown text|key]] in prose, \lnk{key}{...} inside formulas,
 //       and lists the meaning of every key once
 //   P2  one check per entry: assign each key to an existing concept or a new
-//       stub, and check the definition against the summary
+//       stub, confirm unmarked words that are names of existing concepts (found
+//       by a deterministic scan), name missing terms, and check the definition
+//       against the summary; the code then marks every confirmed occurrence
 //   P3  classify each linked concept as required / enriches
 //   P4  deterministic HTML assembly, checks, confirmation, write
 
@@ -92,7 +94,8 @@ Link markers — you decide which terms are clickable:
 - In prose: [[shown text|key]], e.g. "Let \\(R\\) be a [[commutative ring|commutative-ring]]" or "two [[ideals|ideal]]".
 - Inside a formula: \\lnk{key}{latex}, e.g. "\\( \\lnk{quotient-ring}{R/\\mathfrak{p}} \\)" or only a part: "\\( R/\\lnk{maximal-ideal}{\\mathfrak{m}} \\)". Never nest \\lnk.
 - Variables link to the concept they are an instance of: "Let \\( \\lnk{commutative-ring}{R} \\) be ..." where R is introduced.
-- Mark EVERY occurrence of a term, not only the first, in every field including proofs and inline.
+- Mark EVERY occurrence of a term, not only the first, in every field: inline, intuition, definition, equivalent definitions and proofs. The intuition sentence is linked like every other field ("a [[vector space|vector-space]] whose scalars come from a [[ring|ring]] instead of a [[field|field]]"). When in doubt whether a term needs a link, mark it.
+- A term that has no entry yet still gets a marker (with a new key); the entry is created as a stub.
 - Do not mark the concept being defined itself.
 - Do not mark "set", "element", "map"/"function" or other words a reader of the dictionary is assumed to know.
 - Adjectives and nouns are marked separately, each with its own entry: "[[commutative|commutative-ring]] [[Noetherian|noetherian-ring]] [[ring|ring]]". A property entry is always for a specific noun (noetherian-ring, not noetherian). Negations link to the positive property ("non-commutative" → commutative-ring). Properties that are part of the convention get no entry ("ring with 1" → ring). Compound terms are one link ("[[ring homomorphism|ring-homomorphism]]"), and adjectives that change the noun stay with it ("[[skew field|skew-field]]").
@@ -122,6 +125,14 @@ Output a single JSON object:
     "ring-without-one": { "match": "ring", "convention": "text uses rings without 1; the entry ring has 1" },
     "weird": { "match": null, "unclear": "could be X or Y" , "new": { ... } }
   },
+  "unmarked": {
+    "field": { "match": "field" },
+    "operation": { "match": "binary-operation" },
+    "commutative": { "match": null }
+  },
+  "missing": [
+    { "words": ["vector space", "vector spaces"], "new": { "id": "vector-space", "title": "Vector space", "names": ["vector space", "vector spaces"], "summary": "...", "inline": "..." } }
+  ],
   "summary_check": { "ok": true, "problem": "" }
 }
 
@@ -136,6 +147,8 @@ Rules:
     summary: one line, plain text, no LaTeX; names the chosen convention if conventions differ.
     inline: one sentence definition, plain text with LaTeX \\( \\) allowed, no markup.
 - unclear: set only if you cannot decide; explain briefly. The owner will look at it.
+- unmarked: words the writer left unmarked although an existing concept has that name. For each word you get where it occurs and the concepts with that name. match: the ID if the word means that concept in EVERY listed place, otherwise null (a homonym or everyday use, e.g. "maximal element" is not a maximal ideal, "commutative" in "the operation is commutative" is not a commutative ring). Every listed word appears exactly once.
+- missing: terms in the full text below that a reader might not know, are neither marked nor listed under unmarked, and should be clickable (e.g. "vector space"). Give the exact words as they appear in the text and either "match": an existing ID from the concept list, or "new" (as above). Leave out "set", "element", "map", everyday words, familiar examples used only for comparison (e.g. "like the integers"), and the concept being defined. Usually empty.
 - summary_check: does the main definition agree with the entry's summary (same concept, same convention)? ok=false with a short problem otherwise.
 - Output only JSON, no markdown fences.`;
 
@@ -304,6 +317,25 @@ export function findForgottenMarkers(fields, keyWords, ownNames = []) {
   return [...new Set(issues)];
 }
 
+// The writer's text fields, in page order.
+function fieldsOf(w) {
+  return [
+    ['inline', w.inline], ['intuition', w.intuition], ['def', w.def], ['def_proof', w.def_proof],
+    ...(w.equiv ?? []).map((e, i) => [`equiv[${i + 1}]`, e]), ['equiv_proof', w.equiv_proof],
+  ].filter(([, t]) => t);
+}
+
+// Mark the unmarked occurrences of confirmed words: wordToId maps a normalized
+// word to a concept id; the marker key is "chk-<id>".
+export function markUnlinked(text, concepts, excludeIds, wordToId) {
+  let out = text || '';
+  for (const h of M.unlinkedNames(out, concepts, excludeIds).reverse()) {
+    const id = wordToId.get(M.normName(h.word));
+    if (id) out = out.slice(0, h.start) + `[[${h.word}|chk-${id}]]` + out.slice(h.end);
+  }
+  return out;
+}
+
 function countWords(text) {
   return (text || '').replace(/\\\[[\s\S]*?\\\]/g, ' F ').replace(/\\\([\s\S]*?\\\)/g, ' F ')
     .replace(MARK_RE, '$1').split(/\s+/).filter(Boolean).length;
@@ -430,10 +462,7 @@ async function generate({ name, id, hint, topicId, yes, dryRun, verbose, replace
   const w = parseJSON(p1Raw);
   if (verbose) { console.log('\n── P1 ──'); console.log(JSON.stringify(w, null, 2)); }
 
-  const fields = [
-    ['inline', w.inline], ['intuition', w.intuition], ['def', w.def], ['def_proof', w.def_proof],
-    ...(w.equiv ?? []).map((e, i) => [`equiv[${i + 1}]`, e]), ['equiv_proof', w.equiv_proof],
-  ].filter(([, t]) => t);
+  const fields = fieldsOf(w);
 
   const keyWords = new Map();
   for (const [, t] of fields) collectKeys(t, keyWords);
@@ -455,9 +484,28 @@ async function generate({ name, id, hint, topicId, yes, dryRun, verbose, replace
     keyBlocks.push(`key: ${key}\n  meaning: ${meanings[key] || '(none given)'}\n  words: ${[...words].map(x => `"${x}"`).join(', ') || '(formula only)'}\n` +
       `  candidates:\n${[...cands.values()].map(c => '  ' + indexLine(c)).join('\n') || '    (none)'}`);
   }
+  // Unmarked words that are names of existing concepts (deterministic scan).
+  const self = { id: target.id, title: target.title, names: [...(target.stub?.names ?? []), ...(w.names ?? [])] };
+  const scanPool = [...others, self];
+  const unmarked = new Map();    // normalized word → { word, ids, contexts }
+  for (const [field, t] of fields)
+    for (const h of M.unlinkedNames(t, scanPool, [target.id])) {
+      const k = M.normName(h.word);
+      if (!unmarked.has(k)) unmarked.set(k, { word: h.word, ids: h.ids, contexts: [] });
+      const ctx = markersToText(t.slice(Math.max(0, h.start - 60), h.end + 40), false).replace(/\s+/g, ' ');
+      unmarked.get(k).contexts.push(`${field}: …${ctx}…`);
+    }
+  const unmarkedBlocks = [...unmarked.values()].map(u =>
+    `word: "${u.word}"\n  occurs:\n${u.contexts.map(c => '    ' + c).join('\n')}\n` +
+    `  concepts with this name:\n${u.ids.map(x => '  ' + indexLine(pool.get(x))).join('\n')}`);
+  const fullText = fields.map(([f, t]) => `${f}: ${markersToText(t, false)}`).join('\n\n');
+
   const p2Raw = await callClaude(SYS_P2,
     `Entry: ${target.title} (${target.id})\nSummary: ${target.summary}\n\n` +
-    `Main definition:\n${markersToText(w.def, false)}\n\nKeys:\n\n${keyBlocks.join('\n\n') || '(none)'}`,
+    `Main definition:\n${markersToText(w.def, false)}\n\nKeys:\n\n${keyBlocks.join('\n\n') || '(none)'}\n\n` +
+    `Unmarked words:\n\n${unmarkedBlocks.join('\n\n') || '(none)'}\n\n` +
+    `Full text (markers removed):\n${fullText}\n\n` +
+    `Existing concepts (for "missing"):\n${others.map(indexLine).join('\n') || '  (none)'}`,
     { maxTokens: 8000 });
   const p2 = parseJSON(p2Raw);
   if (verbose) { console.log('\n── P2 ──'); console.log(JSON.stringify(p2, null, 2)); }
@@ -467,28 +515,18 @@ async function generate({ name, id, hint, topicId, yes, dryRun, verbose, replace
   const notes = [];            // shown to the owner before saving
   const takenIds = new Set(concepts.map(c => c.id));
   takenIds.add(target.id);
-  for (const key of keyWords.keys()) {
-    const a = p2.keys?.[key];
-    if (!a) { warnings.push(`No assignment for key "${key}" — left unlinked`); keyToId.set(key, null); continue; }
-    if (a.match && pool.has(a.match)) {
-      keyToId.set(key, a.match);
-      if (a.convention) notes.push(`Convention: "${key}" → ${a.match}: ${a.convention}`);
-      if (a.unclear) notes.push(`Unclear: "${key}" → ${a.match}: ${a.unclear}`);
-      continue;
-    }
-    if (a.match === target.id) { keyToId.set(key, target.id); continue; }
-    if (a.match) warnings.push(`Key "${key}" matched unknown id "${a.match}" — treating as new`);
-    const n = a.new;
-    if (!n?.summary || !n?.inline) { warnings.push(`Key "${key}" has no new-stub data — left unlinked`); keyToId.set(key, null); continue; }
-    // A key reused for a stub created earlier in this run
+  // A new stub from P2 data; returns its id (or null without data).
+  const addStub = (n, unclear, label) => {
+    if (!n?.summary || !n?.inline) return null;
+    // A stub created earlier in this run
     const dup = newStubs.find(s => s.id === kebab(n.id || n.title));
-    if (dup) { keyToId.set(key, dup.id); continue; }
+    if (dup) return dup.id;
     const homonyms = M.lookupName(n.title, concepts);
     const sid = uniqueId(n.id || n.title, takenIds);
     takenIds.add(sid);
     if (sid !== kebab(n.id || n.title)) notes.push(`ID "${kebab(n.id || n.title)}" was taken; new stub gets "${sid}"`);
     if (homonyms.length) notes.push(`Homonym: new stub ${sid} shares the name "${n.title}" with ${homonyms.map(c => c.id).join(', ')}`);
-    if (a.unclear) notes.push(`Unclear: "${key}" → new stub ${sid}: ${a.unclear}`);
+    if (unclear) notes.push(`Unclear: ${label} → new stub ${sid}: ${unclear}`);
     newStubs.push({
       id: sid,
       title: n.title,
@@ -500,7 +538,48 @@ async function generate({ name, id, hint, topicId, yes, dryRun, verbose, replace
       refs: [],
       page: { blocks: [], related: [] },
     });
+    return sid;
+  };
+  for (const key of keyWords.keys()) {
+    const a = p2.keys?.[key];
+    if (!a) { warnings.push(`No assignment for key "${key}" — left unlinked`); keyToId.set(key, null); continue; }
+    if (a.match && pool.has(a.match)) {
+      keyToId.set(key, a.match);
+      if (a.convention) notes.push(`Convention: "${key}" → ${a.match}: ${a.convention}`);
+      if (a.unclear) notes.push(`Unclear: "${key}" → ${a.match}: ${a.unclear}`);
+      continue;
+    }
+    if (a.match === target.id) { keyToId.set(key, target.id); continue; }
+    if (a.match) warnings.push(`Key "${key}" matched unknown id "${a.match}" — treating as new`);
+    const sid = addStub(a.new, a.unclear, `"${key}"`);
+    if (!sid) warnings.push(`Key "${key}" has no new-stub data — left unlinked`);
     keyToId.set(key, sid);
+  }
+
+  // Unmarked names and missing terms: P2 confirms, the code marks every occurrence.
+  const wordToId = new Map();    // normalized word → id
+  for (const [k, u] of unmarked) {
+    const a = p2.unmarked?.[u.word] ?? Object.entries(p2.unmarked ?? {}).find(([x]) => M.normName(x) === k)?.[1];
+    if (!a) { warnings.push(`No decision for unmarked word "${u.word}" — left unlinked`); continue; }
+    if (a.match && u.ids.includes(a.match)) wordToId.set(k, a.match);
+    else if (a.match) warnings.push(`Unmarked word "${u.word}": "${a.match}" is not a concept with that name — left unlinked`);
+  }
+  for (const m of p2.missing ?? []) {
+    const words = (m.words ?? []).filter(x => typeof x === 'string' && x.trim());
+    if (!words.length) continue;
+    let id = m.match && pool.has(m.match) && m.match !== target.id ? m.match : null;
+    if (!id && m.new) id = addStub(m.new, m.unclear, `missing term "${words[0]}"`);
+    if (!id) { warnings.push(`Missing term "${words[0]}" has no match or stub data — left unlinked`); continue; }
+    notes.push(`Link added by the check: "${words.join('", "')}" → ${id}`);
+    for (const x of words) wordToId.set(M.normName(x), id);
+  }
+  if (wordToId.size) {
+    const extra = [...wordToId].map(([x, id]) => ({ id, names: [x] }));
+    const marked = t => markUnlinked(t, [...scanPool, ...newStubs, ...extra], [target.id], wordToId);
+    for (const f of ['inline', 'intuition', 'def', 'def_proof', 'equiv_proof']) if (w[f]) w[f] = marked(w[f]);
+    if (w.equiv) w.equiv = w.equiv.map(marked);
+    for (const id of new Set(wordToId.values())) keyToId.set(`chk-${id}`, id);
+    fields.splice(0, fields.length, ...fieldsOf(w));
   }
   if (p2.summary_check && p2.summary_check.ok === false)
     notes.push(`Summary check FAILED: ${p2.summary_check.problem} (summary: ${target.summary})`);
