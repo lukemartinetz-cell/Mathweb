@@ -297,10 +297,23 @@ function gNodeR(d) { return d.isTarget ? 32 : (d.isFull ? 16 : 10); }
 
 // ── Helpers (shared with quiz logic) ─────────────────────────────────────────
 const STEP_NUMS  = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨'];
-const TYPE_CLASS = { why:'label-why', def:'label-def', prop:'label-prop', proof:'label-proof', equiv:'label-equiv', cases:'label-cases' };
+const TYPE_CLASS = { intuition:'label-why', why:'label-why', def:'label-def', prop:'label-prop', proof:'label-proof', equiv:'label-equiv', cases:'label-cases' };
 
 function typeset(el) {
-  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(console.error);
+  if (window.MathJax && MathJax.typesetPromise)
+    MathJax.typesetPromise([el]).then(() => processMathRefs(el)).catch(console.error);
+}
+
+// Links to a part of a formula: \lnk{id}{...} renders as an element with the
+// classes "t mjx-ref-<id>" (MathJax macro below). Give those elements a
+// data-ref after typesetting so processRefs treats them like word links.
+function processMathRefs(container) {
+  container.querySelectorAll('mjx-math .t').forEach(el => {
+    if (el.hasAttribute('data-ref')) return;
+    const cls = [...el.classList].find(c => c.startsWith('mjx-ref-'));
+    if (cls) el.setAttribute('data-ref', cls.slice(8));
+  });
+  processRefs(container);
 }
 
 function toggleProof(btn, id) {
@@ -308,7 +321,8 @@ function toggleProof(btn, id) {
   if (!el) return;
   const open = el.style.display !== 'none';
   el.style.display = open ? 'none' : 'block';
-  btn.textContent = open ? 'Proof' : 'Hide proof';
+  const label = btn.dataset.label || 'Proof';
+  btn.textContent = open ? label : 'Hide ' + label.toLowerCase();
   if (!open && !el.dataset.rendered) {
     processRefs(el); typeset(el);
     el.dataset.rendered = '1';
@@ -457,7 +471,8 @@ function processRefs(container) {
     div.id = uid; div.className = 'exp';
     span.setAttribute('data-exp', uid);
     if (!conceptIndex[refId]) span.classList.add('pending');
-    span.after(div);
+    // A link inside a formula unfolds below the whole formula.
+    (span.closest('mjx-container') || span).after(div);
     span.addEventListener('click', e => { e.stopPropagation(); handleRefClick(span); });
   });
 }
@@ -493,14 +508,15 @@ function handleRefClick(span) {
 function renderBlock(block) {
   const cls = TYPE_CLASS[block.type] || 'label-def';
   let body;
-  if (block.type === 'equiv' || block.type === 'cases') {
+  if (Array.isArray(block.items)) {
     body = (block.items || []).map(item => `<div class="list-item">${item}</div>`).join('');
   } else {
     body = block.body;
   }
   const pid = block.proof ? 'p' + Math.random().toString(36).slice(2, 9) : null;
+  const proofLabel = block.proof_sketch ? 'Proof sketch' : 'Proof';
   const proofHtml = pid
-    ? `<div class="proof-toggle-row"><button class="proof-toggle" onclick="toggleProof(this,'${pid}')">Proof</button></div><div class="proof-body" id="${pid}" style="display:none">${block.proof}</div>`
+    ? `<div class="proof-toggle-row"><button class="proof-toggle" data-label="${proofLabel}" onclick="toggleProof(this,'${pid}')">${proofLabel}</button></div><div class="proof-body" id="${pid}" style="display:none">${block.proof}</div>`
     : '';
   return `<div class="entry-block"><div class="block-label ${cls}">${block.label}</div><div class="block-body">${body}</div>${proofHtml}</div>`;
 }
@@ -757,8 +773,15 @@ fetch('concepts.json')
 
 <script>
 window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
-  startup: { ready() { MathJax.startup.defaultReady(); } }
+  tex: {
+    inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { lnk: ['\\class{t mjx-ref-#1}{#2}', 2] },   // link to part of a formula
+  },
+  startup: { ready() {
+    MathJax.startup.defaultReady();
+    // content rendered before MathJax loaded is typeset by startup: hook up its formula links
+    MathJax.startup.promise.then(() => processMathRefs(document.body));
+  } }
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>

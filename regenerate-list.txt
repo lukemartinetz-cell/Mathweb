@@ -1,0 +1,30 @@
+# Algebra concepts to regenerate with the new generate.js, prerequisites first.
+# IDs stay the same. `node regenerate.js` works through this list from the top and
+# skips concepts already regenerated (generated on or after the date below).
+# Lines starting with # are ignored; delete or reorder lines as you like.
+since: 2026-12-25
+
+# Trial run (node regenerate.js --count 5)
+group
+abelian-group
+ring
+commutative-ring
+ideal
+
+# Rest
+coprime-ideals
+integral-domain
+maximal-ideal
+nilpotent-element
+nilradical
+prime-ideal
+radical-ideal
+module
+annihilator
+faithful-module
+ring-homomorphism
+algebra-over-a-ring
+algebra-homomorphism
+semi-local-ring
+unit
+localization-of-rings
