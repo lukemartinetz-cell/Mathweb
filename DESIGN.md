@@ -308,6 +308,10 @@ A property entry requires its noun (`commutative-ring` requires `ring`). There i
 
 Removed compared with today: **motivation** ("why"), **examples** ("cases") and **propositions** ("prop"). They contain claims or hints that cannot be traced back to other pages, they are where most errors can hide, and they cost the most to generate.
 
+**Decided: the usual definition is kept**, even when its claim needs a lot of theory to prove (e.g. "the dimension of a vector space is the number of elements of a basis", which needs that all bases have the same size). The entry does not switch to a less common definition just to avoid the claim; the proof is shown in full or as a proof sketch (see below). Readers should recognise the definition from their lectures.
+
+**Definitions are chosen automatically.** The generation picks the main definition; the owner does not fix definitions one by one. The owner only sees and can correct new stubs and their `summary` before saving (see "Conventions and the main definition").
+
 **Accepted:** proofs of claims in definitions and of equivalences may use results that have no page of their own. Some steps of these proofs cannot be traced. This is accepted for now.
 
 ### Several definitions of one term
