@@ -535,7 +535,11 @@ window.MathJax = {
     inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
     macros: { lnk: ['\\class{t mjx-ref-#1}{#2}', 2] },   // link to part of a formula
   },
-  startup: { ready() { MathJax.startup.defaultReady(); } }
+  startup: { ready() {
+    MathJax.startup.defaultReady();
+    // content rendered before MathJax loaded is typeset by startup: hook up its formula links
+    MathJax.startup.promise.then(() => processMathRefs(document.body));
+  } }
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>

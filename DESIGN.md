@@ -2,7 +2,7 @@
 
 The planned design of Mathweb and the reasons behind it. `CLAUDE.md` describes how the project works **today**; this file describes where it is going. When part of this design is built, the description of how it works moves into `CLAUDE.md`, and this file keeps the reasoning.
 
-Status: **planned, not built yet.**
+Status: **sections 2–7 are built** (branch `claude/project-thread-mixni3`, not yet live). Lecture scripts, the server idea and section 9 are not built. Decisions taken while building are in section 10.
 
 ---
 
@@ -380,8 +380,8 @@ Order of work after the migration: shared code file with `topicConcepts` → top
 
 ## 8. Open questions
 
-- **`--topic` on `generate.js`:** optional with a warning (current plan) or required?
-- **Topic in `tree.html` and `learn-visual.html`:** should these pages also know which topic is selected, or only `graph.html`?
+- ~~**`--topic` on `generate.js`:** optional or required?~~ **Decided: optional, with a warning** when it is missing.
+- ~~**Topic in `tree.html` and `learn-visual.html`:**~~ **Decided: only `graph.html`** for now (the selected topic is kept in the URL `?topic=` and in `localStorage`, so other pages can pick it up later).
 - **Lecture order:** how to store the order of a lecture script once that is built.
 - **Private access for lecturers:** the repository and site are public, so nothing on them is private. Lecturer-only access would need a host with login (it can stay static).
 - **Copyright of lecture material:** publishing transformed scripts, and feeding them into the public pool, needs the lecturer's permission.
@@ -429,4 +429,15 @@ In lecture scripts, a graph of which theorem uses which in its proof would be in
 ### Long property lists
 
 With thousands of concepts, a noun like "ring" may have a hundred properties. Lists and graphs that show them will need grouping or search.
+
+---
+
+## 10. Decisions taken while building
+
+- **Shared code** is `shared.js`, a plain script without `import`/`export`: the pages load it with `<script src>` (`window.Mathweb`), the Node scripts with `import './shared.js'` (`globalThis.Mathweb`). It holds `topicConcepts`, `sortByPrerequisites`, link extraction, cycle search and name lookup.
+- **Proof sketches** are marked with `proof_sketch: true` on the block; the page then labels the button "Proof sketch". This passes the rule for new fields (section 9): the page behaves differently, and the writer decides it unambiguously.
+- **Links inside formulas** are stored as `\lnk{id}{...}` inside `\( \)`. The pages define a MathJax macro `lnk` → `\class{t mjx-ref-<id>}{...}` (MathJax 3 has no `\data`), and after typesetting give those elements a `data-ref`. The expansion opens below the formula. Whole formulas can use the same macro; old entries keep their `<span>` around the formula.
+- **Generation calls:** P0 (pick the meaning, by name only), P1 (writer, with markers and key list), P2 (one check per entry: key assignment **and** the summary check), P3 (required/enriches, unchanged in spirit). The model stays `claude-opus-4-8`.
+- **Regenerating a full concept** is not a separate mode: `delete.js` demotes it to a stub (keeping `names` and `summary`), then `generate.js --id` upgrades it.
+- **Migration details:** stub titles that were word forms ("quotient rings") became proper titles ("Quotient ring"); the old forms stay in `names`. A few broken spans from an old `{ref:}` bug were unwrapped. `refs[]` after migration: `required` kept, every remaining link `enriches`. 25 stubs that were only linked from removed blocks were deleted. The migration script is kept in `migrations/2026-12-v2.js` with the hand-written names, summaries and intuitions.
 
