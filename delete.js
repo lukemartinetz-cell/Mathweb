@@ -1,79 +1,44 @@
+// delete.js — remove a concept from the whole system (DESIGN.md section 4).
+// Removing a concept from one topic only is `node topic.js remove`.
+//
+//   node delete.js [--dry-run] <concept-id>
+
 import { readFile, writeFile } from 'fs/promises';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import './shared.js';
 
+const M = globalThis.Mathweb;
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CONCEPTS_PATH = join(__dirname, 'concepts.json');
 
-// ── Helpers ───────────────────────────────────────────────────────────────
-
-function isStubLike(c) {
-  return c.stub === true || !c.page?.blocks?.length;
-}
-
-function isAlias(c) {
-  return typeof c.alias_of === 'string';
-}
-
-function extractDataRefs(html) {
-  const ids = [], re = /data-ref="([^"]+)"/g;
-  let m;
-  while ((m = re.exec(html ?? '')) !== null) ids.push(m[1]);
-  return ids;
-}
-
-function allHtmlStrings(concept) {
-  const out = [concept.inline];
-  for (const b of concept.page?.blocks ?? []) {
-    if (b.body)   out.push(b.body);
-    if (b.proof)  out.push(b.proof);
-    for (const s    of b.steps ?? []) out.push(s);
-    for (const item of b.items ?? []) out.push(item);
-  }
-  return out.filter(Boolean);
-}
-
-// Removes <span class="t" data-ref="...">...</span> wrappers, leaving inner text/LaTeX intact.
-function stripDataRefSpans(html) {
+// Removes <span class="t" data-ref="...">...</span> wrappers and \lnk{id}{...}
+// macros, leaving the inner text/LaTeX intact.
+function stripLinks(html) {
   if (!html) return html;
-  return html.replace(/<span class="t" data-ref="[^"]+">([\s\S]*?)<\/span>/g, '$1');
+  let out = html.replace(/<span class="t" data-ref="[^"]+">([\s\S]*?)<\/span>/g, '$1');
+  // \lnk{id}{body}: body may contain one level of nested braces
+  let prev;
+  do {
+    prev = out;
+    out = out.replace(/\\lnk\{[^}]+\}\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}/g, '$1');
+  } while (out !== prev);
+  return out;
 }
 
-// All IDs that a concept points to — union of refs[] and all data-ref spans.
-function getOutgoingIds(concept) {
-  const ids = new Set();
-  for (const r of concept.refs ?? []) ids.add(r.id);
-  for (const html of allHtmlStrings(concept))
-    for (const id of extractDataRefs(html)) ids.add(id);
-  return ids;
+// True if `id` appears in any concept's refs[] or links. Topic lists do not count.
+function isLinkedFrom(id, concepts) {
+  return concepts.some(c => M.outgoingIds(c).has(id));
 }
 
-// Returns true if `id` appears in any concept's refs[] or data-ref spans.
-function isReferencedIn(id, concepts) {
-  for (const c of concepts) {
-    if (c.refs?.some(r => r.id === id)) return true;
-    for (const html of allHtmlStrings(c))
-      if (extractDataRefs(html).includes(id)) return true;
+function removeFromTopics(data, id, dryRun) {
+  const hit = (data.topics ?? []).filter(t => t.concepts.includes(id));
+  for (const t of hit) {
+    if (!dryRun) t.concepts = t.concepts.filter(x => x !== id);
+    console.log(`  - Removed "${id}" from topic ${t.id}`);
   }
-  return false;
+  return hit.length;
 }
-
-function removeById(concepts, id) {
-  const idx = concepts.findIndex(c => c.id === id);
-  if (idx !== -1) concepts.splice(idx, 1);
-}
-
-// Deletes all aliases of a canonical ID. Returns the deleted aliases.
-function removeAliasesOf(concepts, canonicalId, log = true) {
-  const aliases = concepts.filter(c => isAlias(c) && c.alias_of === canonicalId);
-  for (const a of aliases) {
-    removeById(concepts, a.id);
-    if (log) console.log(`  - Deleted alias "${a.id}" → "${canonicalId}"`);
-  }
-  return aliases;
-}
-
-// ── Main ──────────────────────────────────────────────────────────────────
 
 async function deleteConcept(targetId, { dryRun = false } = {}) {
   const data = JSON.parse(await readFile(CONCEPTS_PATH, 'utf8'));
@@ -84,121 +49,83 @@ async function deleteConcept(targetId, { dryRun = false } = {}) {
     console.error(`Error: "${targetId}" not found in concepts.json.`);
     process.exit(1);
   }
-
   const target = concepts[targetIdx];
-  let demoted = 0, deleted = 0, cascaded = 0;
+  let demoted = 0, deleted = 0, cascaded = 0, untopiced = 0;
 
-  // ── Special case: alias ───────────────────────────────────────────────────
-  if (isAlias(target)) {
-    console.log(`  - Deleted alias "${targetId}" → "${target.alias_of}"`);
-    deleted++;
-    if (!dryRun) {
-      removeById(concepts, targetId);
-      await writeFile(CONCEPTS_PATH, JSON.stringify(data, null, 2), 'utf8');
-    }
-    if (dryRun) console.log('\n[dry-run] No changes written.');
-    console.log(`\nDone. Deleted ${deleted} alias.`);
-    return;
-  }
+  // 1. What X links to, before anything changes.
+  const candidates = M.outgoingIds(target);
 
-  // ── Step 1: collect outgoing IDs before modifying ─────────────────────────
-  const candidates = getOutgoingIds(target);
+  // 2. Is X linked from elsewhere?
+  const others = concepts.filter(c => c.id !== targetId);
+  const mustKeep = isLinkedFrom(targetId, others);
 
-  // ── Step 2: determine whether X must stay as a stub ──────────────────────
-  // "others" excludes X itself and its own aliases (those leave with X if deleted).
-  const ownAliases    = concepts.filter(c => isAlias(c) && c.alias_of === targetId);
-  const ownAliasIds   = new Set(ownAliases.map(a => a.id));
-  const others        = concepts.filter(c => c.id !== targetId && !ownAliasIds.has(c.id));
-
-  // X must be kept as a stub if its own ID OR any alias ID is referenced elsewhere —
-  // deleting X would also delete its aliases, breaking any data-ref spans for them.
-  const xReferenced     = isReferencedIn(targetId, others);
-  const aliasReferenced = ownAliases.some(a => isReferencedIn(a.id, others));
-  const mustKeep        = xReferenced || aliasReferenced;
-
-  // ── Step 3: demote or delete X ────────────────────────────────────────────
-  const alreadyStub = isStubLike(target);
-
+  // 3. Demote (keeps id, title, names, summary) or delete.
+  let work = concepts;
   if (mustKeep) {
-    if (alreadyStub) {
-      console.log(`  ~ Kept stub  "${target.title}" (${targetId}) — still referenced`);
+    if (M.isStub(target)) {
+      console.log(`  ~ Kept stub  "${target.title}" (${targetId}) — still linked`);
     } else {
       console.log(`  ↓ Demoted   "${target.title}" (${targetId}) to stub`);
-      if (!xReferenced && aliasReferenced)
-        console.log(`    (kept because alias is referenced by other entries)`);
       demoted++;
-      if (!dryRun) {
-        concepts[targetIdx] = {
-          stub:   true,
-          id:     target.id,
-          title:  target.title,
-          inline: stripDataRefSpans(target.inline),
-          refs:   [],
-          page:   { blocks: [], related: [] },
-        };
-      }
+      const stub = {
+        id: target.id,
+        title: target.title,
+        names: target.names ?? [],
+        summary: target.summary ?? '',
+        stub: true,
+        inline: stripLinks(target.inline),
+        refs: [],
+        page: { blocks: [], related: [] },
+      };
+      work = concepts.map((c, i) => i === targetIdx ? stub : c);
     }
   } else {
     console.log(`  - Deleted   "${target.title}" (${targetId})`);
     deleted++;
-    if (!dryRun) {
-      removeById(concepts, targetId);
-      removeAliasesOf(concepts, targetId);
-    } else {
-      for (const a of ownAliases)
-        console.log(`  - Deleted alias "${a.id}" → "${targetId}"`);
-    }
+    work = concepts.filter(c => c.id !== targetId);
   }
 
-  // ── Step 4: cascade — check candidate stubs ───────────────────────────────
-  // Stubs reference nothing (empty refs[], plain-text inline), so cascade is depth-1.
-  for (const candidateId of candidates) {
-    const c = concepts.find(c => c.id === candidateId);
-    if (!c || !isStubLike(c) || isAlias(c)) continue;
-
-    // Check against the current state of concepts[] — reflects X's demotion/deletion
-    // and any stubs already removed in this loop.
-    const remaining = concepts.filter(c => c.id !== candidateId);
-    if (!isReferencedIn(candidateId, remaining)) {
-      console.log(`  - Deleted stub "${candidateId}" — no longer referenced`);
+  // 4. Cascade: stubs X linked to that are now linked from nowhere.
+  //    Stubs link to nothing, so one level is enough. Full concepts are never
+  //    cascade-deleted.
+  for (const id of candidates) {
+    const c = work.find(x => x.id === id);
+    if (!c || !M.isStub(c)) continue;
+    if (!isLinkedFrom(id, work.filter(x => x.id !== id))) {
+      console.log(`  - Deleted stub "${id}" — no longer linked`);
       cascaded++;
-      if (!dryRun) {
-        removeById(concepts, candidateId);
-        removeAliasesOf(concepts, candidateId);
-      } else {
-        const stubAliases = concepts.filter(a => isAlias(a) && a.alias_of === candidateId);
-        for (const a of stubAliases)
-          console.log(`  - Deleted alias "${a.id}" → "${candidateId}"`);
-      }
+      work = work.filter(x => x.id !== id);
+      untopiced += removeFromTopics(data, id, dryRun);
     } else {
-      console.log(`  ~ Kept stub   "${candidateId}" — still referenced elsewhere`);
+      console.log(`  ~ Kept stub   "${id}" — still linked elsewhere`);
     }
   }
 
-  // ── Write ─────────────────────────────────────────────────────────────────
+  // 5. Topics: a deleted or demoted concept leaves every topic list.
+  if (deleted || demoted) untopiced += removeFromTopics(data, targetId, dryRun);
+
   if (!dryRun) {
-    await writeFile(CONCEPTS_PATH, JSON.stringify(data, null, 2), 'utf8');
+    data.concepts = work;
+    await writeFile(CONCEPTS_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
   } else {
     console.log('\n[dry-run] No changes written.');
   }
 
   const parts = [
-    demoted  ? `demoted ${demoted} to stub` : '',
-    deleted  ? `deleted ${deleted}` : '',
+    demoted ? `demoted ${demoted} to stub` : '',
+    deleted ? `deleted ${deleted}` : '',
     cascaded ? `cascade-deleted ${cascaded} stub${cascaded !== 1 ? 's' : ''}` : '',
+    untopiced ? `removed from ${untopiced} topic list${untopiced !== 1 ? 's' : ''}` : '',
   ].filter(Boolean);
   console.log(`\nDone.${parts.length ? ' ' + parts.join(', ') + '.' : ''}`);
 }
 
-// ── CLI ───────────────────────────────────────────────────────────────────
-
-const args   = process.argv.slice(2);
-const flags  = new Set(args.filter(a => a.startsWith('--')));
-const id     = args.find(a => !a.startsWith('--'));
-const dryRun = flags.has('--dry-run');
+const args = process.argv.slice(2);
+const id = args.find(a => !a.startsWith('--'));
+const dryRun = args.includes('--dry-run');
 
 if (!id) {
-  console.error('Usage: node delete.js [--dry-run] "<concept-id>"');
+  console.error('Usage: node delete.js [--dry-run] <concept-id>');
   process.exit(1);
 }
 

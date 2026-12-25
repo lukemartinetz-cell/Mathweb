@@ -69,7 +69,6 @@ const INFO = {
     summary: 'A commutative ring with 1 not equal to 0 in which every nonzero element is a unit.',
   },
   'localization-of-rings': {
-    title: 'Localization',
     names: ['localization', 'localizations', 'localisation', 'localisations', 'localization of rings', 'ring of fractions'],
     summary: 'The ring of fractions r/s of a commutative ring R with denominators s from a multiplicatively closed subset S.',
     intuition: 'Localization adds fractions to a ring, making the chosen denominators invertible, the way the rational numbers are built from the integers.',

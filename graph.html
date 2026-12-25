@@ -55,6 +55,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #d0d0d0; f
 .lc-full { width: 14px; height: 14px; border-radius: 50%; background: #1a1a1a; flex: none; }
 .lc-stub { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #c0c0c0; background: #fff; flex: none; }
 .ll-req  { width: 28px; height: 2px; background: #555; flex: none; }
+#topic-select { display: block; width: 100%; margin: 0 0 6px; font: inherit; font-size: 12px; padding: 4px 6px; border: 0.5px solid #ccc; border-radius: 6px; background: #fff; color: #1a1a1a; }
+#topic-count { font-size: 11px; color: #999; margin-bottom: 12px; }
 
 /* ── Hint ── */
 #hint {
@@ -108,6 +110,8 @@ html.dm .node-stub .lbl{fill:#888}
 html.dm .lbl{stroke:rgba(12,12,12,0.9)}
 html.dm #legend{background:rgba(20,20,20,0.93);border-color:#2e2e2e;color:#e6e6e6}
 html.dm .ltitle{color:#666}
+html.dm #topic-select{background:#1e1e1e;border-color:#444;color:#e6e6e6}
+html.dm #topic-count{color:#777}
 html.dm .lc-full{background:#e6e6e6}
 html.dm .lc-stub{border-color:#666;background:#1e1e1e}
 html.dm .ll-req{background:#666}
@@ -125,6 +129,9 @@ html.dm #arr-active path{fill:#e6e6e6}
 <svg id="graph"></svg>
 
 <div id="legend">
+  <div class="ltitle">Topic</div>
+  <select id="topic-select" aria-label="Topic"><option value="">All concepts</option></select>
+  <div id="topic-count"></div>
   <div class="ltitle">Legend</div>
   <div class="lr"><div class="lc-full"></div><span>Full concept</span></div>
   <div class="lr"><div class="lc-stub"></div><span>Stub</span></div>
@@ -144,15 +151,14 @@ html.dm #arr-active path{fill:#e6e6e6}
 <div id="tip"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="shared.js"></script>
 <script>
 const R_FULL    = 22;   // radius for full concepts
 const R_STUB    = 9;    // radius for stubs
 const LABEL_MAX = 19;   // truncation length for node labels
 let graphMode = localStorage.getItem('graphMode') || 'learn';
 
-function isFullConcept(c) {
-  return !!(c.page && Array.isArray(c.page.blocks) && c.page.blocks.length > 0 && !c.stub);
-}
+const isFullConcept = Mathweb.isFullConcept;
 
 function trunc(s, n) {
   return s && s.length > n ? s.slice(0, n - 1) + '…' : (s || '');
@@ -165,7 +171,7 @@ function nodeR(d) {
 // ── Load ─────────────────────────────────────────────────────────────────
 fetch('concepts.json')
   .then(r => { if (!r.ok) throw new Error(r.statusText); return r.json(); })
-  .then(drawGraph)
+  .then(data => { setupTopicSelect(data); drawGraph(data); })
   .catch(err => {
     document.body.style.cssText = 'display:flex;align-items:center;justify-content:center;height:100vh;';
     document.body.innerHTML = `<p style="color:#c00;font-size:14px">Error loading concepts.json: ${err.message}</p>`;
@@ -202,28 +208,55 @@ function computeDepths(nodes, links) {
   return depth;
 }
 
+// ── Topic selection ──────────────────────────────────────────────────────
+// The selected topic is in the URL (?topic=id) and remembered in localStorage.
+// "All concepts" (empty value) shows every concept and stub.
+function selectedTopicId(data) {
+  const params = new URLSearchParams(location.search);
+  const id = params.has('topic') ? params.get('topic') : (localStorage.getItem('topic') || '');
+  return (data.topics || []).some(t => t.id === id) ? id : '';
+}
+
+function setupTopicSelect(data) {
+  const sel = document.getElementById('topic-select');
+  for (const t of data.topics || []) {
+    const opt = document.createElement('option');
+    opt.value = t.id; opt.textContent = t.title;
+    sel.appendChild(opt);
+  }
+  sel.value = selectedTopicId(data);
+  sel.addEventListener('change', () => {
+    localStorage.setItem('topic', sel.value);
+    const params = new URLSearchParams(location.search);
+    if (sel.value) params.set('topic', sel.value); else params.delete('topic');
+    location.search = params.toString();
+  });
+}
+
 // ── Build & render ────────────────────────────────────────────────────────
 function drawGraph(data) {
-  // Aliases are resolved to their canonical concepts — they don't appear as nodes
-  const aliasMap = new Map(
-    data.concepts.filter(c => c.alias_of).map(c => [c.id, c.alias_of])
-  );
+  // With a topic selected, show its hand-made list plus all required
+  // prerequisites (computed by Mathweb.topicConcepts, shared with the scripts).
+  const topicId = selectedTopicId(data);
+  const topic   = (data.topics || []).find(t => t.id === topicId);
+  const shown   = topic ? Mathweb.topicConcepts(topic, Mathweb.indexConcepts(data.concepts)) : null;
+  const visible = data.concepts.filter(c => !shown || shown.has(c.id));
 
-  const nodes = data.concepts
-    .filter(c => !c.alias_of)
+  const nodes = visible
     .map(c => ({ id: c.id, title: c.title, isFull: isFullConcept(c) }));
 
   const idSet = new Set(nodes.map(n => n.id));
+  const nFull = nodes.filter(n => n.isFull).length;
+  document.getElementById('topic-count').textContent =
+    `${nFull} concepts · ${nodes.length - nFull} stubs`;
 
-  // One directed edge per required refs[] entry; resolve aliases; skip self-loops and unknowns
+  // One directed edge per required refs[] entry; skip self-loops and unknowns
   const links = [];
-  for (const c of data.concepts) {
-    if (c.alias_of) continue;
+  for (const c of visible) {
     for (const ref of c.refs ?? []) {
       if (ref.type !== 'required') continue;
-      const srcId = aliasMap.get(ref.id) ?? ref.id;
-      if (srcId !== c.id && idSet.has(srcId)) {
-        links.push({ source: srcId, target: c.id, type: ref.type });
+      if (ref.id !== c.id && idSet.has(ref.id)) {
+        links.push({ source: ref.id, target: c.id, type: ref.type });
       }
     }
   }

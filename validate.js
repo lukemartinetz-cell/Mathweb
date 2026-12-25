@@ -1,67 +1,107 @@
+// validate.js — check concepts.json against the rules in DESIGN.md.
+//
+//   node validate.js
+//
+// Errors (exit code 1) break the site or the data rules. Warnings and
+// information lines are listed for review only.
+
 import { readFile } from 'fs/promises';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import './shared.js';
 
+const M = globalThis.Mathweb;
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(await readFile(join(__dirname, 'concepts.json'), 'utf8'));
 
-const allIds = new Set(data.concepts.map(c => c.id));
+const PROOF_WORD_LIMIT = 250;
 
-function extractRefs(html) {
-  const refs = [];
-  const re = /data-ref="([^"]+)"/g;
-  let m;
-  while ((m = re.exec(html)) !== null) refs.push(m[1]);
-  return refs;
-}
+const errors = [], warnings = [], info = [];
+const concepts = data.concepts ?? [];
+const topics = data.topics ?? [];
+const pool = M.indexConcepts(concepts);
 
-function htmlStrings(concept) {
-  const out = [];
-  if (concept.inline) out.push(concept.inline);
-  for (const block of concept.page?.blocks ?? []) {
-    if (block.body) out.push(block.body);
-    for (const step of block.steps ?? []) out.push(step);
-    for (const item of block.items ?? []) out.push(item);
+// ── Concepts ─────────────────────────────────────────────────────────────
+
+const seenIds = new Set();
+for (const c of concepts) {
+  if (seenIds.has(c.id)) errors.push(`Duplicate id "${c.id}"`);
+  seenIds.add(c.id);
+
+  if (c.alias_of) { errors.push(`"${c.id}" is an old alias entry (alias_of); fold it into names`); continue; }
+  if (!c.title) errors.push(`"${c.id}" has no title`);
+  if (!Array.isArray(c.names) || !c.names.length) errors.push(`"${c.id}" has no names`);
+  if (!c.summary) errors.push(`"${c.id}" has no summary`);
+  if (!c.inline) errors.push(`"${c.id}" has no inline text`);
+  if ((c.inline ?? '').includes('(Not yet defined.)')) errors.push(`"${c.id}" has placeholder inline text`);
+
+  for (const html of M.allHtmlStrings(c))
+    for (const id of M.extractLinkIds(html))
+      if (!pool.has(id)) errors.push(`${c.id} → link to missing concept "${id}"`);
+
+  for (const r of c.refs ?? []) {
+    if (!pool.has(r.id)) errors.push(`${c.id} → refs[] entry for missing concept "${r.id}"`);
+    if (r.type !== 'required' && r.type !== 'enriches') errors.push(`${c.id} → refs[] entry "${r.id}" has type "${r.type}"`);
   }
-  return out;
-}
+  for (const entry of c.page?.related ?? []) {
+    const id = typeof entry === 'string' ? entry : entry.id;
+    if (!pool.has(id)) errors.push(`${c.id} → related[] entry for missing concept "${id}"`);
+  }
 
-const broken = [];   // { from, ref, location }
-const related = [];  // { from, ref } — related IDs that resolve nowhere
-
-for (const concept of data.concepts) {
-  for (const html of htmlStrings(concept)) {
-    for (const ref of extractRefs(html)) {
-      if (!allIds.has(ref)) broken.push({ from: concept.id, ref });
+  if (M.isStub(c)) {
+    if (M.extractLinkIds(c.inline).length) warnings.push(`Stub "${c.id}" contains links (stubs should link to nothing)`);
+    if ((c.refs ?? []).length) warnings.push(`Stub "${c.id}" has refs[]`);
+  } else {
+    for (const b of c.page.blocks) {
+      if (!b.proof || b.proof_sketch) continue;
+      const words = b.proof.replace(/<[^>]+>/g, ' ').replace(/\\\[[\s\S]*?\\\]/g, ' F ')
+        .replace(/\\\([\s\S]*?\\\)/g, ' F ').split(/\s+/).filter(Boolean).length;
+      if (words > PROOF_WORD_LIMIT)
+        warnings.push(`${c.id}: ${b.type} proof has ~${words} words (limit ${PROOF_WORD_LIMIT}); shorten or mark as proof sketch`);
     }
   }
-  for (const entry of concept.page?.related ?? []) {
-    const ref = typeof entry === 'string' ? entry : entry.id;
-    if (!allIds.has(ref)) related.push({ from: concept.id, ref });
-  }
-  for (const entry of concept.refs ?? []) {
-    if (!allIds.has(entry.id)) related.push({ from: concept.id, ref: entry.id });
-  }
 }
 
-if (broken.length === 0 && related.length === 0) {
-  console.log(`✓ All references resolve. (${data.concepts.length} concepts checked)`);
-  process.exit(0);
-}
+// ── Names shared by several concepts (homonyms, for review) ─────────────
 
-if (broken.length > 0) {
-  console.log(`\nBroken inline $refs (data-ref points to missing concept):`);
-  for (const { from, ref } of broken) {
-    console.log(`  ${from}  →  missing: ${ref}`);
+const byName = new Map();
+for (const c of concepts)
+  for (const n of c.names ?? []) {
+    const k = M.normName(n);
+    if (!byName.has(k)) byName.set(k, new Set());
+    byName.get(k).add(c.id);
+  }
+for (const [name, ids] of byName)
+  if (ids.size > 1) warnings.push(`Name "${name}" belongs to several concepts: ${[...ids].join(', ')}`);
+
+// ── Cycles in required links ─────────────────────────────────────────────
+
+for (const [a, b] of M.findRequiredCycles(concepts))
+  errors.push(`Cycle in required links: "${a}" requires "${b}", which (transitively) requires "${a}"`);
+
+// ── Topics ───────────────────────────────────────────────────────────────
+
+const topicIds = new Set();
+for (const t of topics) {
+  if (topicIds.has(t.id)) errors.push(`Duplicate topic id "${t.id}"`);
+  topicIds.add(t.id);
+  for (const id of t.concepts ?? []) {
+    const c = pool.get(id);
+    if (!c) errors.push(`Topic ${t.id} lists missing concept "${id}"`);
+    else if (M.isStub(c)) errors.push(`Topic ${t.id} lists stub "${id}" (only full concepts can be listed)`);
   }
 }
+const shownSomewhere = new Set();
+for (const t of topics) for (const id of M.topicConcepts(t, pool).keys()) shownSomewhere.add(id);
+const inNoTopic = concepts.filter(c => M.isFullConcept(c) && !shownSomewhere.has(c.id)).map(c => c.id);
+if (inNoTopic.length) info.push(`Full concepts in no topic: ${inNoTopic.join(', ')}`);
 
-if (related.length > 0) {
-  console.log(`\nUnresolved related[] IDs (will render as placeholder pills):`);
-  for (const { from, ref } of related) {
-    console.log(`  ${from}  →  missing: ${ref}`);
-  }
-}
+// ── Report ───────────────────────────────────────────────────────────────
 
-console.log(`\n${broken.length} broken inline ref(s), ${related.length} unresolved related ID(s).`);
-process.exit(broken.length > 0 ? 1 : 0);
+const nFull = concepts.filter(M.isFullConcept).length;
+console.log(`${concepts.length} concepts (${nFull} full, ${concepts.length - nFull} stubs), ${topics.length} topics.`);
+if (errors.length) { console.log(`\nErrors (${errors.length}):`); errors.forEach(e => console.log(`  ✗ ${e}`)); }
+if (warnings.length) { console.log(`\nWarnings (${warnings.length}):`); warnings.forEach(w => console.log(`  ⚠ ${w}`)); }
+if (info.length) { console.log('\nInfo:'); info.forEach(i => console.log(`  · ${i}`)); }
+if (!errors.length) console.log(`\n✓ No errors.`);
+process.exit(errors.length ? 1 : 0);
