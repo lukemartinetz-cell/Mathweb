@@ -276,16 +276,17 @@ Only the small index (`id`, `names`, `summary`) is needed for this, never the fu
 
 ### Adjectives
 
-Properties are **separate entries, one per noun**: `commutative-ring` ("a ring is called commutative if ..."), `noetherian-ring`, `unital-ring` ("ring with one"), `prime-ideal`. The same adjective used for different nouns (finitely generated module / ideal / algebra) gets one entry per noun.
+Properties are **separate entries, one per noun**: `commutative-ring` ("a ring is called commutative if ..."), `noetherian-ring`, `prime-ideal`. The same adjective used for different nouns (finitely generated module / ideal / algebra) gets one entry per noun.
 
 In the text, **adjective and noun are marked separately**, so each word opens what it means:
 
 ```
-Let R be a [[commutative|commutative-ring]] [[Noetherian|noetherian-ring]] [[ring|ring]] [[with one|unital-ring]].
+Let R be a [[commutative|commutative-ring]] [[Noetherian|noetherian-ring]] [[ring|ring]] [[with one|ring]].
 ```
 
 A property entry requires its noun (`commutative-ring` requires `ring`). There is **no special field** marking a concept as an adjective; see section 9 for why and for ideas for later.
 
+- **Properties that are part of the convention** get no entry. "Ring" always means a ring with 1 (section 6), so "with one" links to `ring`.
 - **Negations** (non-commutative, infinite) link to the positive concept (`commutative-ring`).
 - **A missing noun** ("let R be Noetherian") is fine: the key and its meaning decide whether a Noetherian ring or a Noetherian module is meant.
 - **Relations** like "coprime ideals" or "normal subgroup (in G)" are treated like other properties.
@@ -316,6 +317,20 @@ Removed compared with today: **motivation** ("why"), **examples** ("cases") and 
 - Reason: separate entries per definition would make the graph much more complicated, and links would often point to the wrong variant. For the first goal (lecture scripts) each term has exactly one definition anyway.
 - **Possible later feature:** an entry can show the other, non-equivalent definitions, so a reader can look them up there.
 - **Real homonyms stay separate** (section 2): words with genuinely different meanings, like "normal" for subgroups and for vectors, are different concepts with their own entries (`normal-subgroup`, `normal-vector`). This continues the existing rule; it was not separately re-confirmed in this decision.
+
+### Conventions and the main definition
+
+**Decided.**
+
+- **A link to a concept always means its main definition.**
+- **`required` comes only from the main definition.** Equivalent and (later) alternative definitions add nothing to `required`. This is already how P3 works.
+- **Conventions are stored in the entry's `summary`**, e.g. *"Ring: a set with addition and multiplication satisfying the ring axioms, with 1."* There is no global list of conventions and no new field. The convention disappears with the entry and is kept when the entry is demoted to a stub.
+- **When a new stub is created** for a term with common differing conventions, its `summary` names the chosen one. `generate.js` shows new stubs with their `summary` before saving, so the owner can correct it.
+- **The `summary` is checked when generating:** when a stub is upgraded or an entry regenerated, the main definition must match the `summary`. This stops a regeneration from silently changing what all links to the entry mean (e.g. "ring" suddenly without 1).
+- **A text using a different convention still links to the existing entry** (one entry per term). When assigning keys (section 5), a key that differs from an existing concept only by convention counts as a match, not as a new concept; the difference is shown to the owner.
+- **"Ring" means a ring with 1**, as in `concepts.json` today. The variant without 1 can later appear as another definition on the page of `ring`.
+
+Fixed IDs for each definition inside an entry were considered and dropped: they can be added later in one mechanical step when the "other definitions" view is built, because every existing link means the main definition.
 
 ### Proof length
 
@@ -357,25 +372,6 @@ Order of work after the migration: shared code file with `topicConcepts` → top
 - **What counts as a node:** definitions and named theorems (section 6). Examples and unnamed results are not nodes.
 - **Scale:** one file works for hundreds of concepts. At thousands, split into one file per concept plus a small index (still static).
 - **Review status:** mark concepts as reviewed vs. unreviewed, and give learners a way to report errors.
-
-### Proposal, not decided: stable definitions inside an entry
-
-Goal: other definitions can be added to an entry later without regenerating pages that link to it.
-
-Original idea: every definition in an entry gets a fixed ID, one of them is the default, and links point to the default unless they name another one.
-
-Check against the data format and `generate.js`:
-
-- **IDs are not needed now.** Every link today is a plain concept ID (`data-ref="ring"`). If the rule is "a link without anything else means the main definition", IDs can be added to the definition blocks later in one mechanical step, and every existing link stays correct. So writing IDs now saves nothing.
-- **The prerequisites in the graph are the real risk.** `refs[]` belongs to the whole concept. If an alternative definition later brought its own `required` prerequisites, every topic showing the concept would change. This is avoided if `required` comes only from the main definition, which is already how P3 works (refs from equivalent definitions and proofs are `enriches`). Alternative definitions would follow the same rule.
-- **What can really break:** regenerating an entry and getting a *different* main definition (e.g. "ring" suddenly without a 1). Every page that links to it would then silently mean something else. IDs do not prevent this; a check against the stored `summary` does.
-
-Simpler version (recommended):
-
-1. A link to a concept always means its **main definition**.
-2. **`required` comes only from the main definition.** Alternative definitions add nothing to `required`.
-3. The **`summary` fixes which definition is the main one.** When an entry is regenerated or a stub is upgraded, the new main definition must match the summary; `generate.js` checks this before saving.
-4. Definition IDs are added only when the "other definitions" view is built.
 
 ---
 
