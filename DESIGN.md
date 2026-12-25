@@ -312,6 +312,8 @@ Removed compared with today: **motivation** ("why"), **examples** ("cases") and 
 
 **Definitions are chosen automatically.** The generation picks the main definition; the owner does not fix definitions one by one. The owner only sees and can correct new stubs and their `summary` before saving (see "Conventions and the main definition").
 
+**Accepted:** proofs of claims in definitions and of equivalences may use results that have no page of their own. Some steps of these proofs cannot be traced. This is accepted for now.
+
 ### Basic concepts and the bottom of the graph
 
 **Decided** (the simplest option, as a fixed rule in the generation prompt):
@@ -323,8 +325,6 @@ Removed compared with today: **motivation** ("why"), **examples** ("cases") and 
 If the output does not fit, the rule is changed, not individual pages.
 
 **Planned step:** before generating larger amounts, a **trial run with about five concepts** (including "real numbers" and "dimension of a vector space") checks that the rules work.
-
-**Accepted:** proofs of claims in definitions and of equivalences may use results that have no page of their own. Some steps of these proofs cannot be traced. This is accepted for now.
 
 ### Several definitions of one term
 
