@@ -13,6 +13,9 @@ A static mathematics learning app (first content: commutative algebra) deployed 
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 node generate.js "normal" --hint "group theory" --topic commutative-algebra
 node generate.js --id quotient-ring          # upgrade an existing stub
+node generate.js --id ideal --replace       # regenerate a full concept, same ID
+node regenerate.js --count 5                 # work through regenerate-list.txt (skips done ones)
+node regenerate.js --status
 #   --yes (skip confirmations)  --dry-run (write nothing)  --verbose (print every phase)
 
 # Topics (never delete concepts)
@@ -29,6 +32,8 @@ node validate.js
 ```
 
 There are no tests, no linter, and no build process.
+
+`old-site/` is an unchanged copy of the site as it was live before the new structure (main at 1b3f156). Never edit it; the scripts ignore it.
 
 ## Design
 

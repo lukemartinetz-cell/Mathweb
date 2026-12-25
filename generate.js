@@ -362,7 +362,7 @@ async function chooseTarget(name, hint, data, { yes, verbose }) {
 
 // ── Main pipeline ─────────────────────────────────────────────────────────
 
-async function generate({ name, id, hint, topicId, yes, dryRun, verbose }) {
+async function generate({ name, id, hint, topicId, yes, dryRun, verbose, replace = false }) {
   const data = JSON.parse(await readFile(CONCEPTS_PATH, 'utf8'));
   data.topics ??= [];
   const concepts = data.concepts;
@@ -376,9 +376,10 @@ async function generate({ name, id, hint, topicId, yes, dryRun, verbose }) {
   if (id) {
     const c = pool.get(id);
     if (!c) throw new Error(`--id "${id}" does not exist. --id only upgrades existing stubs.`);
-    if (M.isFullConcept(c)) throw new Error(`"${id}" is already a full concept. --id only upgrades stubs.`);
-    target = { id: c.id, title: c.title, summary: c.summary, stub: c };
-    console.log(`\nUpgrading stub \`${c.id}\`: ${c.title} — ${c.summary}`);
+    if (M.isFullConcept(c) && !replace)
+      throw new Error(`"${id}" is already a full concept. --id only upgrades stubs (add --replace to regenerate it).`);
+    target = { id: c.id, title: c.title, summary: c.summary, stub: c, replacing: M.isFullConcept(c) ? c : null };
+    console.log(`\n${target.replacing ? 'Regenerating' : 'Upgrading stub'} \`${c.id}\`: ${c.title} — ${c.summary}`);
   } else {
     target = await chooseTarget(name, hint, data, { yes, verbose });
     if (!target) { closeInput(); console.log('Nothing generated.'); return; }
@@ -550,7 +551,7 @@ async function generate({ name, id, hint, topicId, yes, dryRun, verbose }) {
   for (const [a, b] of M.findRequiredCycles(after)) warnings.push(`Cycle: ${a} ↔ ${b}`);
 
   // ── Review ─────────────────────────────────────────────────────────────
-  console.log(`\n${target.stub ? 'Upgrade' : 'New'}: ${concept.title} (${concept.id}) — ${concept.summary}`);
+  console.log(`\n${target.replacing ? 'Regenerated' : target.stub ? 'Upgrade' : 'New'}: ${concept.title} (${concept.id}) — ${concept.summary}`);
   console.log(`  links: ${linkedIds.length} (${refs.filter(r => r.type === 'required').map(r => r.id).join(', ') || 'none'} required)`);
   if (newStubs.length) {
     console.log(`\n  New stubs (${newStubs.length}) — check the summaries:`);
@@ -578,6 +579,19 @@ async function generate({ name, id, hint, topicId, yes, dryRun, verbose }) {
   const idx = concepts.findIndex(c => c.id === concept.id);
   if (idx >= 0) concepts[idx] = concept; else concepts.push(concept);
   concepts.push(...newStubs);
+  // Regenerating: stubs only the old version linked to are no longer needed
+  // (same cleanup rule as delete.js).
+  const dropped = [];
+  if (target.replacing)
+    for (const old of M.outgoingIds(target.replacing)) {
+      const c = concepts.find(x => x.id === old);
+      if (c && M.isStub(c) && !concepts.some(x => x.id !== old && M.outgoingIds(x).has(old))) {
+        concepts.splice(concepts.indexOf(c), 1);
+        for (const t of data.topics) t.concepts = t.concepts.filter(x => x !== old);
+        dropped.push(old);
+      }
+    }
+  if (dropped.length) console.log(`  - Deleted stubs no longer linked: ${dropped.join(', ')}`);
   if (topicId) {
     const t = data.topics.find(t => t.id === topicId);
     if (!t.concepts.includes(concept.id)) t.concepts.push(concept.id);
@@ -599,6 +613,7 @@ function parseArgs(argv) {
     else if (a === '--hint') o.hint = argv[++i];
     else if (a === '--topic') o.topicId = argv[++i];
     else if (a === '--id') o.id = argv[++i];
+    else if (a === '--replace') o.replace = true;
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else rest.push(a);
   }
@@ -611,7 +626,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   try { opts = parseArgs(process.argv.slice(2)); } catch (e) { console.error(`Error: ${e.message}`); process.exit(1); }
   if ((!opts.name && !opts.id) || (opts.name && opts.id)) {
     console.error('Usage:\n  node generate.js "<name>" [--hint "<text>"] [--topic <id>] [--yes] [--dry-run] [--verbose]\n' +
-      '  node generate.js --id <stub-id> [--topic <id>] [--yes] [--dry-run] [--verbose]');
+      '  node generate.js --id <stub-id> [--topic <id>] [--yes] [--dry-run] [--verbose]\n' +
+      '  node generate.js --id <concept-id> --replace   (regenerate a full concept, same ID)');
     process.exit(1);
   }
   generate(opts).catch(err => { closeInput(); console.error('Error:', err.message); process.exit(1); });
