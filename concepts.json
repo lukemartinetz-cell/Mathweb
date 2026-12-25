@@ -10,7 +10,7 @@
         "two-sided ideals"
       ],
       "summary": "A subset of a commutative ring closed under addition and under multiplication by any ring element.",
-      "inline": "An ideal of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> <span class=\"t\" data-ref=\"commutative-ring\">\\(R\\)</span> is an <span class=\"t\" data-ref=\"subgroup\">additive subgroup</span> \\(\\mathfrak{a} \\subseteq R\\) closed under multiplication by arbitrary elements of \\(R\\). Ideals are precisely the kernels of <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphisms</span> and the subsets by which one can form <span class=\"t\" data-ref=\"quotient-ring\">quotient rings</span>.",
+      "inline": "An ideal of a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(\\lnk{commutative-ring}{R}\\) is a subset of \\(R\\) that contains \\(0\\), is closed under addition, and is closed under multiplication by arbitrary elements of \\(R\\).",
       "refs": [
         {
           "id": "commutative-ring",
@@ -21,11 +21,7 @@
           "type": "enriches"
         },
         {
-          "id": "ring-homomorphism",
-          "type": "enriches"
-        },
-        {
-          "id": "quotient-ring",
+          "id": "abelian-group",
           "type": "enriches"
         },
         {
@@ -33,11 +29,15 @@
           "type": "enriches"
         },
         {
-          "id": "module",
+          "id": "ring-homomorphism",
           "type": "enriches"
         },
         {
-          "id": "equivalence-relation",
+          "id": "ring",
+          "type": "enriches"
+        },
+        {
+          "id": "quotient-ring",
           "type": "enriches"
         }
       ],
@@ -46,40 +46,45 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "An ideal is the set of elements you decide to treat as zero, so it must be closed under the operations that keep zero zero: adding them, and multiplying them by anything."
+            "body": "An ideal is a set of elements you can treat as zero without breaking the arithmetic: it absorbs sums of its elements and products with anything."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "Let \\(R\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An <em>ideal</em> of \\(R\\) is a subset \\(\\mathfrak{a} \\subseteq R\\) satisfying:<br>(i) \\(0 \\in \\mathfrak{a}\\);<br>(ii) if \\(a, b \\in \\mathfrak{a}\\) then \\(a + b \\in \\mathfrak{a}\\);<br>(iii) if \\(a \\in \\mathfrak{a}\\) and \\(r \\in R\\) then \\(ra \\in \\mathfrak{a}\\)."
+            "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span>. An <em>ideal</em> of \\(R\\) is a subset \\(\\mathfrak{a} \\subseteq R\\) such that:<br>(i) \\(0 \\in \\mathfrak{a}\\);<br>(ii) if \\(a, b \\in \\mathfrak{a}\\), then \\(a + b \\in \\mathfrak{a}\\);<br>(iii) if \\(a \\in \\mathfrak{a}\\) and \\(r \\in R\\), then \\(ra \\in \\mathfrak{a}\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "A subset \\(\\mathfrak{a} \\subseteq R\\) is an ideal if and only if it is the <span class=\"t\" data-ref=\"kernel-of-ring-homomorphism\">kernel</span> \\(\\ker(\\varphi)\\) of some <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\varphi : R \\to S\\).",
-              "A subset \\(\\mathfrak{a} \\subseteq R\\) is an ideal if and only if it is an \\(R\\)-submodule of \\(R\\) regarded as a <span class=\"t\" data-ref=\"module\">module</span> over itself.",
-              "A subset \\(\\mathfrak{a} \\subseteq R\\) is an ideal if and only if the relation \\(a \\sim b \\iff a - b \\in \\mathfrak{a}\\) is a congruence on \\(R\\), i.e.\\ an <span class=\"t\" data-ref=\"equivalence-relation\">equivalence relation</span> compatible with both addition and multiplication."
+              "A subset \\(\\mathfrak{a} \\subseteq R\\) is an ideal if and only if \\(\\mathfrak{a}\\) is a <span class=\"t\" data-ref=\"subgroup\">subgroup</span> of the <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\((R, +)\\) and \\(ra \\in \\mathfrak{a}\\) for all \\(r \\in R\\) and \\(a \\in \\mathfrak{a}\\).",
+              "A subset \\(\\mathfrak{a} \\subseteq R\\) is an ideal if and only if \\(\\mathfrak{a} = \\lnk{kernel-of-ring-homomorphism}{\\ker \\varphi}\\) for some <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\varphi \\colon R \\to S\\) into some <span class=\"t\" data-ref=\"ring\">ring</span> \\(S\\)."
             ],
-            "proof": "Suppose \\(\\mathfrak{a}\\) is an ideal in the sense of the definition. Define \\(\\varphi : R \\to R/\\mathfrak{a}\\) as the canonical projection sending \\(r\\) to its coset \\(r + \\mathfrak{a}\\); the axioms (i)–(iii) ensure that addition and multiplication on cosets are well defined and that \\(\\varphi\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> with <span class=\"t\" data-ref=\"kernel-of-ring-homomorphism\">kernel</span> exactly \\(\\mathfrak{a}\\). Conversely, if \\(\\mathfrak{a} = \\ker(\\varphi)\\) for some <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\varphi : R \\to S\\), then \\(\\varphi(0) = 0\\) gives \\(0 \\in \\mathfrak{a}\\); if \\(\\varphi(a) = \\varphi(b) = 0\\) then \\(\\varphi(a+b) = 0\\); and for any \\(r \\in R\\), \\(\\varphi(ra) = \\varphi(r)\\varphi(a) = 0\\), so \\(\\mathfrak{a}\\) satisfies (i)–(iii).<br><br>The equivalence with the submodule characterization is immediate: the \\(R\\)-<span class=\"t\" data-ref=\"module\">module</span> axioms for a subset of \\(R\\) viewed as a <span class=\"t\" data-ref=\"module\">module</span> over itself read precisely as (i)–(iii).<br><br>Finally, suppose \\(\\mathfrak{a}\\) is an ideal and define \\(a \\sim b\\) by \\(a - b \\in \\mathfrak{a}\\). Reflexivity, symmetry, and transitivity follow from (i), (iii) with \\(r = -1\\), and (ii) respectively. If \\(a \\sim a'\\) and \\(b \\sim b'\\), then \\((a+b) - (a'+b') = (a-a') + (b-b') \\in \\mathfrak{a}\\) by (ii), and \\(ab - a'b' = a(b - b') + b'(a - a') \\in \\mathfrak{a}\\) by (iii) and (ii), so \\(\\sim\\) is a ring congruence. Conversely, given such a congruence, the equivalence class \\(\\mathfrak{a}\\) of \\(0\\) is closed under addition by compatibility with \\(+\\), contains \\(0\\) by reflexivity, and is absorbing under multiplication because \\(a \\sim 0\\) implies \\(ra \\sim r \\cdot 0 = 0\\), recovering (i)–(iii)."
+            "proof": "First characterization: a <span class=\"t\" data-ref=\"subgroup\">subgroup</span> contains \\(0\\) and is closed under addition, so it satisfies (i)–(iii) together with the extra condition. Conversely, if \\(\\mathfrak{a}\\) is an ideal and \\(a \\in \\mathfrak{a}\\), then \\(-a = (-1)a \\in \\mathfrak{a}\\) by (iii); with (i) and (ii) this makes \\(\\mathfrak{a}\\) a <span class=\"t\" data-ref=\"subgroup\">subgroup</span> of \\((R, +)\\).<br><br>Second characterization: if \\(\\varphi \\colon R \\to S\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>, then \\(\\varphi(0) = 0\\), \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b) = 0\\) for \\(a, b \\in \\ker\\varphi\\), and \\(\\varphi(ra) = \\varphi(r)\\varphi(a) = 0\\) for \\(a \\in \\ker\\varphi\\), so \\(\\ker\\varphi\\) is an ideal. Conversely, for an ideal \\(\\mathfrak{a}\\) the cosets \\(r + \\mathfrak{a}\\) form the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(\\lnk{quotient-ring}{R/\\mathfrak{a}}\\) with \\((r + \\mathfrak{a}) + (s + \\mathfrak{a}) = (r + s) + \\mathfrak{a}\\) and \\((r + \\mathfrak{a})(s + \\mathfrak{a}) = rs + \\mathfrak{a}\\); these operations are well defined precisely because \\(\\mathfrak{a}\\) is closed under addition and under multiplication by elements of \\(R\\). The projection \\(R \\to R/\\mathfrak{a}\\), \\(r \\mapsto r + \\mathfrak{a}\\), is then a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> whose kernel is \\(\\{ r : r + \\mathfrak{a} = \\mathfrak{a} \\} = \\mathfrak{a}\\)."
           }
         ],
         "related": []
-      }
+      },
+      "generated": "2026-12-25"
     },
     {
       "id": "commutative-ring",
       "title": "Commutative Ring",
       "names": [
         "commutative ring",
-        "commutative rings"
+        "commutative rings",
+        "commutative"
       ],
       "summary": "A ring (with 1) whose multiplication is commutative.",
-      "inline": "A commutative ring is a set \\(R\\) equipped with two binary operations, addition and multiplication, satisfying the usual <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> axioms for addition, associativity and commutativity of multiplication, distributivity, and the existence of a multiplicative identity \\(1\\).",
+      "inline": "A commutative ring is a <span class=\"t\" data-ref=\"ring\">ring</span> in which multiplication is commutative: \\(ab = ba\\) for all elements \\(a, b\\).",
       "refs": [
         {
-          "id": "abelian-group",
+          "id": "ring",
           "type": "required"
+        },
+        {
+          "id": "center-of-a-ring",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -87,16 +92,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A commutative ring is a number system like the integers: you can add, subtract and multiply, the order of multiplication does not matter, but you cannot always divide."
+            "body": "A commutative ring is a number system like the integers: you can add, subtract and multiply, the order of the factors does not matter, but you cannot always divide."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "A <em>commutative ring</em> is a triple \\((R,+,\\cdot)\\) consisting of a set \\(R\\) together with two binary operations \\(+\\colon R\\times R\\to R\\) and \\(\\cdot\\colon R\\times R\\to R\\) satisfying the following axioms:<br>(i) \\((R,+)\\) is an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span>, with identity element \\(0\\) and inverses denoted \\(-a\\);<br>(ii) multiplication is associative: \\((ab)c = a(bc)\\) for all \\(a,b,c\\in R\\);<br>(iii) multiplication is commutative: \\(ab = ba\\) for all \\(a,b\\in R\\);<br>(iv) there exists a multiplicative identity \\(1\\in R\\) such that \\(1\\cdot a = a\\) for all \\(a\\in R\\);<br>(v) multiplication distributes over addition: \\(a(b+c) = ab + ac\\) for all \\(a,b,c\\in R\\)."
+            "body": "A <span class=\"t\" data-ref=\"ring\">ring</span> \\(\\lnk{ring}{R}\\) is called <em>commutative</em> if its multiplication is commutative, that is, \\(ab = ba\\) for all \\(a, b \\in R\\)."
+          },
+          {
+            "type": "equiv",
+            "label": "Equivalent definitions",
+            "items": [
+              "A <span class=\"t\" data-ref=\"ring\">ring</span> \\(\\lnk{ring}{R}\\) is commutative if and only if it equals its <span class=\"t\" data-ref=\"center-of-a-ring\">center</span> \\(\\lnk{center-of-a-ring}{Z(R)} = \\{ z \\in R : za = az \\text{ for all } a \\in R \\}\\)."
+            ],
+            "proof": "By definition \\(Z(R) \\subseteq R\\), and \\(Z(R) = R\\) means that every \\(z \\in R\\) satisfies \\(za = az\\) for all \\(a \\in R\\), which is exactly the condition \\(ab = ba\\) for all \\(a, b \\in R\\)."
           }
         ],
         "related": []
-      }
+      },
+      "generated": "2026-12-25"
     },
     {
       "id": "ring-homomorphism",
@@ -875,22 +889,6 @@
       "generated": "2026-07-16"
     },
     {
-      "id": "equivalence-relation",
-      "title": "Equivalence relation",
-      "names": [
-        "equivalence relation",
-        "equivalence relations"
-      ],
-      "summary": "A binary relation that is reflexive, symmetric and transitive.",
-      "stub": true,
-      "inline": "An equivalence relation is a binary relation that is reflexive, symmetric, and transitive.",
-      "refs": [],
-      "page": {
-        "blocks": [],
-        "related": []
-      }
-    },
-    {
       "id": "multiplicatively-closed-subset",
       "title": "Multiplicatively closed subset",
       "names": [
@@ -914,21 +912,18 @@
       "names": [
         "abelian group",
         "abelian groups",
-        "commutative group"
+        "commutative group",
+        "commutative groups"
       ],
       "summary": "A group whose operation is commutative.",
-      "inline": "An <em>abelian <span class=\"t\" data-ref=\"group\">group</span></em> is a <span class=\"t\" data-ref=\"group\">group</span> whose binary operation is commutative. Equivalently, it is a set \\(A\\) equipped with an associative, commutative addition \\(+\\) admitting an identity \\(0\\) and additive inverses.",
+      "inline": "An abelian group is a <span class=\"t\" data-ref=\"group\">group</span> in which the order of the two elements in a product does not matter: \\(ab = ba\\) for all elements \\(a, b\\).",
       "refs": [
         {
           "id": "group",
           "type": "required"
         },
         {
-          "id": "module",
-          "type": "enriches"
-        },
-        {
-          "id": "ring",
+          "id": "group-homomorphism",
           "type": "enriches"
         }
       ],
@@ -937,24 +932,26 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "An abelian group is a group in which the order of combining two elements does not matter, like addition of integers."
+            "body": "An abelian group is a group in which combining two elements gives the same result in either order, like adding integers."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "An <em>abelian <span class=\"t\" data-ref=\"group\">group</span></em> is a pair \\((A,+)\\) consisting of a set \\(A\\) and a binary operation \\(+ : A \\times A \\to A\\) satisfying:<br>(i) (associativity) \\((a+b)+c = a+(b+c)\\) for all \\(a,b,c \\in A\\);<br>(ii) (identity) there exists \\(0 \\in A\\) such that \\(a + 0 = a\\) for all \\(a \\in A\\);<br>(iii) (inverses) for every \\(a \\in A\\) there exists \\(-a \\in A\\) such that \\(a + (-a) = 0\\);<br>(iv) (commutativity) \\(a + b = b + a\\) for all \\(a, b \\in A\\)."
+            "body": "A <span class=\"t\" data-ref=\"group\">group</span> \\(\\lnk{group}{G}\\) is called <em>abelian</em> if its operation is commutative, that is, \\(ab = ba\\) for all \\(a, b \\in G\\). The operation of an abelian group is often written additively, as \\(a + b\\), with identity \\(0\\) and the inverse of \\(a\\) written \\(-a\\)."
           },
           {
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "A \\(\\mathbb{Z}\\)-<span class=\"t\" data-ref=\"module\">module</span>: an abelian <span class=\"t\" data-ref=\"group\">group</span> is exactly a <span class=\"t\" data-ref=\"module\">module</span> over the <span class=\"t\" data-ref=\"ring\">ring</span> \\(\\mathbb{Z}\\), with scalar action \\(n \\cdot a\\) given by repeated addition.",
-              "A <span class=\"t\" data-ref=\"group\">group</span> object in the category of sets whose multiplication map factors through the symmetric quotient, i.e.\\ a <span class=\"t\" data-ref=\"group\">group</span> \\((G,\\cdot)\\) satisfying \\(g \\cdot h = h \\cdot g\\) for all \\(g,h \\in G\\)."
-            ]
+              "A <span class=\"t\" data-ref=\"group\">group</span> \\(\\lnk{group}{G}\\) is abelian if and only if \\((ab)^2 = a^2 b^2\\) for all \\(a, b \\in G\\).",
+              "A <span class=\"t\" data-ref=\"group\">group</span> \\(\\lnk{group}{G}\\) is abelian if and only if the map \\(G \\to G\\), \\(a \\mapsto a^{-1}\\), is a <span class=\"t\" data-ref=\"group-homomorphism\">group homomorphism</span>."
+            ],
+            "proof": "Recall that in a <span class=\"t\" data-ref=\"group\">group</span> the identity \\(e\\) and the inverse \\(a^{-1}\\) of each element are unique, and \\((ab)^{-1} = b^{-1}a^{-1}\\). If \\(G\\) is abelian, then \\((ab)^2 = abab = aabb = a^2b^2\\), and \\((ab)^{-1} = b^{-1}a^{-1} = a^{-1}b^{-1}\\), so inversion is a <span class=\"t\" data-ref=\"group-homomorphism\">group homomorphism</span>. Conversely, if \\((ab)^2 = a^2b^2\\), then \\(abab = aabb\\); multiplying by \\(a^{-1}\\) on the left and by \\(b^{-1}\\) on the right gives \\(ba = ab\\). If inversion is a <span class=\"t\" data-ref=\"group-homomorphism\">group homomorphism</span>, then for all \\(a, b \\in G\\) we have \\(b^{-1}a^{-1} = (ab)^{-1} = a^{-1}b^{-1}\\); since every element is the inverse of some element (namely of its own inverse), this says \\(yx = xy\\) for all \\(x, y \\in G\\)."
           }
         ],
         "related": []
-      }
+      },
+      "generated": "2026-12-25"
     },
     {
       "id": "category-of-commutative-rings",
@@ -979,10 +976,14 @@
         "groups"
       ],
       "summary": "A set with an associative operation, an identity element and inverses.",
-      "inline": "A <em>group</em> is a set \\(G\\) equipped with an associative binary operation, an identity element, and inverses for every element. Groups formalize the algebraic structure underlying symmetry and invertible transformations.",
+      "inline": "A group is a set with a <span class=\"t\" data-ref=\"binary-operation\">binary operation</span> that is associative, has an identity element, and in which every element has an inverse.",
       "refs": [
         {
-          "id": "abelian-group",
+          "id": "binary-operation",
+          "type": "required"
+        },
+        {
+          "id": "cartesian-product",
           "type": "enriches"
         }
       ],
@@ -991,16 +992,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A group is a collection of reversible actions that can be combined, such as the symmetries of a shape."
+            "body": "A group collects actions that can be combined and undone, such as the symmetries of a shape."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "A <em>group</em> is a pair \\((G, \\cdot)\\) consisting of a set \\(G\\) together with a binary operation \\(\\cdot \\colon G \\times G \\to G\\), written \\((a, b) \\mapsto a \\cdot b\\), satisfying the following axioms:<br>(i) <em>Associativity:</em> for all \\(a, b, c \\in G\\), \\((a \\cdot b) \\cdot c = a \\cdot (b \\cdot c)\\).<br>(ii) <em>Identity:</em> there exists an element \\(e \\in G\\) such that for every \\(a \\in G\\), \\(e \\cdot a = a \\cdot e = a\\).<br>(iii) <em>Inverses:</em> for every \\(a \\in G\\) there exists an element \\(a^{-1} \\in G\\) such that \\(a \\cdot a^{-1} = a^{-1} \\cdot a = e\\).<br>When the operation additionally satisfies \\(a \\cdot b = b \\cdot a\\) for all \\(a, b \\in G\\), the group is called <em><span class=\"t\" data-ref=\"abelian-group\">abelian</span></em>."
+            "body": "A <em>group</em> is a pair \\((G, \\cdot)\\) consisting of a set \\(G\\) and a <span class=\"t\" data-ref=\"binary-operation\">binary operation</span> \\(\\cdot \\colon \\lnk{cartesian-product}{G \\times G} \\to G\\), written \\((a,b) \\mapsto ab\\), such that:<br>(i) (associativity) \\((ab)c = a(bc)\\) for all \\(a, b, c \\in G\\);<br>(ii) (identity) there is an element \\(e \\in G\\) with \\(ea = ae = a\\) for all \\(a \\in G\\);<br>(iii) (inverses) for every \\(a \\in G\\) there is an element \\(b \\in G\\) with \\(ab = ba = e\\)."
+          },
+          {
+            "type": "equiv",
+            "label": "Equivalent definitions",
+            "items": [
+              "A set \\(G\\) with a <span class=\"t\" data-ref=\"binary-operation\">binary operation</span> \\((a,b) \\mapsto ab\\) is a group if and only if \\(G\\) is nonempty, the operation is associative, and for all \\(a, b \\in G\\) the equations \\(ax = b\\) and \\(ya = b\\) have solutions \\(x, y \\in G\\)."
+            ],
+            "proof": "If \\(G\\) is a group, it contains \\(e\\), so it is nonempty, and \\(x = a^{-1}b\\), \\(y = ba^{-1}\\) solve the equations, where \\(a^{-1}\\) denotes an inverse of \\(a\\) from (iii). Conversely, suppose \\(G\\) is nonempty, associative, and the equations are solvable. Fix \\(c \\in G\\) and choose \\(e\\) with \\(ce = c\\). For any \\(a \\in G\\) write \\(a = yc\\) for some \\(y\\); then \\(ae = (yc)e = y(ce) = yc = a\\), so \\(e\\) is a right identity. Likewise choose \\(e'\\) with \\(e'c = c\\); writing \\(a = cx\\) gives \\(e'a = a\\), so \\(e'\\) is a left identity. Then \\(e' = e'e = e\\), so \\(e\\) is a two-sided identity. For \\(a \\in G\\) choose \\(b, b'\\) with \\(ab = e\\) and \\(b'a = e\\). Then \\(b' = b'e = b'(ab) = (b'a)b = eb = b\\), so \\(b\\) is a two-sided inverse of \\(a\\). Hence \\(G\\) is a group."
           }
         ],
         "related": []
-      }
+      },
+      "generated": "2026-12-25"
     },
     {
       "id": "ring",
@@ -1013,14 +1023,22 @@
         "unital ring"
       ],
       "summary": "A set with addition and multiplication satisfying the ring axioms, with 1; multiplication need not be commutative.",
-      "inline": "A <em>ring</em> is a set equipped with two operations — addition and multiplication — such that addition makes it an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span>, multiplication is associative with an identity, and the two operations are linked by distributivity.",
+      "inline": "A ring is a set with an addition that makes it an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> and an associative multiplication with an identity element \\(1\\), linked to the addition by the distributive laws.",
       "refs": [
         {
           "id": "abelian-group",
           "type": "required"
         },
         {
+          "id": "binary-operation",
+          "type": "required"
+        },
+        {
           "id": "commutative-ring",
+          "type": "enriches"
+        },
+        {
+          "id": "group-homomorphism",
           "type": "enriches"
         }
       ],
@@ -1029,17 +1047,25 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A ring is a number system in which you can add, subtract and multiply, like the integers, but where multiplication need not be commutative and division is not required."
+            "body": "A ring is a number system in which you can add, subtract and multiply, like the integers, but the order of multiplication may matter and division need not be possible."
           },
           {
             "type": "def",
             "label": "Definition",
-            "body": "A <em>ring</em> is a triple \\((R, +, \\cdot)\\) consisting of a set \\(R\\) together with two binary operations \\(+\\colon R\\times R\\to R\\) and \\(\\cdot\\colon R\\times R\\to R\\) satisfying the following axioms:<br>(i) \\((R,+)\\) is an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span>, with identity element denoted \\(0\\);<br>(ii) multiplication is associative: \\((a\\cdot b)\\cdot c = a\\cdot(b\\cdot c)\\) for all \\(a,b,c\\in R\\);<br>(iii) there exists a multiplicative identity \\(1\\in R\\) such that \\(1\\cdot a = a\\cdot 1 = a\\) for all \\(a\\in R\\);<br>(iv) multiplication distributes over addition on both sides: \\(a\\cdot(b+c) = a\\cdot b + a\\cdot c\\) and \\((a+b)\\cdot c = a\\cdot c + b\\cdot c\\) for all \\(a,b,c\\in R\\).<br>The ring is called <em><span class=\"t\" data-ref=\"commutative-ring\">commutative</span></em> if in addition \\(a\\cdot b = b\\cdot a\\) for all \\(a,b\\in R\\)."
+            "body": "A <em>ring</em> is a triple \\((R, +, \\cdot)\\) consisting of a set \\(R\\) and two <span class=\"t\" data-ref=\"binary-operation\">binary operations</span> \\(+\\) (addition) and \\(\\cdot\\) (multiplication, written \\(ab\\)) on \\(R\\) such that:<br>(i) \\(\\lnk{abelian-group}{(R, +)}\\) is an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span>, whose identity element is written \\(0\\) and the inverse of \\(a\\) is written \\(-a\\);<br>(ii) multiplication is associative: \\((ab)c = a(bc)\\) for all \\(a, b, c \\in R\\);<br>(iii) there is an element \\(1 \\in R\\) with \\(1a = a1 = a\\) for all \\(a \\in R\\);<br>(iv) multiplication distributes over addition: \\(a(b + c) = ab + ac\\) and \\((a + b)c = ac + bc\\) for all \\(a, b, c \\in R\\).<br>The ring is called <span class=\"t\" data-ref=\"commutative-ring\">commutative</span> if moreover \\(ab = ba\\) for all \\(a, b \\in R\\)."
+          },
+          {
+            "type": "equiv",
+            "label": "Equivalent definitions",
+            "items": [
+              "A set \\(R\\) with two <span class=\"t\" data-ref=\"binary-operation\">binary operations</span> \\(+\\) and \\(\\cdot\\) is a ring if and only if \\(\\lnk{abelian-group}{(R, +)}\\) is an <span class=\"t\" data-ref=\"abelian-group\">abelian group</span>, multiplication is associative with an element \\(1\\) as in (iii), and for every \\(a \\in R\\) the maps \\(x \\mapsto ax\\) and \\(x \\mapsto xa\\) are <span class=\"t\" data-ref=\"group-homomorphism\">group homomorphisms</span> \\((R, +) \\to (R, +)\\)."
+            ],
+            "proof": "The map \\(x \\mapsto ax\\) is a <span class=\"t\" data-ref=\"group-homomorphism\">group homomorphism</span> of \\((R, +)\\) exactly when \\(a(b + c) = ab + ac\\) for all \\(b, c \\in R\\), and \\(x \\mapsto xa\\) is one exactly when \\((b + c)a = ba + ca\\) for all \\(b, c \\in R\\). Requiring this for every \\(a\\) is therefore the same as the two distributive laws (iv), and the remaining conditions are identical."
           }
         ],
         "related": []
       },
-      "generated": "2026-05-31"
+      "generated": "2026-12-25"
     },
     {
       "id": "group-homomorphism",
@@ -1678,6 +1704,57 @@
         "related": []
       },
       "generated": "2026-11-22"
+    },
+    {
+      "id": "binary-operation",
+      "title": "Binary operation",
+      "names": [
+        "binary operation",
+        "binary operations",
+        "operation"
+      ],
+      "summary": "A map from S x S to S that combines two elements of a set S into an element of S.",
+      "stub": true,
+      "inline": "A binary operation on a set \\(S\\) is a map \\(S \\times S \\to S\\).",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
+    },
+    {
+      "id": "cartesian-product",
+      "title": "Cartesian product",
+      "names": [
+        "Cartesian product",
+        "Cartesian products",
+        "product of sets"
+      ],
+      "summary": "The set A x B of all ordered pairs (a, b) with a in A and b in B.",
+      "stub": true,
+      "inline": "The Cartesian product \\(A \\times B\\) of two sets is the set of all ordered pairs \\((a,b)\\) with \\(a \\in A\\) and \\(b \\in B\\).",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
+    },
+    {
+      "id": "center-of-a-ring",
+      "title": "Center of a ring",
+      "names": [
+        "center",
+        "centre",
+        "center of a ring"
+      ],
+      "summary": "The subring Z(R) of elements of a ring R that commute with every element of R.",
+      "stub": true,
+      "inline": "The center of a ring \\(R\\) is \\(Z(R) = \\{ z \\in R : za = az \\text{ for all } a \\in R \\}\\).",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
     }
   ],
   "topics": [

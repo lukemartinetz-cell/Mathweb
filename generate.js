@@ -16,6 +16,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { readFile, writeFile } from 'fs/promises';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs';
 import { createInterface } from 'readline/promises';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname, join } from 'path';
@@ -169,6 +170,32 @@ let callClaudeImpl = async (system, user, { thinking = false, maxTokens = 4000 }
 export function setCallClaude(fn) { callClaudeImpl = fn; }   // for tests
 const callClaude = (...a) => callClaudeImpl(...a);
 
+// ── Manual mode (--manual <dir>) ──────────────────────────────────────────
+// Instead of calling the API, each AI request is written to
+// <dir>/<tag>.<phase>.request.md and its answer is read from
+// <dir>/<tag>.<phase>.response.json. When an answer is missing, the run stops;
+// answer the request (e.g. in a normal Claude chat: paste the whole request
+// file, save the reply as the response file) and run the same command again.
+// Everything else (prompts, checks, review, saving) is identical.
+export class ManualPending extends Error {}
+let manualTag = 'run';
+export function useManualMode(dir) {
+  const phases = new Map([[SYS_P0, 'P0'], [SYS_P1, 'P1'], [SYS_P2, 'P2'], [SYS_P3, 'P3']]);
+  mkdirSync(dir, { recursive: true });
+  callClaudeImpl = async (system, user) => {
+    const base = join(dir, `${manualTag}.${phases.get(system) ?? 'X'}`);
+    const request = `# System prompt\n\n${system}\n\n# User message\n\n${user}\n`;
+    const reqFile = `${base}.request.md`, resFile = `${base}.response.json`;
+    const old = existsSync(reqFile) ? readFileSync(reqFile, 'utf8') : null;
+    if (old !== request) {
+      writeFileSync(reqFile, request, 'utf8');
+      if (old !== null && existsSync(resFile)) renameSync(resFile, `${resFile}.stale`);
+    }
+    if (!existsSync(resFile)) throw new ManualPending(`Waiting for an answer:\n  request: ${reqFile}\n  answer:  ${resFile}\nAnswer it, then run the same command again.`);
+    return readFileSync(resFile, 'utf8').trim();
+  };
+}
+
 function parseJSON(raw) {
   const fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/);
   return JSON.parse((fence ? fence[1] : raw).trim());
@@ -257,11 +284,16 @@ function markersToText(text, withKeys) {
 }
 
 // Unmarked occurrences of marked words (outside formulas and markers).
-export function findForgottenMarkers(fields, keyWords) {
+// Occurrences inside the entry's own names ("abelian group" in the entry
+// abelian-group) are not counted.
+export function findForgottenMarkers(fields, keyWords, ownNames = []) {
   const issues = [];
+  const own = [...ownNames].sort((a, b) => b.length - a.length)
+    .map(n => new RegExp(`${WB_L}${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${WB_R}`, 'giu'));
   for (const [field, text] of fields) {
-    const prose = tokenizeLatex(text || '').filter(s => !s.latex).map(s => s.text).join(' ')
+    let prose = tokenizeLatex(text || '').filter(s => !s.latex).map(s => s.text).join(' ')
       .replace(MARK_RE, ' ');
+    for (const re of own) prose = prose.replace(re, ' ');
     for (const [key, words] of keyWords)
       for (const w of words) {
         const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -363,6 +395,7 @@ async function chooseTarget(name, hint, data, { yes, verbose }) {
 // ── Main pipeline ─────────────────────────────────────────────────────────
 
 async function generate({ name, id, hint, topicId, yes, dryRun, verbose, replace = false }) {
+  manualTag = id || kebab(name || 'run');
   const data = JSON.parse(await readFile(CONCEPTS_PATH, 'utf8'));
   data.topics ??= [];
   const concepts = data.concepts;
@@ -539,7 +572,7 @@ async function generate({ name, id, hint, topicId, yes, dryRun, verbose, replace
   };
 
   // ── Checks ─────────────────────────────────────────────────────────────
-  warnings.push(...findForgottenMarkers(fields, keyWords));
+  warnings.push(...findForgottenMarkers(fields, keyWords, names));
   for (const [f, sketch] of [['def_proof', w.def_proof_sketch], ['equiv_proof', w.equiv_proof_sketch]]) {
     const n = countWords(w[f]);
     if (w[f] && !sketch && n > PROOF_WORD_LIMIT) warnings.push(`${f} has ~${n} words (limit ${PROOF_WORD_LIMIT}) but is not marked as a sketch`);
@@ -614,6 +647,7 @@ function parseArgs(argv) {
     else if (a === '--topic') o.topicId = argv[++i];
     else if (a === '--id') o.id = argv[++i];
     else if (a === '--replace') o.replace = true;
+    else if (a === '--manual') o.manual = argv[++i];
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else rest.push(a);
   }
@@ -621,16 +655,22 @@ function parseArgs(argv) {
   return o;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   let opts;
   try { opts = parseArgs(process.argv.slice(2)); } catch (e) { console.error(`Error: ${e.message}`); process.exit(1); }
   if ((!opts.name && !opts.id) || (opts.name && opts.id)) {
     console.error('Usage:\n  node generate.js "<name>" [--hint "<text>"] [--topic <id>] [--yes] [--dry-run] [--verbose]\n' +
       '  node generate.js --id <stub-id> [--topic <id>] [--yes] [--dry-run] [--verbose]\n' +
-      '  node generate.js --id <concept-id> --replace   (regenerate a full concept, same ID)');
+      '  node generate.js --id <concept-id> --replace   (regenerate a full concept, same ID)\n' +
+      '  --manual <dir>: no API; write each AI request to <dir> and read the answers from there');
     process.exit(1);
   }
-  generate(opts).catch(err => { closeInput(); console.error('Error:', err.message); process.exit(1); });
+  if (opts.manual) useManualMode(opts.manual);
+  generate(opts).catch(err => {
+    closeInput();
+    if (err instanceof ManualPending) { console.log(`\n${err.message}`); process.exit(2); }
+    console.error('Error:', err.message); process.exit(1);
+  });
 }
 
 export { generate };

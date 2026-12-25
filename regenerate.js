@@ -2,18 +2,19 @@
 // with the same IDs (generate.js --id <id> --replace). Each one shows its review
 // and asks before saving, as generate.js does.
 //
-//   node regenerate.js [--count N] [--yes] [--dry-run] [--verbose]
+//   node regenerate.js [--count N] [--yes] [--dry-run] [--verbose] [--manual <dir>]
 //   node regenerate.js --status
 
 import { readFile } from 'fs/promises';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { generate } from './generate.js';
+import { generate, useManualMode, ManualPending } from './generate.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const count = Number(opt('--count') ?? Infinity);
+if (opt('--manual')) useManualMode(opt('--manual'));
 
 const lines = (await readFile(join(__dirname, 'regenerate-list.txt'), 'utf8')).split(/\r?\n/).map(l => l.trim());
 const since = (lines.find(l => l.startsWith('since:')) ?? 'since: 0000-00-00').slice(6).trim();
@@ -40,6 +41,7 @@ for (const [i, id] of batch.entries()) {
   try {
     await generate({ id, replace: true, yes: args.includes('--yes'), dryRun: args.includes('--dry-run'), verbose: args.includes('--verbose') });
   } catch (err) {
+    if (err instanceof ManualPending) { console.log(`\n${err.message}`); process.exit(2); }
     console.error(`✗ ${id}: ${err.message}\nStopped. Fix the problem and run node regenerate.js again; finished concepts are skipped.`);
     process.exit(1);
   }

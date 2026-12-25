@@ -17,6 +17,7 @@ node generate.js --id ideal --replace       # regenerate a full concept, same ID
 node regenerate.js --count 5                 # work through regenerate-list.txt (skips done ones)
 node regenerate.js --status
 #   --yes (skip confirmations)  --dry-run (write nothing)  --verbose (print every phase)
+#   --manual <dir> (no API: write each AI request to <dir>, read answers from <dir>/<...>.response.json)
 
 # Topics (never delete concepts)
 node topic.js create commutative-algebra "Commutative Algebra"
