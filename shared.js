@@ -139,9 +139,49 @@
       (c.names || []).some(x => normName(x) === n) || normName(c.title) === n);
   }
 
+  // Occurrences of known names that are not links. Works on stored HTML and on
+  // writer text with [[word|key]] markers. Skipped: formulas, existing links and
+  // markers, HTML tags, and the names of the concepts in `excludeIds` (the entry
+  // itself). Longest names win; each hit is { start, end, word, ids }.
+  function unlinkedNames(text, concepts, excludeIds) {
+    const exclude = new Set(excludeIds || []);
+    text = String(text || '');
+    // Mask regions that must not be searched, keeping positions.
+    const masked = text.replace(
+      /<span class="t"[^>]*>[\s\S]*?<\/span>|\[\[[^\]]*\]\]|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|<[^>]+>/g,
+      m => ' '.repeat(m.length));
+    const byName = new Map();   // normalized name → ids
+    const own = [];
+    for (const c of concepts || [])
+      for (const n of [...(c.names || []), c.title]) {
+        const k = normName(n);
+        if (!k) continue;
+        if (exclude.has(c.id)) { own.push(k); continue; }
+        if (!byName.has(k)) byName.set(k, new Set());
+        byName.get(k).add(c.id);
+      }
+    const names = [...new Set([...byName.keys(), ...own])].sort((a, b) => b.length - a.length);
+    const taken = [];           // [start, end)
+    const hits = [];
+    const lower = masked.toLowerCase();
+    for (const n of names) {
+      const esc = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
+      const re = new RegExp('(?<![\\p{L}\\p{N}_-])' + esc + '(?![\\p{L}\\p{N}_-])', 'gu');
+      let m;
+      while ((m = re.exec(lower)) !== null) {
+        const s = m.index, e = s + m[0].length;
+        if (taken.some(([a, b]) => a < e && s < b)) continue;
+        taken.push([s, e]);
+        if (byName.has(n) && !own.includes(n))
+          hits.push({ start: s, end: e, word: text.slice(s, e), ids: [...byName.get(n)] });
+      }
+    }
+    return hits.sort((a, b) => a.start - b.start);
+  }
+
   root.Mathweb = {
     isFullConcept, isStub, indexConcepts, allHtmlStrings, extractLinkIds,
     outgoingIds, requiredIds, topicConcepts, sortByPrerequisites,
-    findRequiredCycles, normName, lookupName,
+    findRequiredCycles, normName, lookupName, unlinkedNames,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -60,7 +60,7 @@
               "A subset \\(\\mathfrak{a} \\subseteq R\\) is an ideal if and only if \\(\\mathfrak{a}\\) is a <span class=\"t\" data-ref=\"subgroup\">subgroup</span> of the <span class=\"t\" data-ref=\"abelian-group\">abelian group</span> \\((R, +)\\) and \\(ra \\in \\mathfrak{a}\\) for all \\(r \\in R\\) and \\(a \\in \\mathfrak{a}\\).",
               "A subset \\(\\mathfrak{a} \\subseteq R\\) is an ideal if and only if \\(\\mathfrak{a} = \\lnk{kernel-of-ring-homomorphism}{\\ker \\varphi}\\) for some <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(\\varphi \\colon R \\to S\\) into some <span class=\"t\" data-ref=\"ring\">ring</span> \\(S\\)."
             ],
-            "proof": "First characterization: a <span class=\"t\" data-ref=\"subgroup\">subgroup</span> contains \\(0\\) and is closed under addition, so it satisfies (i)–(iii) together with the extra condition. Conversely, if \\(\\mathfrak{a}\\) is an ideal and \\(a \\in \\mathfrak{a}\\), then \\(-a = (-1)a \\in \\mathfrak{a}\\) by (iii); with (i) and (ii) this makes \\(\\mathfrak{a}\\) a <span class=\"t\" data-ref=\"subgroup\">subgroup</span> of \\((R, +)\\).<br><br>Second characterization: if \\(\\varphi \\colon R \\to S\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>, then \\(\\varphi(0) = 0\\), \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b) = 0\\) for \\(a, b \\in \\ker\\varphi\\), and \\(\\varphi(ra) = \\varphi(r)\\varphi(a) = 0\\) for \\(a \\in \\ker\\varphi\\), so \\(\\ker\\varphi\\) is an ideal. Conversely, for an ideal \\(\\mathfrak{a}\\) the cosets \\(r + \\mathfrak{a}\\) form the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(\\lnk{quotient-ring}{R/\\mathfrak{a}}\\) with \\((r + \\mathfrak{a}) + (s + \\mathfrak{a}) = (r + s) + \\mathfrak{a}\\) and \\((r + \\mathfrak{a})(s + \\mathfrak{a}) = rs + \\mathfrak{a}\\); these operations are well defined precisely because \\(\\mathfrak{a}\\) is closed under addition and under multiplication by elements of \\(R\\). The projection \\(R \\to R/\\mathfrak{a}\\), \\(r \\mapsto r + \\mathfrak{a}\\), is then a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> whose kernel is \\(\\{ r : r + \\mathfrak{a} = \\mathfrak{a} \\} = \\mathfrak{a}\\)."
+            "proof": "First characterization: a <span class=\"t\" data-ref=\"subgroup\">subgroup</span> contains \\(0\\) and is closed under addition, so it satisfies (i)–(iii) together with the extra condition. Conversely, if \\(\\mathfrak{a}\\) is an ideal and \\(a \\in \\mathfrak{a}\\), then \\(-a = (-1)a \\in \\mathfrak{a}\\) by (iii); with (i) and (ii) this makes \\(\\mathfrak{a}\\) a <span class=\"t\" data-ref=\"subgroup\">subgroup</span> of \\((R, +)\\).<br><br>Second characterization: if \\(\\varphi \\colon R \\to S\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>, then \\(\\varphi(0) = 0\\), \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b) = 0\\) for \\(a, b \\in \\ker\\varphi\\), and \\(\\varphi(ra) = \\varphi(r)\\varphi(a) = 0\\) for \\(a \\in \\ker\\varphi\\), so \\(\\ker\\varphi\\) is an ideal. Conversely, for an ideal \\(\\mathfrak{a}\\) the cosets \\(r + \\mathfrak{a}\\) form the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(\\lnk{quotient-ring}{R/\\mathfrak{a}}\\) with \\((r + \\mathfrak{a}) + (s + \\mathfrak{a}) = (r + s) + \\mathfrak{a}\\) and \\((r + \\mathfrak{a})(s + \\mathfrak{a}) = rs + \\mathfrak{a}\\); these operations are well defined precisely because \\(\\mathfrak{a}\\) is closed under addition and under multiplication by elements of \\(R\\). The projection \\(R \\to R/\\mathfrak{a}\\), \\(r \\mapsto r + \\mathfrak{a}\\), is then a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> whose <span class=\"t\" data-ref=\"kernel-of-ring-homomorphism\">kernel</span> is \\(\\{ r : r + \\mathfrak{a} = \\mathfrak{a} \\} = \\mathfrak{a}\\)."
           }
         ],
         "related": []
@@ -206,6 +206,10 @@
         {
           "id": "field",
           "type": "enriches"
+        },
+        {
+          "id": "ring",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -213,7 +217,7 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A maximal ideal is an <span class=\"t\" data-ref=\"ideal\">ideal</span> that is as large as possible without being the whole ring."
+            "body": "A maximal ideal is an <span class=\"t\" data-ref=\"ideal\">ideal</span> that is as large as possible without being the whole <span class=\"t\" data-ref=\"ring\">ring</span>."
           },
           {
             "type": "def",
@@ -425,6 +429,14 @@
         {
           "id": "unit",
           "type": "enriches"
+        },
+        {
+          "id": "ring",
+          "type": "enriches"
+        },
+        {
+          "id": "ring-isomorphism",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -432,13 +444,13 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "Localization adds fractions to a ring so that the chosen denominators become invertible, the way the rational numbers are built from the integers."
+            "body": "Localization adds fractions to a <span class=\"t\" data-ref=\"ring\">ring</span> so that the chosen denominators become <span class=\"t\" data-ref=\"unit\">invertible</span>, the way the rational numbers are built from the integers."
           },
           {
             "type": "def",
             "label": "Definition",
             "body": "Let \\(\\lnk{commutative-ring}{R}\\) be a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> and \\(\\lnk{multiplicatively-closed-subset}{S} \\subseteq R\\) a <span class=\"t\" data-ref=\"multiplicatively-closed-subset\">multiplicatively closed subset</span>. On \\(\\lnk{cartesian-product}{R \\times S}\\) define the <span class=\"t\" data-ref=\"equivalence-relation\">equivalence relation</span> \\[(r, s) \\sim (r', s') \\iff t(rs' - r's) = 0 \\text{ for some } t \\in S,\\] and write \\(r/s\\) for the class of \\((r, s)\\). The <em>localization</em> \\(S^{-1}R\\) is the set of these classes with \\[\\frac{r}{s} + \\frac{r'}{s'} = \\frac{rs' + r's}{ss'}, \\qquad \\frac{r}{s} \\cdot \\frac{r'}{s'} = \\frac{rr'}{ss'}.\\] It is a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> with zero \\(0/1\\) and identity \\(1/1\\), and \\(\\iota \\colon R \\to S^{-1}R\\), \\(r \\mapsto r/1\\), is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span>.",
-            "proof": "Reflexivity and symmetry of \\(\\sim\\) are clear. For transitivity, if \\(t(rs' - r's) = 0\\) and \\(t'(r's'' - r''s') = 0\\), multiply the first by \\(t's''\\), the second by \\(ts\\), and add: \\(tt's'(rs'' - r''s) = 0\\) with \\(tt's' \\in S\\). The operations are well defined: replacing \\((r, s)\\) by an equivalent \\((r_1, s_1)\\) with \\(t(rs_1 - r_1s) = 0\\) changes the numerators and denominators of sum and product by expressions killed by \\(t\\), so the results are equivalent. The ring axioms then follow from those of \\(R\\) by computing with representatives, and \\(\\iota\\) preserves sums, products and \\(1\\) by the formulas above.",
+            "proof": "Reflexivity and symmetry of \\(\\sim\\) are clear. For transitivity, if \\(t(rs' - r's) = 0\\) and \\(t'(r's'' - r''s') = 0\\), multiply the first by \\(t's''\\), the second by \\(ts\\), and add: \\(tt's'(rs'' - r''s) = 0\\) with \\(tt's' \\in S\\). The operations are well defined: replacing \\((r, s)\\) by an equivalent \\((r_1, s_1)\\) with \\(t(rs_1 - r_1s) = 0\\) changes the numerators and denominators of sum and product by expressions killed by \\(t\\), so the results are equivalent. The <span class=\"t\" data-ref=\"ring\">ring</span> axioms then follow from those of \\(R\\) by computing with representatives, and \\(\\iota\\) preserves sums, products and \\(1\\) by the formulas above.",
             "proof_sketch": true
           },
           {
@@ -447,7 +459,7 @@
             "items": [
               "\\(S^{-1}R\\) together with \\(\\iota\\) is characterized by a <span class=\"t\" data-ref=\"universal-property\">universal property</span>: \\(\\iota(s)\\) is a <span class=\"t\" data-ref=\"unit\">unit</span> for every \\(s \\in S\\), and for every <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(f \\colon R \\to B\\) into a <span class=\"t\" data-ref=\"commutative-ring\">commutative ring</span> \\(B\\) such that \\(f(s)\\) is a <span class=\"t\" data-ref=\"unit\">unit</span> for all \\(s \\in S\\), there is exactly one <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> \\(g \\colon S^{-1}R \\to B\\) with \\(g \\circ \\iota = f\\)."
             ],
-            "proof": "Each \\(\\iota(s) = s/1\\) has the inverse \\(1/s\\). Given \\(f\\), any \\(g\\) with \\(g \\circ \\iota = f\\) must satisfy \\(g(r/s) = g(r/1)g(1/s) = f(r)f(s)^{-1}\\), which proves uniqueness. Defining \\(g\\) by this formula is well defined: if \\(t(rs' - r's) = 0\\), applying \\(f\\) and cancelling the <span class=\"t\" data-ref=\"unit\">unit</span> \\(f(t)\\) gives \\(f(r)f(s') = f(r')f(s)\\). Checking that \\(g\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> is a direct computation. Any other ring with this property is therefore isomorphic to \\(S^{-1}R\\) by a unique isomorphism compatible with the maps from \\(R\\).",
+            "proof": "Each \\(\\iota(s) = s/1\\) has the inverse \\(1/s\\). Given \\(f\\), any \\(g\\) with \\(g \\circ \\iota = f\\) must satisfy \\(g(r/s) = g(r/1)g(1/s) = f(r)f(s)^{-1}\\), which proves uniqueness. Defining \\(g\\) by this formula is well defined: if \\(t(rs' - r's) = 0\\), applying \\(f\\) and cancelling the <span class=\"t\" data-ref=\"unit\">unit</span> \\(f(t)\\) gives \\(f(r)f(s') = f(r')f(s)\\). Checking that \\(g\\) is a <span class=\"t\" data-ref=\"ring-homomorphism\">ring homomorphism</span> is a direct computation. Any other <span class=\"t\" data-ref=\"ring\">ring</span> with this property is therefore <span class=\"t\" data-ref=\"ring-isomorphism\">isomorphic</span> to \\(S^{-1}R\\) by a unique isomorphism compatible with the maps from \\(R\\).",
             "proof_sketch": true
           }
         ],
@@ -498,6 +510,10 @@
         {
           "id": "prime-ideal",
           "type": "enriches"
+        },
+        {
+          "id": "ring",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -505,7 +521,7 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "An integral domain is a ring where, as in the integers, a product can only be zero if one of the factors is zero."
+            "body": "An integral domain is a <span class=\"t\" data-ref=\"ring\">ring</span> where, as in the integers, a product can only be zero if one of the factors is zero."
           },
           {
             "type": "def",
@@ -746,6 +762,14 @@
         {
           "id": "endomorphism",
           "type": "enriches"
+        },
+        {
+          "id": "field",
+          "type": "enriches"
+        },
+        {
+          "id": "vector-space",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -753,7 +777,7 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A module is a vector space in which the scalars come from a <span class=\"t\" data-ref=\"ring\">ring</span> instead of a field."
+            "body": "A module is a <span class=\"t\" data-ref=\"vector-space\">vector space</span> in which the scalars come from a <span class=\"t\" data-ref=\"ring\">ring</span> instead of a <span class=\"t\" data-ref=\"field\">field</span>."
           },
           {
             "type": "def",
@@ -810,6 +834,10 @@
         {
           "id": "group-homomorphism",
           "type": "enriches"
+        },
+        {
+          "id": "binary-operation",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -822,7 +850,7 @@
           {
             "type": "def",
             "label": "Definition",
-            "body": "A <span class=\"t\" data-ref=\"group\">group</span> \\(\\lnk{group}{G}\\) is called <em>abelian</em> if its operation is commutative, that is, \\(ab = ba\\) for all \\(a, b \\in G\\). The operation of an abelian group is often written additively, as \\(a + b\\), with identity \\(0\\) and the inverse of \\(a\\) written \\(-a\\)."
+            "body": "A <span class=\"t\" data-ref=\"group\">group</span> \\(\\lnk{group}{G}\\) is called <em>abelian</em> if its <span class=\"t\" data-ref=\"binary-operation\">operation</span> is commutative, that is, \\(ab = ba\\) for all \\(a, b \\in G\\). The <span class=\"t\" data-ref=\"binary-operation\">operation</span> of an abelian group is often written additively, as \\(a + b\\), with identity \\(0\\) and the inverse of \\(a\\) written \\(-a\\)."
           },
           {
             "type": "equiv",
@@ -873,7 +901,7 @@
             "type": "equiv",
             "label": "Equivalent definitions",
             "items": [
-              "A set \\(G\\) with a <span class=\"t\" data-ref=\"binary-operation\">binary operation</span> \\((a,b) \\mapsto ab\\) is a group if and only if \\(G\\) is nonempty, the operation is associative, and for all \\(a, b \\in G\\) the equations \\(ax = b\\) and \\(ya = b\\) have solutions \\(x, y \\in G\\)."
+              "A set \\(G\\) with a <span class=\"t\" data-ref=\"binary-operation\">binary operation</span> \\((a,b) \\mapsto ab\\) is a group if and only if \\(G\\) is nonempty, the <span class=\"t\" data-ref=\"binary-operation\">operation</span> is associative, and for all \\(a, b \\in G\\) the equations \\(ax = b\\) and \\(ya = b\\) have solutions \\(x, y \\in G\\)."
             ],
             "proof": "If \\(G\\) is a group, it contains \\(e\\), so it is nonempty, and \\(x = a^{-1}b\\), \\(y = ba^{-1}\\) solve the equations, where \\(a^{-1}\\) denotes an inverse of \\(a\\) from (iii). Conversely, suppose \\(G\\) is nonempty, associative, and the equations are solvable. Fix \\(c \\in G\\) and choose \\(e\\) with \\(ce = c\\). For any \\(a \\in G\\) write \\(a = yc\\) for some \\(y\\); then \\(ae = (yc)e = y(ce) = yc = a\\), so \\(e\\) is a right identity. Likewise choose \\(e'\\) with \\(e'c = c\\); writing \\(a = cx\\) gives \\(e'a = a\\), so \\(e'\\) is a left identity. Then \\(e' = e'e = e\\), so \\(e\\) is a two-sided identity. For \\(a \\in G\\) choose \\(b, b'\\) with \\(ab = e\\) and \\(b'a = e\\). Then \\(b' = b'e = b'(ab) = (b'a)b = eb = b\\), so \\(b\\) is a two-sided inverse of \\(a\\). Hence \\(G\\) is a group."
           }
@@ -1140,6 +1168,10 @@
         {
           "id": "ideal",
           "type": "enriches"
+        },
+        {
+          "id": "ring",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -1147,7 +1179,7 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A semi-local ring is a ring with only a few <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>."
+            "body": "A semi-local ring is a <span class=\"t\" data-ref=\"ring\">ring</span> with only a few <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>."
           },
           {
             "type": "def",
@@ -1160,7 +1192,7 @@
             "items": [
               "\\(R\\) is semi-local if and only if the <span class=\"t\" data-ref=\"quotient-ring\">quotient ring</span> \\(R/\\lnk{jacobson-radical}{J(R)}\\) by its <span class=\"t\" data-ref=\"jacobson-radical\">Jacobson radical</span> is <span class=\"t\" data-ref=\"ring-isomorphism\">isomorphic</span> to a <span class=\"t\" data-ref=\"direct-product\">direct product</span> of finitely many <span class=\"t\" data-ref=\"field\">fields</span>."
             ],
-            "proof": "Let \\(\\mathfrak{m}_1, \\dots, \\mathfrak{m}_n\\) be the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R\\), so \\(J(R) = \\mathfrak{m}_1 \\cap \\dots \\cap \\mathfrak{m}_n\\). Distinct <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> satisfy \\(\\mathfrak{m}_i + \\mathfrak{m}_j = R\\), so by the <span class=\"t\" data-ref=\"chinese-remainder-theorem\">Chinese remainder theorem</span> \\(R/J(R)\\) is <span class=\"t\" data-ref=\"ring-isomorphism\">isomorphic</span> to \\(R/\\mathfrak{m}_1 \\times \\dots \\times R/\\mathfrak{m}_n\\), a product of <span class=\"t\" data-ref=\"field\">fields</span>. Conversely, suppose \\(R/J(R) \\cong K_1 \\times \\dots \\times K_n\\) with <span class=\"t\" data-ref=\"field\">fields</span> \\(K_i\\). Every <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> of \\(R\\) contains \\(J(R)\\), and the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R\\) containing \\(J(R)\\) correspond to the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R/J(R)\\). In \\(K_1 \\times \\dots \\times K_n\\), an <span class=\"t\" data-ref=\"ideal\">ideal</span> is a product \\(\\mathfrak{a}_1 \\times \\dots \\times \\mathfrak{a}_n\\) with each \\(\\mathfrak{a}_i\\) equal to \\(0\\) or \\(K_i\\), so the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> are the \\(n\\) ideals with exactly one factor \\(0\\). Hence \\(R\\) has exactly \\(n\\) <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>."
+            "proof": "Let \\(\\mathfrak{m}_1, \\dots, \\mathfrak{m}_n\\) be the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R\\), so \\(J(R) = \\mathfrak{m}_1 \\cap \\dots \\cap \\mathfrak{m}_n\\). Distinct <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> satisfy \\(\\mathfrak{m}_i + \\mathfrak{m}_j = R\\), so by the <span class=\"t\" data-ref=\"chinese-remainder-theorem\">Chinese remainder theorem</span> \\(R/J(R)\\) is <span class=\"t\" data-ref=\"ring-isomorphism\">isomorphic</span> to \\(R/\\mathfrak{m}_1 \\times \\dots \\times R/\\mathfrak{m}_n\\), a product of <span class=\"t\" data-ref=\"field\">fields</span>. Conversely, suppose \\(R/J(R) \\cong K_1 \\times \\dots \\times K_n\\) with <span class=\"t\" data-ref=\"field\">fields</span> \\(K_i\\). Every <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideal</span> of \\(R\\) contains \\(J(R)\\), and the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R\\) containing \\(J(R)\\) correspond to the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> of \\(R/J(R)\\). In \\(K_1 \\times \\dots \\times K_n\\), an <span class=\"t\" data-ref=\"ideal\">ideal</span> is a product \\(\\mathfrak{a}_1 \\times \\dots \\times \\mathfrak{a}_n\\) with each \\(\\mathfrak{a}_i\\) equal to \\(0\\) or \\(K_i\\), so the <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span> are the \\(n\\) <span class=\"t\" data-ref=\"ideal\">ideals</span> with exactly one factor \\(0\\). Hence \\(R\\) has exactly \\(n\\) <span class=\"t\" data-ref=\"maximal-ideal\">maximal ideals</span>."
           }
         ],
         "related": []
@@ -1327,6 +1359,10 @@
         {
           "id": "kernel-of-ring-homomorphism",
           "type": "enriches"
+        },
+        {
+          "id": "ring",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -1334,7 +1370,7 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "A <span class=\"t\" data-ref=\"module\">module</span> is faithful when every nonzero ring element acts visibly on it, so no information about the ring is lost."
+            "body": "A <span class=\"t\" data-ref=\"module\">module</span> is faithful when every nonzero <span class=\"t\" data-ref=\"ring\">ring</span> element acts visibly on it, so no information about the <span class=\"t\" data-ref=\"ring\">ring</span> is lost."
           },
           {
             "type": "def",
@@ -1388,6 +1424,10 @@
         {
           "id": "endomorphism-ring",
           "type": "enriches"
+        },
+        {
+          "id": "ring",
+          "type": "enriches"
         }
       ],
       "page": {
@@ -1395,7 +1435,7 @@
           {
             "type": "intuition",
             "label": "Intuition",
-            "body": "The annihilator of a <span class=\"t\" data-ref=\"module\">module</span> is the set of ring elements that kill every element of the <span class=\"t\" data-ref=\"module\">module</span>."
+            "body": "The annihilator of a <span class=\"t\" data-ref=\"module\">module</span> is the set of <span class=\"t\" data-ref=\"ring\">ring</span> elements that kill every element of the <span class=\"t\" data-ref=\"module\">module</span>."
           },
           {
             "type": "def",
@@ -1654,6 +1694,22 @@
       "summary": "A binary relation that is reflexive, symmetric and transitive.",
       "stub": true,
       "inline": "A relation \\(\\sim\\) on a set that is reflexive, symmetric and transitive.",
+      "refs": [],
+      "page": {
+        "blocks": [],
+        "related": []
+      }
+    },
+    {
+      "id": "vector-space",
+      "title": "Vector space",
+      "names": [
+        "vector space",
+        "vector spaces"
+      ],
+      "summary": "A module over a field: an abelian group with a scalar multiplication by elements of a field satisfying the module axioms.",
+      "stub": true,
+      "inline": "A vector space over a field \\(K\\) is a module over \\(K\\): an abelian group with a scalar multiplication by elements of \\(K\\) that satisfies the distributive, associative and unit laws.",
       "refs": [],
       "page": {
         "blocks": [],

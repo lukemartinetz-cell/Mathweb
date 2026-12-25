@@ -1,6 +1,10 @@
 // validate.js — check concepts.json against the rules in DESIGN.md.
 //
-//   node validate.js
+//   node validate.js [--links]
+//
+// --links also lists words in full concepts that are names of other concepts
+// but are not links (possible missing links; homonyms like "maximal element"
+// are expected to stay on the list).
 //
 // Errors (exit code 1) break the site or the data rules. Warnings and
 // information lines are listed for review only.
@@ -95,6 +99,24 @@ const shownSomewhere = new Set();
 for (const t of topics) for (const id of M.topicConcepts(t, pool).keys()) shownSomewhere.add(id);
 const inNoTopic = concepts.filter(c => M.isFullConcept(c) && !shownSomewhere.has(c.id)).map(c => c.id);
 if (inNoTopic.length) info.push(`Full concepts in no topic: ${inNoTopic.join(', ')}`);
+
+// ── Possible missing links (--links) ──────────────────────────────────────
+
+if (process.argv.includes('--links')) {
+  const lines = [];
+  for (const c of concepts.filter(M.isFullConcept)) {
+    const fields = [['inline', c.inline]];
+    for (const b of c.page?.blocks ?? []) {
+      if (b.body) fields.push([b.type, b.body]);
+      (b.items ?? []).forEach((x, i) => fields.push([`${b.type}[${i + 1}]`, x]));
+      if (b.proof) fields.push([`${b.type} proof`, b.proof]);
+    }
+    for (const [f, t] of fields)
+      for (const h of M.unlinkedNames(t, concepts, [c.id]))
+        lines.push(`${c.id} (${f}): "${h.word}" → ${h.ids.join(' / ')}?`);
+  }
+  info.push(`Possible missing links (${lines.length}):${lines.map(l => '\n      ' + l).join('')}`);
+}
 
 // ── Report ───────────────────────────────────────────────────────────────
 
