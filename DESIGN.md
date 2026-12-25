@@ -13,6 +13,7 @@ Mathweb helps people **understand mathematical concepts**: each concept explaine
 - **Field-neutral.** No area of mathematics is the project's identity. Commutative algebra is only the first content.
 - **Static.** The site is plain files on GitHub Pages. Visitors can click around but cannot trigger AI generation, so they cannot use up API tokens. All generation happens offline, run by the owner.
 - **English only.**
+- **Simple and deterministic first.** The basic structure should be as simple and as deterministic as possible, so that large amounts of content can be generated without the risk that something is fundamentally wrong and everything has to be generated again. The long-term aim is a structure in which all of mathematics can be stored; the first goal is improving lecture scripts, where each term has exactly one definition.
 
 ### Long-term direction
 
@@ -308,6 +309,14 @@ Removed compared with today: **motivation** ("why"), **examples** ("cases") and 
 
 **Accepted:** proofs of claims in definitions and of equivalences may use results that have no page of their own. Some steps of these proofs cannot be traced. This is accepted for now.
 
+### Several definitions of one term
+
+**Decided: one entry per term**, also when the literature uses definitions that are not equivalent (e.g. a ring with or without a 1, the several definitions of a knot). The entry has one main definition; equivalent definitions are listed as in the section above.
+
+- Reason: separate entries per definition would make the graph much more complicated, and links would often point to the wrong variant. For the first goal (lecture scripts) each term has exactly one definition anyway.
+- **Possible later feature:** an entry can show the other, non-equivalent definitions, so a reader can look them up there.
+- **Real homonyms stay separate** (section 2): words with genuinely different meanings, like "normal" for subgroups and for vectors, are different concepts with their own entries (`normal-subgroup`, `normal-vector`). This continues the existing rule; it was not separately re-confirmed in this decision.
+
 ### Proof length
 
 A proof is written out **in full if it fits within about 250 words**. If it does not, a short **proof sketch** (the key idea and the main steps) is shown instead, clearly labelled "Proof sketch", so the reader knows it is not complete.
@@ -348,6 +357,25 @@ Order of work after the migration: shared code file with `topicConcepts` → top
 - **What counts as a node:** definitions and named theorems (section 6). Examples and unnamed results are not nodes.
 - **Scale:** one file works for hundreds of concepts. At thousands, split into one file per concept plus a small index (still static).
 - **Review status:** mark concepts as reviewed vs. unreviewed, and give learners a way to report errors.
+
+### Proposal, not decided: stable definitions inside an entry
+
+Goal: other definitions can be added to an entry later without regenerating pages that link to it.
+
+Original idea: every definition in an entry gets a fixed ID, one of them is the default, and links point to the default unless they name another one.
+
+Check against the data format and `generate.js`:
+
+- **IDs are not needed now.** Every link today is a plain concept ID (`data-ref="ring"`). If the rule is "a link without anything else means the main definition", IDs can be added to the definition blocks later in one mechanical step, and every existing link stays correct. So writing IDs now saves nothing.
+- **The prerequisites in the graph are the real risk.** `refs[]` belongs to the whole concept. If an alternative definition later brought its own `required` prerequisites, every topic showing the concept would change. This is avoided if `required` comes only from the main definition, which is already how P3 works (refs from equivalent definitions and proofs are `enriches`). Alternative definitions would follow the same rule.
+- **What can really break:** regenerating an entry and getting a *different* main definition (e.g. "ring" suddenly without a 1). Every page that links to it would then silently mean something else. IDs do not prevent this; a check against the stored `summary` does.
+
+Simpler version (recommended):
+
+1. A link to a concept always means its **main definition**.
+2. **`required` comes only from the main definition.** Alternative definitions add nothing to `required`.
+3. The **`summary` fixes which definition is the main one.** When an entry is regenerated or a stub is upgraded, the new main definition must match the summary; `generate.js` checks this before saving.
+4. Definition IDs are added only when the "other definitions" view is built.
 
 ---
 
